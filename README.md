@@ -222,4 +222,9 @@ Notes:
 
 ## AI declaration
 
-ChatGPT was used to assist in formatting our existing task distribution into a structured assignment table and suggesting initial naming conventions. All task scopes, function designs, and reviewer assignments were reviewed, adjusted, and finalized by the team, with each member independently implementing their assigned components.
+ChatGPT assisted with organizing the task assignment table,
+drafting README content, and drafting the T06 KPI code, flowchart
+and pseudocode. T06 was checked locally using the sample dataset
+and two edge cases: zero visitors and positive visitors with zero
+orders. The team is responsible for reviewing and understanding
+the submitted code and documentation.
