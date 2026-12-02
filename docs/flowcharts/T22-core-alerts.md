@@ -2,6 +2,9 @@
 
 Documentation owner: Thu Hoai. Related implementation task: T10 (Bich Thuy).
 
+Overall project flow: [T22-main-flow.md](T22-main-flow.md).
+Together, the overall flow and the two detailed core diagrams document T22.
+
 This document describes the two pages of SmartRetail_P6_Flowchart.drawio.
 It is the design for the core alert engine, rather than the overall main
 program. Before submission, the reviewer must check the field names,
@@ -19,7 +22,7 @@ Every alert has one proposed action whose initial status is PENDING.
 
 ## evaluateDay flowchart
 
-![Flowchart for evaluateDay](T22-evaluate-day.png)
+![Flowchart for evaluateDay](T22-evaluate-day.png.drawio.png)
 
 Editable source: [SmartRetail_P6_Flowchart.drawio](SmartRetail_P6_Flowchart.drawio),
 page evaluateDay.
@@ -74,7 +77,7 @@ the defensive check above is not a replacement for input validation.
 
 ## sortAlerts flowchart
 
-![Flowchart for sortAlerts](T22-sort-alerts.png)
+![Flowchart for sortAlerts](T22-sort-alerts.png.drawio.png)
 
 Editable source: [SmartRetail_P6_Flowchart.drawio](SmartRetail_P6_Flowchart.drawio),
 page sortAlerts.
@@ -108,6 +111,19 @@ END FUNCTION
 Equal severities are never swapped, preserving the original rule order.
 An empty list or a list with one alert is returned unchanged.
 
+## Implementation alignment status
+
+Design review only: the pseudocode and editable core diagrams agree on the
+rule order, strict thresholds, visitors = 0 handling, and stable descending
+bubble sort. At the time of this revision, the inspected main branch does
+not contain evaluateDay or sortAlerts, so final implementation alignment
+has not been verified.
+
+Before final approval, record the implementation PR or commit and compare
+function signatures, Alert fields, severity representation, action/status
+ownership, and the location of the sortAlerts call. Update the pseudocode,
+draw.io pages and exported PNGs together if the implementation differs.
+
 ## References and AI assistance
 
 - Lecturer-provided P6 project brief, sections 4 and 5.
@@ -115,3 +131,4 @@ An empty list or a list with one alert is returned unchanged.
 - ChatGPT assisted with drafting the flowcharts and this pseudocode.
   The team is responsible for reviewing and revising them to match the
   final C++ implementation.
+

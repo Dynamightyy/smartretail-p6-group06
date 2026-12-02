@@ -1,0 +1,108 @@
+# T22 - Overall project flow
+
+Documentation owner: Thu Hoai. Integration owner: Ly Ly (T15/T16).
+
+## Scope and status
+
+This is the planned overall program design for T22. The detailed core
+alert-generation and stable sorting diagrams are in
+[T22-core-alerts.md](T22-core-alerts.md).
+
+The current main branch contains the CSV loader and a temporary loader-test
+main. It does not yet implement this complete flow. This document must be
+checked against the integrated C++ implementation before final submission.
+The activity names below describe responsibilities, not confirmed C++
+function signatures. The final argument syntax and input-file path policy
+must agree with the README and the integrated main.
+
+## Flowchart
+
+![Overall project flow](T22-main-flow.png)
+
+Editable source: [T22-main-flow.drawio](T22-main-flow.drawio), page main-overall.
+
+## Pseudocode
+
+```text
+PROGRAM main
+    READ command-line arguments
+    APPLY default store S001 when store is omitted
+    IF arguments are invalid THEN
+        PRINT a clear error
+        RETURN 1
+    END IF
+
+    LOAD the configured daily_store.csv
+        VALIDATE each data row
+        WARN with a line number and SKIP invalid data rows
+    IF the file cannot be read or its header is invalid THEN
+        PRINT a clear error
+        RETURN 1
+    END IF
+
+    FILTER valid records for the selected store
+    SORT available dates in ascending order using the team's manual algorithm
+    IF no valid records remain for the selected store THEN
+        PRINT a clear error
+        RETURN 1
+    END IF
+
+    IF a date is supplied THEN
+        selectedDate <- requested date
+    ELSE
+        selectedDate <- latest available date for the selected store
+    END IF
+
+    FIND the selected date using the team's date-search implementation
+    IF the selected date is unavailable THEN
+        PRINT a clear error
+        RETURN 1
+    END IF
+
+    FIND the most recent earlier available date for the same store, if any
+    CALCULATE selected-day KPIs
+    GENERATE selected-day alerts using evaluateDay
+        APPLY stable descending severity sorting as documented in T22-core-alerts
+    PRINT daily KPIs, alerts and their PENDING proposed actions
+    IF a previous available date exists THEN
+        PRINT the comparison with that date
+    ELSE
+        PRINT that no previous-day comparison is available
+    END IF
+
+    FOR each available record of this store, in ascending date order
+        CALCULATE daily KPIs
+        GENERATE daily alerts with the same alert rules
+        BUILD the TREND row
+        UPDATE SUMMARY statistics
+    END FOR
+    PRINT TREND
+    PRINT SUMMARY
+    RETURN 0
+END PROGRAM
+```
+
+## Contracts to preserve during integration
+
+- A missing earlier date does not stop the daily report.
+- Missing calendar dates are skipped when finding the previous available date.
+- For visitors = 0, conversion is n/a and Low Conversion is not generated.
+- Invalid rows, including target_revenue <= 0, are rejected by the loader.
+- SUMMARY uses the same alert rules as the daily report and TREND; minimum
+  conversion ignores n/a, and the HIGH-alert streak uses consecutive available
+  records for the selected store. Equal minima use the earliest date.
+- This diagram delegates function internals to their own task documents.
+  It does not claim that every delegated function has already been implemented.
+
+## Verification before final submission
+
+- [ ] Match arguments, defaults and file path with the integrated main and README.
+- [ ] Match called functions and return/error handling with the integrated code.
+- [ ] Record the implementation PR or commit reviewed for the overall flow.
+- [ ] Check evaluateDay and sortAlerts against the Alert Engine implementation.
+
+## AI assistance
+
+ChatGPT assisted with drafting this overall design, diagram and pseudocode.
+The team must review and revise the documentation against the project brief
+and the final C++ implementation.
