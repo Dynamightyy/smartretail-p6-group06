@@ -4,6 +4,7 @@
 #include <string>
 #include <sstream>
 #include <algorithm>
+#include <iomanip>
 
 using namespace std;
 
@@ -16,7 +17,60 @@ struct DayRecord {
     long long target_revenue;
     int stockouts;
 };
+struct Alert {
+    int severity; // 3 = HIGH, 2 = MEDIUM
+    string type;
+    string detail;
+    string action;
+};
 
+bool checkInventory(const DayRecord& d, Alert& alert) {
+    if (d.stockouts <= 3) {
+        return false;
+    }
+    alert.severity = 3;
+    alert.type = "Inventory Issue";
+    alert.detail = to_string(d.stockouts) + " products out of stock";
+    alert.action = "Check and restock shelves";
+    return true;
+}
+
+
+bool checkConversion(const DayRecord& d, Alert& alert) {
+    if (d.visitors <= 0) {
+        return false;
+    }
+    double conversion = (static_cast<double>(d.orders) / d.visitors) * 100.0;
+    if (conversion >= 20.0) {
+        return false;
+    }
+    ostringstream oss;
+    oss << fixed << setprecision(2) << conversion << "% < threshold 20%";
+
+    alert.severity = 3;
+    alert.type = "Low Conversion";
+    alert.detail = oss.str();
+    alert.action = "Review customer engagement";
+    return true;
+}
+
+bool checkTarget(const DayRecord& d, Alert& alert) {
+    if (d.target_revenue <= 0) {
+        return false;
+    }
+    double achievement = (static_cast<double>(d.revenue) / d.target_revenue) * 100.0;
+    if (achievement >= 80.0) {
+        return false;
+    }
+    ostringstream oss;
+    oss << fixed << setprecision(2) << achievement << "% < threshold 80%";
+
+    alert.severity = 2;
+    alert.type = "Sales Below Target";
+    alert.detail = oss.str();
+    alert.action = "Add staff support";
+    return true;
+}
 bool isValidDate(const string& date) {
     if (date.size() != 10 ||
         date[4] != '-' || date[7] != '-') {
