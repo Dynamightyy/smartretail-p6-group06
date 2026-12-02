@@ -52,22 +52,20 @@ FUNCTION calculateKPI(d)
 END FUNCTION
 ```
 
-## Local verification
+## Verification and reproducibility
 
-Compilation command:
+Reproducible test cases and execution commands are documented in
+[tests/test_cases.md](../../tests/test_cases.md).
 
-```text
-g++ -std=c++17 -Wall -Wextra src/main.cpp -o p6.exe
-```
+The persistent test data is available in
+[the T06 KPI fixture](../../tests/fixtures/t06/data/sample/daily_store.csv).
 
-| Case | Expected result | Actual result | Status |
-| --- | --- | --- | --- |
-| Sample: 2026-08-20 | Conversion 20.67%; target achievement 82.50% | Matches expected | Pass |
-| Sample: 2026-08-21 | Conversion 15.00%; target achievement 71.00% | Matches expected | Pass |
-| Sample: 2026-08-22 | Conversion 25.00%; target achievement 108.00% | Matches expected | Pass |
-| Zero visitors | conversionValid is false | PASS | Pass |
-| Positive visitors, zero orders | conversionValid is true; conversion is 0.0 | PASS | Pass |
+The fixture contains the three sample records and two additional
+boundary cases: zero visitors, and positive visitors with zero orders.
 
-The edge cases were checked using temporary in-memory records in
-main(). The temporary checks were removed after verification.
-Lecturer-provided CSV data was not modified.
+The current main() reads data/sample/daily_store.csv relative to its
+working directory. Running it from tests/fixtures/t06 selects the
+fixture without modifying lecturer-provided data.
+
+Actual results and Pass/Fail status are recorded in tests/test_cases.md
+after execution on the team's machine.
