@@ -1,3 +1,4 @@
+
 #include "data_loader.h"
 
 #include <iostream>
@@ -105,10 +106,10 @@ bool isValidDate(const string& date) {
     return day >= 1 && day <= days[month - 1];
 }
 
-// Validate and convert one CSV row into a struct
+// Validate and convert one CSV row into a DayRecord
 bool parseRecord(
     const vector<string>& fields,
-    DailyStore& record
+    DayRecord& record
 ) {
     if (fields.size() != 7)
         return false;
@@ -129,7 +130,8 @@ bool parseRecord(
         !parseInteger(fields[6], stockouts))
         return false;
 
-    if (visitors < 0 || orders < 0 || stockouts < 0)
+    if (visitors < 0 || orders < 0 ||
+        revenue < 0 || stockouts < 0)
         return false;
 
     if (targetRevenue <= 0)
@@ -146,15 +148,15 @@ bool parseRecord(
     record.orders = static_cast<int>(orders);
     record.revenue = revenue;
     record.target_revenue = targetRevenue;
-    record.stockout_products = static_cast<int>(stockouts);
+    record.stockouts = static_cast<int>(stockouts);
 
     return true;
 }
 
 // Read CSV and save valid records into a vector
-bool loadDailyStoreCSV(
+bool loadDailyStore(
     const string& filePath,
-    vector<DailyStore>& records
+    vector<DayRecord>& records
 ) {
     records.clear();
 
@@ -204,7 +206,7 @@ bool loadDailyStoreCSV(
         }
 
         vector<string> fields = splitCSV(line);
-        DailyStore record;
+        DayRecord record;
 
         if (!parseRecord(fields, record)) {
             cerr << "Warning: Invalid row at line "

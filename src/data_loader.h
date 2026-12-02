@@ -5,9 +5,9 @@
 #include <string>
 #include <vector>
 bool isValidDate(const std::string& date);
-bool loadDailyStoreCSV(
+bool loadDailyStore(
     const std::string& filePath,
-    std::vector<DailyStore>& records
+    std::vector<DayRecord>& records
 );
 
 #endif
