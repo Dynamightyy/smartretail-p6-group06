@@ -10,7 +10,7 @@
 | Lưu Thị Ly Ly | Dynamightyy | Team leader; data input and validation |
 | Trương Phạm Thu Hoài | Hoaitruong-29 | KPI and date processing; core flowchart; README |
 | Đỗ Bích Thủy | boa-pooper | Alert generation, severity sorting and proposed actions |
-| Nguyễn Thanh Thảo | luvmaxx | Trend, summary and report formatting |
+| Nguyễn Thanh Thảo | toni1i | Trend, summary and report formatting |
 
 Instructor: Lê Văn Thể 
 Instructor's GitHub account: [@vvvanthe](https://github.com/vvvanthe)
@@ -206,7 +206,7 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T19 | Prepare presentation slides and the live demo plan | `docs/slides.pdf` | Thanh Thảo | Bích Thủy | Not needed | Pending |
 | T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | Pending |
 | T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | N/A |
-| T22 | Draw the main project flowchart | `docs/flowcharts/T22-core-alerts.md` | Thu Hoài | Ly Ly | Required | Pending |
+| T22 | Draw the overall project flowchart and document core alert flowcharts/pseudocode | [Overall flow](docs/flowcharts/T22-main-flow.md), [Core alerts](docs/flowcharts/T22-core-alerts.md) | Thu Hoài | Ly Ly | Required | [#13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13) |
 
 Notes:
 
