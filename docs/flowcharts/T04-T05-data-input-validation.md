@@ -2,15 +2,15 @@
 
 **Project:** SmartRetail P6  
 **Implementation:** `src/main.cpp`  
-**Functions:** `isValidDate(date)`, `loadDailyStore(path, records)`, `main()`
-
+**Implemented T04–T05 functions:** `isValidDate(date)`, `loadDailyStore(path, records)`  
+**Main-program context:** `main()` and the T06 `calculateKPI()` call are shown separately below to reflect the current integrated source.
 
 ## Flowchart
 
 - [Editable flowchart](T04-T05-data-input-validation.drawio)
 
 ![Data Input and Validation Flowchart](../images/SmartRetail_Data_Input_Validation.drawio.png)
-  
+
 ## Pseudocode
 
 ### 1. Data structure
@@ -67,6 +67,10 @@ END FUNCTION
 ```
 
 ### 3. Load and validate CSV data
+
+**T04–T05 implementation mapping:** T04 reads the CSV and stores valid `DayRecord` objects. T05 validation is implemented directly inside `loadDailyStore()` (with the helper `isValidDate()`). There is **no standalone `validateRecord()` function** in the merged C++ source. The `validateRecord()` name in the original README task plan was a proposed decomposition, not an implemented function; the task table should be aligned with the final source.
+
+**CSV format assumption (P6 brief, Section 3):** The input contains one header followed by plain CSV records, and **fields contain no commas**. Hence a row with seven fields has exactly six comma delimiters. `loadDailyStore()` deliberately uses this restricted format and **does not claim to support comma-containing quoted CSV fields**. This matches the lecturer's P6 input contract; it is not a general-purpose CSV parser.
 
 ```text
 FUNCTION loadDailyStore(path, records) RETURNS BOOLEAN
@@ -167,22 +171,15 @@ FUNCTION loadDailyStore(path, records) RETURNS BOOLEAN
 END FUNCTION
 ```
 
-### 4. Main program
+### 4. Main program (current source, after T06 integration)
 
-
-### 4. Main program (after T06 integration)
-
-This section documents the current `main()` implementation after T06 KPI calculation was merged. T04–T05 are responsible for CSV loading and validation, while `calculateKPI()` belongs to T06.
-
-The final command-line integration will be handled separately in T15.
+This section is **integration context**, not an additional T04–T05 function. It reflects the `main()` and `calculateKPI()` implementation already merged into `src/main.cpp`. T06 owns the KPI calculation. The final command-line/report integration is a separate T15 task.
 
 ```text
 BEGIN MAIN
     CREATE empty VECTOR<DayRecord> records
 
-    IF NOT loadDailyStore(
-        "data/sample/daily_store.csv", records
-    ) THEN
+    IF NOT loadDailyStore("data/sample/daily_store.csv", records) THEN
         RETURN 1
     END IF
 
@@ -210,6 +207,8 @@ BEGIN MAIN
     RETURN 0
 END MAIN
 ```
+
+**T06 compatibility check:** `calculateKPI(const DayRecord& d)` returns `KPIResult` with `conversion`, `conversionValid`, and `targetAchievement`, exactly the fields used above. When `visitors = 0`, `conversionValid` is false and `main()` prints `n/a`.
 
 ## Validation behavior
 
