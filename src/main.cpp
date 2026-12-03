@@ -1,18 +1,306 @@
-
-#include "data_loader.h"
-
 #include <iostream>
+#include <fstream>
 #include <vector>
+#include <string>
+#include <sstream>
+#include <algorithm>
+#include <iomanip>
 
+using namespace std;
+
+struct DayRecord {
+    string date;
+    string store_id;
+    int visitors;
+    int orders;
+    long long revenue;
+    long long target_revenue;
+    int stockouts;
+};
+struct Alert {
+    int severity; // 3 = HIGH, 2 = MEDIUM
+    string type;
+    string detail;
+    string action;
+};
+
+bool checkInventory(const DayRecord& d, Alert& alert) {
+    if (d.stockouts <= 3) {
+        return false;
+    }
+    alert.severity = 3;
+    alert.type = "Inventory Issue";
+    alert.detail = to_string(d.stockouts) + " products out of stock";
+    alert.action = "Check and restock shelves";
+    return true;
+}
+
+
+bool checkConversion(const DayRecord& d, Alert& alert) {
+    if (d.visitors <= 0) {
+        return false;
+    }
+    double conversion = (static_cast<double>(d.orders) / d.visitors) * 100.0;
+    if (conversion >= 20.0) {
+        return false;
+    }
+    ostringstream oss;
+    oss << fixed << setprecision(2) << conversion << "% < threshold 20%";
+
+    alert.severity = 3;
+    alert.type = "Low Conversion";
+    alert.detail = oss.str();
+    alert.action = "Review customer engagement";
+    return true;
+}
+
+bool checkTarget(const DayRecord& d, Alert& alert) {
+    if (d.target_revenue <= 0) {
+        return false;
+    }
+    double achievement = (static_cast<double>(d.revenue) / d.target_revenue) * 100.0;
+    if (achievement >= 80.0) {
+        return false;
+    }
+    ostringstream oss;
+    oss << fixed << setprecision(2) << achievement << "% < threshold 80%";
+
+    alert.severity = 2;
+    alert.type = "Sales Below Target";
+    alert.detail = oss.str();
+    alert.action = "Add staff support";
+    return true;
+}
+bool isValidDate(const string& date) {
+    if (date.size() != 10 ||
+        date[4] != '-' || date[7] != '-') {
+        return false;
+    }
+
+    for (int i = 0; i < 10; i++) {
+        if (i == 4 || i == 7) continue;
+
+        if (date[i] < '0' || date[i] > '9') {
+            return false;
+        }
+    }
+
+    int year = stoi(date.substr(0, 4));
+    int month = stoi(date.substr(5, 2));
+    int day = stoi(date.substr(8, 2));
+
+    if (year < 1 || month < 1 || month > 12) {
+        return false;
+    }
+
+    int daysInMonth[] = {
+        31, 28, 31, 30, 31, 30,
+        31, 31, 30, 31, 30, 31
+    };
+
+    bool leapYear = (year % 400 == 0) ||
+                    (year % 4 == 0 && year % 100 != 0);
+
+    if (leapYear) {
+        daysInMonth[1] = 29;
+    }
+
+    return day >= 1 && day <= daysInMonth[month - 1];
+}
+
+bool loadDailyStore(const string& path, vector<DayRecord>& records) {
+    ifstream file(path);
+
+    (void)records;
+
+    if (!file.is_open()) {
+        cerr << "Error: Cannot open file " << path << "\n";
+        return false;
+    }
+
+    string line;
+    if (!getline(file, line)) {
+    cerr << "Error: Empty CSV file\n";
+    return false;
+};
+    string expectedHeader =
+    "date,store_id,visitors,orders,revenue,target_revenue,stockout_products";
+
+    if (line != expectedHeader) {
+        cerr << "Error: Invalid CSV header\n";
+        return false;
+    }
+
+    int lineNumber = 1;
+
+    while (getline(file, line)) {
+    lineNumber++;
+
+    int commaCount = count(line.begin(), line.end(), ',');
+
+    if (commaCount != 6) {
+        cerr << "Warning: Invalid column count at line "
+         << lineNumber << "\n";
+        continue;
+    }
+
+    stringstream ss(line);
+    string date, store_id;
+
+    getline(ss, date, ',');
+    getline(ss, store_id, ',');
+    
+    if (date.empty() || store_id.empty()) {
+        cerr << "Warning: Empty date or store_id at line "
+         << lineNumber << "\n";
+        continue;
+    }
+
+    if (!isValidDate(date)) {
+        cerr << "Warning: Invalid date at line "
+            << lineNumber << "\n";
+        continue;
+    }
+    
+    string visitors, orders, revenue, target_revenue, stockouts;
+
+        getline(ss, visitors, ',');
+        getline(ss, orders, ',');
+        getline(ss, revenue, ',');
+        getline(ss, target_revenue, ',');
+        getline(ss, stockouts, ',');
+
+        int visitorsNumber;
+        stringstream visitorStream(visitors);
+        char extra;
+
+        if (!(visitorStream >> visitorsNumber)
+            || visitorsNumber < 0
+            || (visitorStream >> extra)) {
+
+            cerr << "Warning: Invalid visitors at line "
+                << lineNumber << "\n";
+            continue;
+        }
+
+        int ordersNumber;
+        stringstream orderStream(orders);
+        char extraOrder;
+
+        if (!(orderStream >> ordersNumber)
+            || ordersNumber < 0
+            || (orderStream >> extraOrder)) {
+
+            cerr << "Warning: Invalid orders at line "
+                << lineNumber << "\n";
+            continue;
+        }
+
+        long long revenueNumber;
+        stringstream revenueStream(revenue);
+        char extraRevenue;
+
+        if (!(revenueStream >> revenueNumber)
+            || revenueNumber < 0
+            || (revenueStream >> extraRevenue)) {
+
+            cerr << "Warning: Invalid revenue at line "
+                 << lineNumber << "\n";
+            continue;
+        }
+
+        long long targetRevenueNumber;
+        stringstream targetStream(target_revenue);
+        char extraTarget;
+
+        if (!(targetStream >> targetRevenueNumber)
+            || targetRevenueNumber <= 0
+            || (targetStream >> extraTarget)) {
+
+            cerr << "Warning: Invalid target_revenue at line "
+                 << lineNumber << "\n";
+            continue;
+        }
+
+        int stockoutsNumber;
+        stringstream stockoutStream(stockouts);
+        char extraStockout;
+
+        if (!(stockoutStream >> stockoutsNumber)
+            || stockoutsNumber < 0
+            || (stockoutStream >> extraStockout)) {
+
+            cerr << "Warning: Invalid stockouts at line "
+                << lineNumber << "\n";
+            continue;
+        }
+
+        DayRecord record;
+
+        record.date = date;
+        record.store_id = store_id;
+        record.visitors = visitorsNumber;
+        record.orders = ordersNumber;
+        record.revenue = revenueNumber;
+        record.target_revenue = targetRevenueNumber;
+        record.stockouts = stockoutsNumber;
+
+        records.push_back(record);
+}
+
+    return true;
+}
+
+// T06 - KPI calculation - Thu Hoai
+struct KPIResult {
+    double conversion = 0.0;
+    double targetAchievement = 0.0;
+    bool conversionValid = false;
+};
+
+// Input: a validated DayRecord with target_revenue > 0.
+KPIResult calculateKPI(const DayRecord& d) {
+    KPIResult result;
+
+    if (d.visitors > 0) {
+        result.conversion = 100.0 * d.orders / d.visitors;
+        result.conversionValid = true;
+    }
+
+    result.targetAchievement =
+        100.0 * d.revenue / d.target_revenue;
+
+    return result;
+}
+
+#ifndef UNIT_TEST
 int main() {
-    std::vector<DayRecord> records;
+    vector<DayRecord> records;
 
     if (!loadDailyStore("data/sample/daily_store.csv", records)) {
         return 1;
     }
 
-    std::cout << "Total records: " << records.size() << "\n";
-    std::cout << "CSV reading test completed!\n";
+    cout << "Total records: " << records.size() << "\n";
+    cout << fixed << setprecision(2);
+
+    for (const DayRecord& d : records) {
+        KPIResult kpi = calculateKPI(d);
+
+        cout << "\nDate: " << d.date
+             << " | Store: " << d.store_id << "\n";
+
+        cout << "Conversion: ";
+        if (kpi.conversionValid) {
+            cout << kpi.conversion << "%\n";
+        } else {
+            cout << "n/a\n";
+        }
+
+        cout << "Target achievement: "
+             << kpi.targetAchievement << "%\n";
+    }
 
     return 0;
 }
+#endif

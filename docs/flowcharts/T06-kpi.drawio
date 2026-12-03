@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="yxzysBjxMhQDSnEoI9UD">
+    <mxGraphModel dx="2345" dy="1336" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;text;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;" value="T06 - KPI Calculation" vertex="1">
+          <mxGeometry height="45" width="850" x="130" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;rounded=1;arcSize=100;" value="Start calculateKPI(d)" vertex="1">
+          <mxGeometry height="60" width="230" x="215" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;shape=parallelogram;perimeter=parallelogramPerimeter;" value="Receive validated&#xa;DayRecord d" vertex="1">
+          <mxGeometry height="80" width="400" x="130" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;rounded=0;" value="result.conversion = 0.0&#xa;result.targetAchievement = 0.0&#xa;result.conversionValid = false" vertex="1">
+          <mxGeometry height="105" width="440" x="110" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="condition" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;rhombus;" value="d.visitors &gt; 0?" vertex="1">
+          <mxGeometry height="120" width="240" x="210" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="conversion" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;rounded=0;" value="result.conversion =&#xa;100.0 * d.orders / d.visitors&#xa;result.conversionValid = true" vertex="1">
+          <mxGeometry height="110" width="420" x="610" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="target" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;rounded=0;" value="result.targetAchievement =&#xa;100.0 * d.revenue / d.target_revenue" vertex="1">
+          <mxGeometry height="90" width="480" x="90" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="return" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;shape=parallelogram;perimeter=parallelogramPerimeter;" value="Return result" vertex="1">
+          <mxGeometry height="70" width="320" x="170" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;rounded=1;arcSize=100;" value="End" vertex="1">
+          <mxGeometry height="55" width="180" x="240" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=18;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=10;text;fillColor=none;strokeColor=none;fontSize=16;fontColor=#555555;" value="Precondition: d is validated.&#xa;target_revenue &gt; 0." vertex="1">
+          <mxGeometry height="75" width="360" x="640" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="input" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="init" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="condition" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="condition" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="conversion" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="condition" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="target" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="conversion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="target" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="target" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="return" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="return" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.7;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
