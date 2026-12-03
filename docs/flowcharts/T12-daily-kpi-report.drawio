@@ -1,113 +1,179 @@
-<mxfile host="app.diagrams.net" agent="ChatGPT">
-  <diagram id="T12-daily-kpi-report" name="T12 Daily KPI Report">
-    <mxGraphModel dx="1030" dy="527" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T00:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="T12-fixed" name="T12-daily-kpi-report">
+    <mxGraphModel dx="1400" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" value="Start" vertex="1">
-          <mxGeometry height="50" width="120" x="445" y="30" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="start" value="printReport(records,&lt;br&gt;storeId, date)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="30" width="240" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="find" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Find record matching storeId and date" vertex="1">
-          <mxGeometry height="65" width="270" x="370" y="120" as="geometry" />
+        <mxCell id="find" value="Find record matching&lt;br&gt;storeId and date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="410" y="140" width="280" height="75" as="geometry"/>
         </mxCell>
-        <mxCell id="found" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" value="Record found?" vertex="1">
-          <mxGeometry height="90" width="160" x="425" y="230" as="geometry" />
+        <mxCell id="found" value="Record found?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="475" y="260" width="150" height="95" as="geometry"/>
         </mxCell>
-        <mxCell id="error" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Display record-not-found error" vertex="1">
-          <mxGeometry height="60" width="230" x="70" y="245" as="geometry" />
+        <mxCell id="notfound" value="Display record-not-found error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="55" y="270" width="250" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="endError" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;" value="End" vertex="1">
-          <mxGeometry height="50" width="120" x="125" y="355" as="geometry" />
+        <mxCell id="end_notfound" value="Return (void)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="390" width="180" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="previous" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Find latest earlier available record for the same store" vertex="1">
-          <mxGeometry height="70" width="270" x="370" y="370" as="geometry" />
+        <mxCell id="findprev" value="Find latest earlier available&lt;br&gt;record for the same store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="410" width="320" height="80" as="geometry"/>
         </mxCell>
-        <mxCell id="calc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Calculate selected day&#39;s KPIs&#xa;Conversion rate, target achievement, stockouts" vertex="1">
-          <mxGeometry height="75" width="310" x="350" y="485" as="geometry" />
+        <mxCell id="calc_selected" value="Calculate target achievement and stockouts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="530" width="320" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="display" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Display daily KPI report" vertex="1">
-          <mxGeometry height="55" width="230" x="390" y="605" as="geometry" />
+        <mxCell id="zero_visitors" value="visitors == 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="475" y="640" width="150" height="95" as="geometry"/>
         </mxCell>
-        <mxCell id="hasPrev" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Previous record available?" vertex="1">
-          <mxGeometry height="95" width="170" x="420" y="700" as="geometry" />
+        <mxCell id="na" value="Set conversion rate = N/A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="100" y="790" width="250" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="compare" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Calculate previous KPIs, compare and display changes" vertex="1">
-          <mxGeometry height="65" width="260" x="700" y="715" as="geometry" />
+        <mxCell id="calc_conversion" value="Calculate conversion rate:&lt;br&gt;orders × 100.0 / visitors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="690" y="790" width="300" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="skip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="No previous comparison; continue" vertex="1">
-          <mxGeometry height="65" width="240" x="70" y="715" as="geometry" />
+        <mxCell id="merge_kpi" value="Merge conversion branches" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="440" y="900" width="220" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="alerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Check alert conditions and create alerts&#xa;Inventory: stockouts &gt; 3 (HIGH)&#xa;Conversion: visitors &gt; 0 and conversion &lt; 20% (HIGH)&#xa;Sales: achievement &lt; 80% (MEDIUM)" vertex="1">
-          <mxGeometry height="120" width="350" x="330" y="855" as="geometry" />
+        <mxCell id="display" value="Display daily KPI report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1000" width="220" height="65" as="geometry"/>
         </mxCell>
-        <mxCell id="sort" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Sort alerts by priority (HIGH before MEDIUM)" vertex="1">
-          <mxGeometry height="65" width="280" x="365" y="1035" as="geometry" />
+        <mxCell id="prev" value="Previous record available?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="455" y="1110" width="190" height="105" as="geometry"/>
         </mxCell>
-        <mxCell id="any" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Any alerts generated?" vertex="1">
-          <mxGeometry height="95" width="170" x="420" y="1145" as="geometry" />
+        <mxCell id="noprev" value="No previous comparison;&lt;br&gt;continue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="65" y="1125" width="250" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="showAlerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Display each alert, proposed action and PENDING status" vertex="1">
-          <mxGeometry height="65" width="270" x="700" y="1160" as="geometry" />
+        <mxCell id="calc_prev" value="Calculate previous day KPI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1125" width="260" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="noAlerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Display that no alerts were triggered" vertex="1">
-          <mxGeometry height="65" width="250" x="60" y="1160" as="geometry" />
+        <mxCell id="print_comp" value="Print comparison" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1125" width="220" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="end" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" value="End" vertex="1">
-          <mxGeometry height="50" width="120" x="445" y="1320" as="geometry" />
+        <mxCell id="merge_prev" value="Merge comparison branches" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1270" width="220" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="find">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="create_alerts" value="Check alert conditions and create alerts:&lt;br&gt;Inventory: stockouts &amp;gt; 3 (HIGH)&lt;br&gt;Conversion: visitors &amp;gt; 0 and conversion &amp;lt; 20% (HIGH)&lt;br&gt;Sales: achievement &amp;lt; 80% (MEDIUM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1370" width="400" height="125" as="geometry"/>
         </mxCell>
-        <mxCell id="e2" edge="1" parent="1" source="find" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="found">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="sort" value="Sort alerts by priority&lt;br&gt;(HIGH before MEDIUM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="410" y="1540" width="280" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="e3" edge="1" parent="1" source="found" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="error" value="No">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="any_alerts" value="Any alerts&lt;br&gt;generated?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="475" y="1660" width="150" height="100" as="geometry"/>
         </mxCell>
-        <mxCell id="e4" edge="1" parent="1" source="error" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="endError">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="no_alerts" value="Print no alerts message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1680" width="250" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="e5" edge="1" parent="1" source="found" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="previous" value="Yes">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="init_loop" value="Initialize alert iteration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1680" width="250" height="65" as="geometry"/>
         </mxCell>
-        <mxCell id="e6" edge="1" parent="1" source="previous" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="calc">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="more_alerts" value="Unprocessed alert&lt;br&gt;available?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1790" width="170" height="100" as="geometry"/>
         </mxCell>
-        <mxCell id="e7" edge="1" parent="1" source="calc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="display">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="print_alert" value="Print current alert" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="780" y="1940" width="210" height="65" as="geometry"/>
         </mxCell>
-        <mxCell id="e8" edge="1" parent="1" source="display" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="hasPrev">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="advance" value="Move to next alert" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="780" y="2050" width="210" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="hasPrev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="compare" value="Yes">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="return" value="Return (void)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="2200" width="220" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="e10" edge="1" parent="1" source="hasPrev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="skip" value="No">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="start" target="find">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e11" edge="1" parent="1" source="hasPrev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="alerts">
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="find" target="found">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="found" target="findprev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="found" target="notfound">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="notfound" target="end_notfound">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="findprev" target="calc_selected">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="calc_selected" target="zero_visitors">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="zero_visitors" target="na">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="zero_visitors" target="calc_conversion">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="na" target="merge_kpi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="calc_conversion" target="merge_kpi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="merge_kpi" target="display">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="display" target="prev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e14" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="prev" target="noprev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e15" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="prev" target="calc_prev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="calc_prev" target="print_comp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="noprev" target="merge_prev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="print_comp" target="merge_prev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="merge_prev" target="create_alerts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="create_alerts" target="sort">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sort" target="any_alerts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e22" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="any_alerts" target="no_alerts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="no_alerts" target="return">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e24" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="any_alerts" target="init_loop">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="init_loop" target="more_alerts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e26" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="more_alerts" target="print_alert">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="print_alert" target="advance">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e28" value="Loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="advance" target="more_alerts">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="765" y="770" as="sourcePoint" />
-            <mxPoint x="570" y="877.5" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="730" y="2080"/>
+              <mxPoint x="730" y="1840"/>
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e13" edge="1" parent="1" source="alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="sort">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e14" edge="1" parent="1" source="sort" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="any">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e15" edge="1" parent="1" source="any" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="showAlerts" value="Yes">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e16" edge="1" parent="1" source="any" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="noAlerts" value="No">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e17" edge="1" parent="1" source="any" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="end">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="700" y="1240" as="sourcePoint" />
-            <mxPoint x="505" y="1367.5" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="e29" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="more_alerts" target="return">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

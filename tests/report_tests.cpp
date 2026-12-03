@@ -1,5 +1,7 @@
 
-#include "../src/report.h"
+#define main smartretail_program_main
+#include "../src/main.cpp"
+#undef main
 
 #include <iostream>
 #include <vector>
@@ -24,10 +26,10 @@ void check(bool condition, const string& testName) {
 
 vector<DayRecord> createTestRecords() {
     return {
-        {"2026-08-20", "S001", 150, 31, 82500000, 100000000, 3},
-        {"2026-08-21", "S001", 180, 27, 71000000, 100000000, 5},
         {"2026-08-22", "S001", 160, 40, 108000000, 100000000, 1},
-        {"2026-08-23", "S001", 0, 0, 0, 100000000, 4}
+        {"2026-08-20", "S001", 150, 31, 82500000, 100000000, 3},
+        {"2026-08-23", "S001", 0, 0, 0, 100000000, 4},
+        {"2026-08-21", "S001", 180, 27, 71000000, 100000000, 5}
     };
 }
 

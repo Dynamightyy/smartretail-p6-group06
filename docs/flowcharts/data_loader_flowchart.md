@@ -2,7 +2,7 @@
 
 ## 1. Flowchart
 
-The diagram below describes the CSV loading process implemented by `loadDailyStore()` in `src/data_loader.cpp`.
+The diagram below describes the CSV loading process implemented by `loadDayRecord()` in `src/main.cpp`.
 
 ![Data Loader Flowchart](data_loader_flowchart.png)
 
@@ -11,7 +11,7 @@ The editable diagram is provided in `data_loader_flowchart.drawio`. Open it with
 ## 2. Pseudocode
 
 ```text
-FUNCTION loadDailyStore(filePath, records)
+FUNCTION loadDayRecord(filePath, records)
 
     CLEAR records
 

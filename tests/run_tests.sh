@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 set -e
@@ -13,7 +12,6 @@ mkdir -p bin
 
 g++ -std=c++17 -Wall -Wextra \
     tests/report_tests.cpp \
-    src/report.cpp \
     -o bin/report_tests.exe
 
 echo ""
