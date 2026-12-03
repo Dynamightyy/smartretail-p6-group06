@@ -191,7 +191,7 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T04 | Define shared structs and read daily_store.csv into a vector | Shared structs, `loadDailyStore()` | Ly Ly | Thu Hoài | Required | Pending |
 | T05 | Validate CSV records, skip invalid rows and print warnings with line numbers | `isValidDate()`, `validateRecord()` | Ly Ly | Thanh Thảo | Required | Pending |
 | T06 | Calculate conversion and target achievement; handle zero denominators | `calculateKPI()` | Thu Hoài | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T06-kpi.md) | [#12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12) |
-| T07 | Filter store records, sort dates, recursively find the selected date and locate the previous available date | `filterStoreDays()`, `sortDaysByDate()`, `findDay()`, `previousDay()` | Thu Hoài | Ly Ly | Required | Pending |
+| T07 | Filter store records, sort dates, recursively find the selected date and locate the previous available date | `filterStoreDays()`, `sortDaysByDate()`, `findDay()`, `previousDay()` | Thu Hoài | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T07-date-processing.md) | Pending |
 | T08 | Compare the selected day with the previous available day | `compareDays()` | Thu Hoài | Thanh Thảo | Required | Pending |
 | T09 | Check inventory, conversion and target alert rules | `checkInventory()`, `checkConversion()`, `checkTarget()` | Bích Thủy | Thu Hoài | Required | Pending |
 | T10 | CORE: generate daily alerts and sort by severity using stable bubble sort | `evaluateDay()`, `sortAlerts()` | Bích Thủy | Ly Ly | Required | Pending |
