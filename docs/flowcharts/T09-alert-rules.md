@@ -16,7 +16,7 @@ Output: `true` if the rule triggers and `alert` is populated; `false` otherwise.
 
 ## Pseudocode
 
-### checkInventory(d, alert)
+### `checkInventory(d, alert)`
 ```text
 IF d.stockouts <= 3 THEN
     RETURN false
@@ -26,12 +26,14 @@ SET alert.type = "Inventory Issue"
 SET alert.detail = to_string(d.stockouts) + " products out of stock"
 SET alert.action = "Check and restock shelves"
 RETURN true
+```
 
-CheckConversion(d, alert)
+### `checkConversion(d, alert)`
+```text
 IF d.visitors <= 0 THEN
     RETURN false
 END IF
-SET conversion = (d.orders / d.visitors) * 100.0
+SET conversion = (REAL(d.orders) / d.visitors) * 100.0
 IF conversion >= 20.0 THEN
     RETURN false
 END IF
@@ -40,12 +42,14 @@ SET alert.type = "Low Conversion"
 SET alert.detail = format(conversion, 2) + "% < threshold 20%"
 SET alert.action = "Review customer engagement"
 RETURN true
+```
 
-CheckTarget(d, alert)
+### `checkTarget(d, alert)`
+```text
 IF d.target_revenue <= 0 THEN
     RETURN false
 END IF
-SET achievement = (d.revenue / d.target_revenue) * 100.0
+SET achievement = (REAL(d.revenue) / d.target_revenue) * 100.0
 IF achievement >= 80.0 THEN
     RETURN false
 END IF
@@ -54,3 +58,4 @@ SET alert.type = "Sales Below Target"
 SET alert.detail = format(achievement, 2) + "% < threshold 80%"
 SET alert.action = "Add staff support"
 RETURN true
+```
