@@ -89,8 +89,8 @@ END PROGRAM
 - For visitors = 0, conversion is n/a and Low Conversion is not generated.
 - Invalid rows, including target_revenue <= 0, are rejected by the loader.
 - SUMMARY uses the same alert rules as the daily report and TREND; minimum
-  conversion ignores n/a, and the HIGH-alert streak uses consecutive available
-  records for the selected store. Equal minima use the earliest date.
+  conversion ignores n/a, and the alert streak uses consecutive available records with at least one
+  HIGH or MEDIUM alert for the selected store. Equal minima use the earliest date.
 - This diagram delegates function internals to their own task documents.
   It does not claim that every delegated function has already been implemented.
 
@@ -99,10 +99,23 @@ END PROGRAM
 - [ ] Match arguments, defaults and file path with the integrated main and README.
 - [ ] Match called functions and return/error handling with the integrated code.
 - [ ] Record the implementation PR or commit reviewed for the overall flow.
-- [ ] Check evaluateDay and sortAlerts against the Alert Engine implementation.
+- [x] Core evaluateDay and sortAlerts were checked against PR #19, commit
+  f7d9edd3759b697e2b6343636cf6abfe9f97c40e. See T22-core-alerts.md.
+- [ ] Check the proposed-action/status integration once T11 is implemented.
+
+## Core verification reference
+
+The core alert documentation has been aligned with
+[PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19),
+commit f7d9edd3759b697e2b6343636cf6abfe9f97c40e.
+This verifies the core functions on that branch, not the planned overall
+main flow or the future T11 proposed-action/status implementation.
+The Alert returned by the checked implementation contains severity, type,
+detail and action; it does not contain a status field.
 
 ## AI assistance
 
 ChatGPT assisted with drafting this overall design, diagram and pseudocode.
 The team must review and revise the documentation against the project brief
 and the final C++ implementation.
+
