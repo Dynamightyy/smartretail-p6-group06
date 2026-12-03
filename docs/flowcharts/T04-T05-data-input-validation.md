@@ -4,11 +4,13 @@
 **Implementation:** `src/main.cpp`  
 **Functions:** `isValidDate(date)`, `loadDailyStore(path, records)`, `main()`
 
+
 ## Flowchart
 
-- [Editable flowchart](c:\Users\lylou\Downloads\SmartRetail_Data_Input_Validation.drawio)
-- [Flowchart image](c:\Users\lylou\Downloads\SmartRetail_Data_Input_Validation.drawio.png)
+- [Editable flowchart](T04-T05-data-input-validation.drawio)
 
+![Data Input and Validation Flowchart](../images/SmartRetail_Data_Input_Validation.drawio.png)
+  
 ## Pseudocode
 
 ### 1. Data structure
