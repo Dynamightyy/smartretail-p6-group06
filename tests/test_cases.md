@@ -1,0 +1,110 @@
+# T18 - Testing and Test Documentation
+
+## 1. Testing Environment
+
+- Language: C++
+- C++ Standard: C++17
+- Compiler: g++
+- Test framework: Custom C++ test harness
+- Test source: `tests/report_tests.cpp`
+- Production source tested: `src/report.cpp`
+
+### Build and Run
+
+Run the following commands from the repository root using PowerShell:
+
+```powershell
+g++ -std=c++17 -Wall -Wextra tests/report_tests.cpp src/report.cpp -o bin\report_tests.exe
+.\bin\report_tests.exe
+```
+
+The test harness can also be executed through Git Bash using:
+
+```bash
+bash tests/run_tests.sh
+```
+
+## 2. Test Data
+
+The report tests use four in-memory records for store `S001`, dated from 2026-08-20 to 2026-08-23.
+
+The test data includes:
+- A record with exactly 3 stockout products.
+- A record with 5 stockout products and a conversion rate of 15%.
+- A record with no alert conditions.
+- A record with zero visitors and 4 stockout products.
+
+These records are created directly in `tests/report_tests.cpp`. The report tests do not load CSV files.
+
+## 3. Test Cases and Results
+
+| Test ID | Test Description | Expected Result | Status |
+|---|---|---|---|
+| TC01 | T12: Detect HIGH Inventory Issue | Display `[HIGH] Inventory Issue` when stockouts exceed 3 | PASSED |
+| TC02 | T12: Display requested date | Display the selected report date | PASSED |
+| TC03 | T12: Select a date with no available data | Display a clear error message | PASSED |
+| TC04 | T12: Zero visitors | Display N/A for conversion rate | PASSED |
+| TC05 | T13: Check trend date ordering | Display records in ascending date order | PASSED |
+| TC06 | T13: Check available-day count | Display 4 available days | PASSED |
+| TC07 | T13: Select a store with no records | Display a clear error message | PASSED |
+| TC08 | T14: Count available records | Return 4 total days | PASSED |
+| TC09 | T14: Count HIGH-alert days | Return 2 HIGH-alert days | PASSED |
+| TC10 | T14: Find the lowest valid conversion rate | Return 15.00% on 2026-08-21 | PASSED |
+| TC11 | T14: Calculate the longest alert streak | Return a 1-day streak from 2026-08-21 to 2026-08-21 | PASSED |
+| TC12 | T14: Print summary statistics | Display all summary statistics correctly | PASSED |
+| TC13 | T14: Select a store with no records | Return an empty summary without crashing | PASSED |
+
+## 4. Test Execution Results
+
+The test harness was compiled and executed successfully using PowerShell.
+
+```text
+===== TEST SUMMARY =====
+Passed: 13
+Failed: 0
+```
+
+All 13 test cases passed.
+
+## 5. Testing Scope and Limitations
+
+- The tests verify selected T12, T13, and T14 report functions.
+- The tests use in-memory data and compile `src/report.cpp` with the test harness.
+- CSV loading, file handling, and full-dataset integration are not covered by this report test suite.
+- The test suite covers representative normal and edge cases but does not represent exhaustive system-wide testing.
+
+## 6. Conclusion
+
+The T18 report test suite successfully verifies 13 test cases covering selected daily KPI report, trend report, and summary report behaviors. All current test cases passed with zero failures. The tests can be reproduced using the documented build and run commands.
+
+## 7. CSV Data Loader Integration Tests
+
+The CSV integration tests use the actual datasets in the repository.
+A temporary test program was compiled with `src/data_loader.cpp`
+to verify CSV loading independently from the report unit tests.
+
+| Test ID | Dataset | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| CSV01 | data/sample/daily_store.csv | Load 3 valid records | SUCCESS, 3 records | PASSED |
+| CSV02 | data/full/daily_store.csv | Load valid records and skip invalid rows | SUCCESS, 89 records; 2 invalid rows skipped (lines 91 and 92) | PASSED |
+| CSV03 | data/edge/dirty/daily_store.csv | Skip invalid rows and retain valid records | SUCCESS, 1 record; 1 invalid row skipped (line 3) | PASSED |
+| CSV04 | data/edge/emty/daily_store.csv | Reject dataset with no valid records | FAILED, 0 records; expected error displayed | PASSED |
+
+### CSV Integration Test Summary
+
+- Total CSV integration tests: 4
+- Passed: 4
+- Failed: 0
+
+The empty dataset returning `FAILED` is the expected behavior because
+the loader must reject a CSV file containing no valid records.
+
+### Combined Testing Summary
+
+- Report unit tests: 13 passed, 0 failed.
+- CSV integration tests: 4 passed, 0 failed.
+- Total: 17 test cases passed, 0 failed.
+
+Note: The report unit tests and CSV integration tests were executed
+separately. The CSV integration tests verify the Data Loader and do
+not represent a full end-to-end test of the complete application.
