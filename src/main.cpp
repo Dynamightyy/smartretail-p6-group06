@@ -119,7 +119,6 @@ vector<Alert> evaluateDay(const DayRecord& d) {
     return alerts;
 }
 
-
 bool isValidDate(const string& date) {
     if (date.size() != 10 ||
         date[4] != '-' || date[7] != '-') {

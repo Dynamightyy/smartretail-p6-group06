@@ -275,3 +275,19 @@ A day contributes to the alert streak when it has at least one inventory, conver
 - The current `main()` execution demonstrates CSV loading and daily KPI calculation.
 - T12-T14 reporting functions are implemented and can be tested separately.
 - The reporting functions are not currently integrated into the `main()` execution flow.
+
+## 11. Sources, Traceability and AI Declaration
+
+### Project Requirements
+- Lecturer-provided Project Brief P6 – Store Intelligence & Alert Engine.
+- Lecturer-provided SmartRetail Submission Guide.
+- Team README and task assignment table.
+
+### Reviewed GitHub Artifacts
+- [CSV loading and validation – PR #9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9).
+- [KPI calculation – PR #12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12).
+- [Overall/core architecture – PR #13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13).
+- [Reporting T12–T14 – PR #17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17).
+
+### AI Assistance
+ChatGPT (OpenAI) was used to compare project requirements with the team's GitHub source, organize the program architecture, draft English technical descriptions, and identify integration issues. The team is responsible for verifying the accuracy of the content and ensuring that this document reflects the actual final implementation.
