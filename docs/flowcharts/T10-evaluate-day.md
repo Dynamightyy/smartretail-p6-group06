@@ -1,7 +1,13 @@
 # T10: Day Evaluation & Alert Sorting (`evaluateDay`, `sortAlerts`)
 
-- `evaluateDay(d)`: Evaluates inventory, conversion, and target alert rules independently in fixed order, collects triggered alerts, and sorts them by descending severity.
-- `sortAlerts(alerts)`: Performs an in-place stable descending bubble sort by `severity` with a `swapped` early-exit optimization.
+## Input & Output
+
+- **`evaluateDay(d)`**
+  - **Input:** `d` (`DayRecord`) — daily store metrics (`date`, `store_id`, `visitors`, `orders`, `revenue`, `target_revenue`, `stockouts`).
+  - **Output:** `vector<Alert>` — list of triggered alerts for the day, sorted by descending `severity` (`HIGH = 3` before `MEDIUM = 2`).
+- **`sortAlerts(alerts)`**
+  - **Input:** `alerts` (`vector<Alert>` passed by reference) — unsorted list of triggered alerts.
+  - **Output:** None (`void`) — sorts `alerts` in-place in descending order of `severity` while preserving relative order for equal severity.
 
 ## Flowcharts
 
@@ -13,7 +19,7 @@
 
 ## Pseudocode
 
-### evaluateDay(d)
+### `evaluateDay(d)`
 ```text
 DECLARE alerts as empty vector<Alert>
 DECLARE temp as Alert
@@ -34,7 +40,7 @@ CALL sortAlerts(alerts)
 RETURN alerts
 ```
 
-### sortAlerts(alerts)
+### `sortAlerts(alerts)`
 ```text
 SET n = alerts.size()
 FOR pass = 0 TO n - 2 DO
