@@ -227,7 +227,8 @@ The mandatory implementation writes reports to **standard output**, not to a gen
 - **No automatic approval:** recommendations are initially `PENDING`; the program cannot silently mark them `APPROVED`.
 - **No replenishment quantity calculation:** the alerts recommend actions but do not calculate how much to order.
 - **No processing of unrelated SmartRetail projects' CSV files:** mandatory P6 consumes `daily_store.csv` only.
-- **No requirement for classes, inheritance, raw pointers, dynamic allocation, external libraries or frameworks.** The brief requires basic C++17 course techniques: functions, structs, vectors, file I/O, manual search/sort and recursion.
+- **No classes, pointers, or inheritance:** Section 5 of the P6 project brief explicitly prohibits using classes, pointers, and inheritance. The program must use the permitted course techniques, including functions, structs, vectors, strings, file I/O, references, manually implemented searching and sorting, and recursion.
+  
 - **No calendar-day assumption:** “previous day” and alert streaks use available records; a missing date in the calendar does not automatically break a streak.
 
 ## 5. Algorithms, Searching, Sorting and Recursion
