@@ -1,4 +1,4 @@
-﻿# T13 - Trend Report Flowchart and Pseudocode
+# T13 - Trend Report Flowchart and Pseudocode
 
 ## 1. Flowchart
 
@@ -40,15 +40,15 @@ FUNCTION printTrend(records, storeId)
         CREATE an empty alert-code string
 
         IF record.stockouts > 3 THEN
-            ADD INV to alert codes
+            ADD H to alert-code string
         END IF
 
         IF conversion >= 0 AND conversion < 20.0 THEN
-            ADD CONV to alert codes
+            ADD H to alert-code string
         END IF
 
         IF record.target_revenue > 0 AND achievement < 80.0 THEN
-            ADD SALES to alert codes
+            ADD M to alert-code string
         END IF
 
         IF alert codes are empty THEN
@@ -64,7 +64,7 @@ FUNCTION printTrend(records, storeId)
 
         DISPLAY target achievement percentage
         DISPLAY stockout count
-        DISPLAY alert codes
+        DISPLAY concatenated alert-code string without separators
 
     END FOR
 
@@ -81,9 +81,9 @@ END FUNCTION
 |---|---|
 | Conversion rate | `100.0 * orders / visitors`, valid only when `visitors > 0` |
 | Target achievement | `100.0 * revenue / target_revenue`, valid only when `target_revenue > 0` |
-| INV | `stockouts > 3` |
-| CONV | Valid conversion rate < 20% |
-| SALES | `target_revenue > 0` AND target achievement < 80% |
+| H | `stockouts > 3` |
+| H | Valid conversion rate >= 0 and < 20% |
+| M | `target_revenue > 0` AND target achievement < 80% |
 | No alert | Display `-` when no alert codes are generated |
 
 ## 4. Function Result
@@ -92,6 +92,6 @@ END FUNCTION
 - Sorts the selected store's records by date in ascending order using bubble sort.
 - Displays KPI values and applicable alert codes for every available record.
 - Displays conversion rate as N/A when visitors are zero.
-- Generates SALES alert codes only when target revenue is positive.
+- Generates M alert codes only when target revenue is positive.
 - Displays the total number of available days.
 - Does not modify the original input records.

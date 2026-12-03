@@ -62,7 +62,7 @@
         <mxCell id="calc_ach" value="Calculate target achievement =&lt;br&gt;100.0 × revenue / target_revenue&lt;br&gt;(when target_revenue &amp;gt; 0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
           <mxGeometry x="750" y="1590" width="320" height="85" as="geometry"/>
         </mxCell>
-        <mxCell id="alerts" value="Generate alert codes:&lt;br&gt;INV if stockouts &amp;gt; 3&lt;br&gt;CONV if conversion is valid and &amp;lt; 20%&lt;br&gt;SALES if achievement &amp;lt; 80%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+        <mxCell id="alerts" value="Generate alert codes (concatenate in order):&lt;br&gt;H if stockouts &amp;gt; 3&lt;br&gt;H if conversion is valid and &amp;gt;= 0 and &amp;lt; 20%&lt;br&gt;M if target revenue &amp;gt; 0 and achievement &amp;lt; 80%&lt;br&gt;Use - if no alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
           <mxGeometry x="700" y="1710" width="420" height="120" as="geometry"/>
         </mxCell>
         <mxCell id="printrow" value="Print date, conversion, achievement,&lt;br&gt;stockouts and alert codes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">

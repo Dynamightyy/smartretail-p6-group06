@@ -101,7 +101,25 @@ check(
         date22 < date23,
         "T13: Display records in ascending date order"
     );
+// T13: Verify alert codes are displayed as HHM without separators
+size_t trendDate21 = trendOutput.find("2026-08-21");
+size_t trendDate22 = trendOutput.find("2026-08-22");
 
+string date21Row;
+
+if (trendDate21 != string::npos &&
+    trendDate22 != string::npos &&
+    trendDate22 > trendDate21) {
+    date21Row = trendOutput.substr(
+        trendDate21,
+        trendDate22 - trendDate21
+    );
+}
+
+check(
+    date21Row.find("HHM") != string::npos,
+    "T13: Display consecutive alert codes HHM"
+);
     check(
         trendOutput.find("Total available days: 4") != string::npos,
         "T13: Display the correct number of available days"

@@ -83,6 +83,43 @@ bool checkTarget(const DayRecord& d, Alert& alert) {
     alert.action = "Add staff support";
     return true;
 }
+void sortAlerts(vector<Alert>& alerts) {
+    int n = static_cast<int>(alerts.size());
+    for (int pass = 0; pass < n - 1; ++pass) {
+        bool swapped = false;
+        for (int i = 0; i < n - 1 - pass; ++i) {
+            if (alerts[i].severity < alerts[i + 1].severity) {
+                Alert temp = alerts[i];
+                alerts[i] = alerts[i + 1];
+                alerts[i + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            break;
+        }
+    }
+}
+
+vector<Alert> evaluateDay(const DayRecord& d) {
+    vector<Alert> alerts;
+    Alert temp;
+
+    if (checkInventory(d, temp)) {
+        alerts.push_back(temp);
+    }
+    if (checkConversion(d, temp)) {
+        alerts.push_back(temp);
+    }
+    if (checkTarget(d, temp)) {
+        alerts.push_back(temp);
+    }
+
+    sortAlerts(alerts);
+    return alerts;
+}
+
+
 bool isValidDate(const string& date) {
     if (date.size() != 10 ||
         date[4] != '-' || date[7] != '-') {
@@ -317,55 +354,57 @@ void printReport(const vector<DayRecord>& records,
                  const string& storeId,
                  const string& date) {
 
-    const DayRecord* currentRecord = nullptr;
-    const DayRecord* previousRecord = nullptr;
+    int currentIndex = -1;
+int previousIndex = -1;
 
-    // Find the requested store and date
-    for (const DayRecord& record : records) {
-        if (record.store_id == storeId &&
-            record.date == date) {
-            currentRecord = &record;
-            break;
+// Find the requested store and date
+for (size_t i = 0; i < records.size(); i++) {
+    if (records[i].store_id == storeId &&
+        records[i].date == date) {
+        currentIndex = static_cast<int>(i);
+        break;
+    }
+}
+
+if (currentIndex == -1) {
+    cout << "Error: No data found for store "
+         << storeId << " on " << date << ".\n";
+    return;
+}
+
+// Find the most recent earlier available date
+for (size_t i = 0; i < records.size(); i++) {
+    if (records[i].store_id == storeId &&
+        records[i].date < date) {
+
+        if (previousIndex == -1 ||
+            records[i].date > records[previousIndex].date) {
+            previousIndex = static_cast<int>(i);
         }
     }
+}
 
-    if (currentRecord == nullptr) {
-        cout << "Error: No data found for store "
-             << storeId << " on " << date << ".\n";
-        return;
-    }
-
-    // Find the most recent earlier available date
-    for (const DayRecord& record : records) {
-        if (record.store_id == storeId &&
-            record.date < date) {
-
-            if (previousRecord == nullptr ||
-                record.date > previousRecord->date) {
-                previousRecord = &record;
-            }
-        }
-    }
+const DayRecord& currentRecord = records[currentIndex];
 
     double conversion =
-        calculateConversionRate(*currentRecord);
+        calculateConversionRate(currentRecord);
 
     double achievement =
-        calculateTargetAchievement(*currentRecord);
+        calculateTargetAchievement(currentRecord);
 
     cout << fixed << setprecision(2);
 
     // Display daily KPI report
     cout << "\n========== DAILY KPI REPORT ==========\n";
-    cout << "Store ID: " << currentRecord->store_id << "\n";
-    cout << "Date: " << currentRecord->date << "\n";
+    cout << "Store ID: " << currentRecord.store_id << "\n";
+    cout << "Date: " << currentRecord.date << "\n";
 
     cout << "\n--- Daily Performance ---\n";
-    cout << "Visitors: " << currentRecord->visitors << "\n";
-    cout << "Orders: " << currentRecord->orders << "\n";
-    cout << "Revenue: " << currentRecord->revenue << " VND\n";
+    cout << "Visitors: " << currentRecord.visitors << "\n";
+    cout << "Orders: " << currentRecord.orders << "\n";
+    cout << "Revenue: " << currentRecord.revenue << " VND\n";
     cout << "Target Revenue: "
-         << currentRecord->target_revenue << " VND\n";
+         << currentRecord.target_revenue << " VND\n";
 
     if (conversion < 0) {
         cout << "Conversion Rate: N/A\n";
@@ -378,22 +417,24 @@ void printReport(const vector<DayRecord>& records,
          << achievement << "%\n";
 
     cout << "Stockout Products: "
-         << currentRecord->stockouts << "\n";
+         << currentRecord.stockouts << "\n";
 
     // Compare with previous available date
     cout << "\n--- Comparison with Previous Available Date ---\n";
 
-    if (previousRecord == nullptr) {
-        cout << "No previous available data for comparison.\n";
-    } else {
-        cout << "Previous Date: "
-             << previousRecord->date << "\n";
+    if (previousIndex == -1) {
+    cout << "No previous available data for comparison.\n";
+} else {
+    const DayRecord& previousRecord = records[previousIndex];
 
-        double previousConversion =
-            calculateConversionRate(*previousRecord);
+    cout << "Previous Date: "
+         << previousRecord.date << "\n";
 
-        double previousAchievement =
-            calculateTargetAchievement(*previousRecord);
+    double previousConversion =
+        calculateConversionRate(previousRecord);
+
+    double previousAchievement =
+        calculateTargetAchievement(previousRecord);
 
         if (conversion >= 0 && previousConversion >= 0) {
             cout << "Conversion Rate Change: "
@@ -411,7 +452,7 @@ void printReport(const vector<DayRecord>& records,
     // Generate alerts
     vector<ReportAlert> alerts;
 
-    if (currentRecord->stockouts > 3) {
+    if (currentRecord.stockouts > 3) {
         alerts.push_back({
             "HIGH",
             "Inventory Issue",
@@ -429,7 +470,7 @@ void printReport(const vector<DayRecord>& records,
         });
     }
 
-    if (currentRecord->target_revenue > 0 &&
+    if (currentRecord.target_revenue > 0 &&
     achievement < 80.0) {
         alerts.push_back({
             "MEDIUM",
@@ -521,31 +562,24 @@ void printTrend(const vector<DayRecord>& records,
         double conversion = calculateConversionRate(record);
         double achievement = calculateTargetAchievement(record);
 
-        // Generate alert codes
-        string alertCodes = "";
+        // Generate alert codes: H = HIGH, M = MEDIUM
+string alertCodes = "";
 
-        if (record.stockouts > 3) {
-            alertCodes += "INV";
-        }
+if (record.stockouts > 3) {
+    alertCodes += "H";
+}
 
-        if (conversion >= 0 && conversion < 20.0) {
-            if (!alertCodes.empty()) {
-                alertCodes += ", ";
-            }
-            alertCodes += "CONV";
-        }
+if (conversion >= 0 && conversion < 20.0) {
+    alertCodes += "H";
+}
 
-        if (record.target_revenue > 0 &&
-    achievement < 80.0) {
-            if (!alertCodes.empty()) {
-                alertCodes += ", ";
-            }
-            alertCodes += "SALES";
-        }
+if (record.target_revenue > 0 && achievement < 80.0) {
+    alertCodes += "M";
+}
 
-        if (alertCodes.empty()) {
-            alertCodes = "-";
-        }
+if (alertCodes.empty()) {
+    alertCodes = "-";
+}
 
         cout << left << setw(13) << record.date;
 

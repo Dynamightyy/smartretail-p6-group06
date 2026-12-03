@@ -107,7 +107,7 @@ g++ -std=c++17 -Wall -Wextra tests/csv_loader_test.cpp -o bin\csv_loader_test.ex
 | CSV01 | data/sample/daily_store.csv | Load 3 valid records | Loader returned true, 3 records | VERIFIED |
 | CSV02 | data/full/daily_store.csv | Load valid records and skip invalid rows | Loader returned true, 89 records; 2 invalid rows skipped (lines 91 and 92) | VERIFIED |
 | CSV03 | data/edge/dirty/daily_store.csv | Skip invalid rows and retain valid records | Loader returned true, 1 record; 1 invalid row skipped (line 3) | VERIFIED |
-| CSV04 | data/edge/emty/daily_store.csv | Load successfully with 0 valid records | Loader returned true, 0 records | VERIFIED |
+| CSV04 | data/edge/empty/daily_store.csv | Load successfully with 0 valid records | Loader returned true, 0 records | VERIFIED |
 
 ### CSV Integration Test Summary
 
