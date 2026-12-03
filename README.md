@@ -111,7 +111,7 @@ Run the following commands from the repository root.
 
 ```bash
 mkdir -p bin
-g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p6
+g++ -std=c++17 -Wall -Wextra src/main.cpp src/data_loader.cpp -o bin/p6
 
 # Sample case from the project brief
 ./bin/p6 data/sample S001 2026-08-21
@@ -129,7 +129,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p6
 
 ```powershell
 New-Item -ItemType Directory -Force bin | Out-Null
-g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p6.exe
+g++ -std=c++17 -Wall -Wextra src/main.cpp src/data_loader.cpp -o bin/p6.exe
 
 .\bin\p6.exe data/sample S001 2026-08-21
 .\bin\p6.exe data/sample
@@ -181,7 +181,7 @@ to the repository.
 ## Task assignment table
 This plan follows our team's agreed areas of responsibility.
 Function names, reviewers and supporting documentation tasks are proposed and will be agreed during review.
-All C++ functions and structs will be implemented in 'src/main.cpp'.
+The implementation is organized into separate header and source files under 'src/'. Shared data structures are defined in header files, while CSV loading and validation are implemented in 'data_loader.cpp'. The 'main.cpp' file integrates the modules and runs the program.
 Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 | --- | --- | --- | --- | --- | --- | --- |
