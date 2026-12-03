@@ -1,5 +1,5 @@
-# Test cases
-
+# Test cases and results
+| RPT14 | T13: Verify consecutive severity codes | Display HHM for S001 on 2026-08-21 without separators | PASSED |
 ## T06 - KPI calculation
 
 These are additional tests for calculateKPI().
