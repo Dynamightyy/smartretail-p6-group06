@@ -287,6 +287,28 @@ bool loadDailyStore(const string& path, vector<DayRecord>& records) {
     return true;
 }
 
+// T06 - KPI calculation - Thu Hoai
+struct KPIResult {
+    double conversion = 0.0;
+    double targetAchievement = 0.0;
+    bool conversionValid = false;
+};
+
+// Input: a validated DayRecord with target_revenue > 0.
+KPIResult calculateKPI(const DayRecord& d) {
+    KPIResult result;
+
+    if (d.visitors > 0) {
+        result.conversion = 100.0 * d.orders / d.visitors;
+        result.conversionValid = true;
+    }
+
+    result.targetAchievement =
+        100.0 * d.revenue / d.target_revenue;
+
+    return result;
+}
+
 #ifndef UNIT_TEST
 int main() {
     vector<DayRecord> records;
@@ -296,7 +318,24 @@ int main() {
     }
 
     cout << "Total records: " << records.size() << "\n";
-    cout << "CSV reading test completed!\n";
+    cout << fixed << setprecision(2);
+
+    for (const DayRecord& d : records) {
+        KPIResult kpi = calculateKPI(d);
+
+        cout << "\nDate: " << d.date
+             << " | Store: " << d.store_id << "\n";
+
+        cout << "Conversion: ";
+        if (kpi.conversionValid) {
+            cout << kpi.conversion << "%\n";
+        } else {
+            cout << "n/a\n";
+        }
+
+        cout << "Target achievement: "
+             << kpi.targetAchievement << "%\n";
+    }
 
     return 0;
 }
