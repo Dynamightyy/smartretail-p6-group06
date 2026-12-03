@@ -9,7 +9,7 @@
 
 - [Editable flowchart](T04-T05-data-input-validation.drawio)
 
-![Data Input and Validation Flowchart](../images/SmartRetail_Data_Input_Validation.drawio.png)
+![Data Input and Validation Flowchart](SmartRetail_Data_Input_Validation.drawio.png)
 
 ## Pseudocode
 
