@@ -22,8 +22,9 @@ compares the selected day with the previous available day, generates
 alerts and proposes actions for a manager to review.
 
 The following sections describe the required program behaviour.
-Implementation is in progress; the build/run commands must be verified
-after the source code and datasets are added.
+The implementation is organized into separate source and header files.
+Build and run instructions are provided below and have been tested
+with the project's datasets.
 
 ### Input
 
@@ -121,7 +122,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp src/data_loader.cpp -o bin/p6
 
 # Other lecturer-provided datasets
 ./bin/p6 data/full
-./bin/p6 data/edge/empty
+./bin/p6 data/edge/emty
 ./bin/p6 data/edge/dirty
 ```
 
@@ -134,7 +135,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp src/data_loader.cpp -o bin/p6.exe
 .\bin\p6.exe data/sample S001 2026-08-21
 .\bin\p6.exe data/sample
 .\bin\p6.exe data/full
-.\bin\p6.exe data/edge/empty
+.\bin\p6.exe data/edge/emty
 .\bin\p6.exe data/edge/dirty
 ```
 
