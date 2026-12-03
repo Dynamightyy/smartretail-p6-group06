@@ -169,16 +169,44 @@ END FUNCTION
 
 ### 4. Main program
 
+
+### 4. Main program (after T06 integration)
+
+This section documents the current `main()` implementation after T06 KPI calculation was merged. T04–T05 are responsible for CSV loading and validation, while `calculateKPI()` belongs to T06.
+
+The final command-line integration will be handled separately in T15.
+
 ```text
 BEGIN MAIN
     CREATE empty VECTOR<DayRecord> records
 
-    IF NOT loadDailyStore("data/sample/daily_store.csv", records) THEN
+    IF NOT loadDailyStore(
+        "data/sample/daily_store.csv", records
+    ) THEN
         RETURN 1
     END IF
 
     PRINT "Total records: " + SIZE(records)
-    PRINT "CSV reading test completed!"
+
+    SET floating-point output to FIXED
+    SET decimal precision to 2
+
+    FOR EACH d IN records DO
+        kpi <- calculateKPI(d)
+
+        PRINT "Date: " + d.date
+              + " | Store: " + d.store_id
+
+        IF kpi.conversionValid THEN
+            PRINT "Conversion: " + kpi.conversion + "%"
+        ELSE
+            PRINT "Conversion: n/a"
+        END IF
+
+        PRINT "Target achievement: "
+              + kpi.targetAchievement + "%"
+    END FOR
+
     RETURN 0
 END MAIN
 ```
