@@ -251,7 +251,7 @@ bool loadDailyStore(const string& path, vector<DayRecord>& records) {
     return true;
 }
 
-
+#ifndef UNIT_TEST
 int main() {
     vector<DayRecord> records;
 
@@ -264,3 +264,4 @@ int main() {
 
     return 0;
 }
+#endif
