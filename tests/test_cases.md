@@ -52,3 +52,12 @@ Compiled with:
 The screenshots below show the build and the five T06 KPI test results.
 <img width="959" height="561" alt="image" src="https://github.com/user-attachments/assets/89c84bb2-6e5b-4213-9db4-c265873beb1a" />
 
+## T07 - Store filtering and date processing
+
+Reproducible tests, commands, expected results and execution evidence:
+[T07 test documentation](T07-tests.md).
+
+Test driver:
+[T07-date-processing-test.cpp](T07-date-processing-test.cpp).
+
+These additional tests do not replace the mandatory TC01-TC07 table.
