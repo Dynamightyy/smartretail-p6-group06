@@ -1,5 +1,67 @@
+# Test cases
 
-# Testing and Test Documentation
+## T06 - KPI calculation
+
+These are additional tests for calculateKPI().
+They do not replace the project's mandatory TC01-TC07 tests.
+
+Test data:
+`tests/fixtures/t06/data/sample/daily_store.csv`
+
+The first three records reproduce the lecturer's sample.
+The last two are team-created boundary cases.
+Lecturer-provided CSV files are unchanged.
+
+### Reproduction commands - Windows PowerShell
+
+Start from the repository root:
+
+```powershell
+g++ -std=c++17 -Wall -Wextra src/main.cpp -o p6.exe
+.\p6.exe
+
+Push-Location tests/fixtures/t06
+..\..\..\p6.exe
+Pop-Location
+```
+
+The first run reads the lecturer's three sample records.
+The second run reads the five-record KPI fixture.
+
+The commands below target the current T06 main(), which reads
+data/sample/daily_store.csv relative to the working directory.
+Update the commands when the final command-line interface is integrated.
+
+### Results
+
+For the Input column below, run `..\..\..\p6.exe` from
+`tests/fixtures/t06` and inspect the specified date.
+
+| ID | Scenario | Input command | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- | --- |
+| T06-KPI-01 | Sample, 2026-08-20 | `..\..\..\p6.exe` | Conversion 20.67%; target achievement 82.50% | Conversion 20.67%; target achievement 82.50% | Pass |
+| T06-KPI-02 | Sample, 2026-08-21 | `..\..\..\p6.exe` | Conversion 15.00%; target achievement 71.00% | Conversion 15.00%; target achievement 71.00% | Pass |
+| T06-KPI-03 | Sample, 2026-08-22 | `..\..\..\p6.exe` | Conversion 25.00%; target achievement 108.00% | Conversion 25.00%; target achievement 108.00% | Pass |
+| T06-KPI-04 | Zero visitors, 2026-08-23 | `..\..\..\p6.exe` | Conversion n/a; target achievement 0.00%; no division by zero | Conversion n/a; target achievement 0.00%; program completed normally | Pass |
+| T06-KPI-05 | Positive visitors and zero orders, 2026-08-24 | `..\..\..\p6.exe` | Conversion 0.00%; target achievement 0.00% | Conversion 0.00%; target achievement 0.00% | Pass |
+### Execution evidence
+
+Compiled with:
+`g++ -std=c++17 -Wall -Wextra src/main.cpp -o p6.exe`
+
+The screenshots below show the build and the five T06 KPI test results.
+<img width="959" height="561" alt="image" src="https://github.com/user-attachments/assets/89c84bb2-6e5b-4213-9db4-c265873beb1a" />
+
+## T07 - Store filtering and date processing
+
+Additional T07 cases, reproduction commands and execution evidence:
+[T07 tests](T07-tests.md).
+
+These additional tests do not replace the mandatory TC01–TC07 cases.
+
+---
+
+## T12-T14 Reporting Tests (PR #17)
 
 ## 1. Testing Environment
 
@@ -48,14 +110,15 @@ These records are created directly in `tests/report_tests.cpp`. The report tests
 | RPT03 | T12: Select a date with no available data | Display a clear error message | PASSED |
 | RPT04 | T12: Zero visitors | Display N/A for conversion rate | PASSED |
 | RPT05 | T13: Check trend date ordering | Display records in ascending date order | PASSED |
-| RPT06 | T13: Check available-day count | Display 4 available days | PASSED |
-| RPT07 | T13: Select a store with no records | Display a clear error message | PASSED |
-| RPT08 | T14: Count available records | Return 4 total days | PASSED |
-| RPT09 | T14: Count HIGH-alert days | Return 2 HIGH-alert days | PASSED |
-| RPT10 | T14: Find the lowest valid conversion rate | Return 15.00% on 2026-08-21 | PASSED |
-| RPT11 | T14: Calculate the longest alert streak | Return a 1-day streak from 2026-08-21 to 2026-08-21 | PASSED |
-| RPT12 | T14: Print summary statistics | Display all summary statistics correctly | PASSED |
-| RPT13 | T14: Select a store with no records | Return an empty summary without crashing | PASSED |
+| RPT06 | T13: Display consecutive alert codes | Display `HHM` without separators | PASSED |
+| RPT07 | T13: Check available-day count | Display 4 available days | PASSED |
+| RPT08 | T13: Select a store with no records | Display a clear error message | PASSED |
+| RPT09 | T14: Count available records | Return 4 total days | PASSED |
+| RPT10 | T14: Count HIGH-alert days | Return 2 HIGH-alert days | PASSED |
+| RPT11 | T14: Find the lowest valid conversion rate | Return 15.00% on 2026-08-21 | PASSED |
+| RPT12 | T14: Calculate the longest alert streak | Return a 1-day streak from 2026-08-21 to 2026-08-21 | PASSED |
+| RPT13 | T14: Print summary statistics | Display all summary statistics correctly | PASSED |
+| RPT14 | T14: Select a store with no records | Return an empty summary without crashing | PASSED |
 
 ## 4. Test Execution Results
 
@@ -63,11 +126,11 @@ The test harness was compiled and executed successfully using PowerShell.
 
 ```text
 ===== TEST SUMMARY =====
-Passed: 13
+Passed: 14
 Failed: 0
 ```
 
-All 13 test cases passed.
+All 14 test cases passed.
 
 ## 5. Testing Scope and Limitations
 
@@ -78,7 +141,7 @@ All 13 test cases passed.
 
 ## 6. Conclusion
 
-The T12-T14 report test suite successfully verifies 13 test cases covering selected daily KPI report, trend report, and summary report behaviors. All current test cases passed with zero failures. The tests can be reproduced using the documented build and run commands.
+The T12-T14 report test suite successfully verifies 14 test cases covering selected daily KPI report, trend report, and summary report behaviors. All current test cases passed with zero failures. The tests can be reproduced using the documented build and run commands.
 
 ## 7. CSV Data Loader Integration Tests
 
@@ -97,7 +160,7 @@ g++ -std=c++17 -Wall -Wextra tests/csv_loader_test.cpp -o bin\csv_loader_test.ex
 .\bin\csv_loader_test.exe data\sample\daily_store.csv
 .\bin\csv_loader_test.exe data\full\daily_store.csv
 .\bin\csv_loader_test.exe data\edge\dirty\daily_store.csv
-.\bin\csv_loader_test.exe data\edge\emty\daily_store.csv
+.\bin\csv_loader_test.exe data\edge\empty\daily_store.csv
 ```
 
 ### Test Results
@@ -120,7 +183,7 @@ The empty dataset returns `true` with an empty records vector. The current loade
 
 ### Combined Testing Summary
 
-- Report unit tests: 13 passed, 0 failed.
+- Report unit tests: 14 passed, 0 failed.
 - CSV integration scenarios: 4 manually verified.
 - Total: 17 test scenarios documented.
 
