@@ -114,7 +114,7 @@ struct ProposedAction {
     string detail;
     string action;
     string status; 
-
+};
 vector<ProposedAction> createProposedActions(const vector<Alert>& alerts) {
     vector<ProposedAction> actions;
     for (const Alert& alert : alerts) {
