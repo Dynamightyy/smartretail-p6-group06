@@ -2,7 +2,7 @@
 
 ## 1. Flowchart
 
-The diagram below describes the CSV loading process implemented by `loadDailyStore()` in `src/data_loader.cpp`.
+The diagram below describes the CSV loading process implemented by `loadDailyStore()` in `src/main.cpp`.
 
 ![Data Loader Flowchart](data_loader_flowchart.png)
 

@@ -317,10 +317,7 @@ ChatGPT (OpenAI) was used to compare the lecturer-provided requirements with the
 
 ### Implementation
 
-- `src/daily_store.h`: Defines the shared DayRecord structure.
-- `src/data_loader.h`: Declares isValidDate() and loadDailyStore().
-- `src/data_loader.cpp`: Implements CSV parsing and validation.
-- `src/main.cpp`: Uses the shared loader to read the selected dataset.
+- `src/main.cpp`: Contains the DayRecord structure, CSV loading and validation, KPI calculation, date processing, and alert evaluation. The production program follows the single-file requirement.
 
 ### CSV Validation
 
