@@ -320,6 +320,65 @@ KPIResult calculateKPI(const DayRecord& d) {
 
     return result;
 }
+vector<DayRecord> filterStoreDays(const vector<DayRecord>& records,
+                                 const string& storeId) {
+    vector<DayRecord> result;
+    for (const DayRecord& record : records) {
+        if (record.store_id == storeId) {
+            result.push_back(record);
+        }
+    }
+    return result;
+}
+
+void sortDaysByDate(vector<DayRecord>& days) {
+    int n = static_cast<int>(days.size());
+    for (int pass = 0; pass < n - 1; ++pass) {
+        bool swapped = false;
+        for (int i = 0; i < n - 1 - pass; ++i) {
+            if (days[i].date > days[i + 1].date) {
+                DayRecord temp = days[i];
+                days[i] = days[i + 1];
+                days[i + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            break;
+        }
+    }
+}
+
+// Precondition: days contains one store and is sorted by ascending date.
+// Initial bounds: left = 0, right = static_cast<int>(days.size()) - 1.
+int findDay(const vector<DayRecord>& days, const string& date,
+            int left, int right) {
+    if (left > right) {
+        return -1;
+    }
+
+    int mid = left + (right - left) / 2;
+    if (days[mid].date == date) {
+        return mid;
+    }
+    if (date < days[mid].date) {
+        return findDay(days, date, left, mid - 1);
+    }
+    return findDay(days, date, mid + 1, right);
+}
+
+// Precondition: days contains one store and is sorted by ascending date.
+// currentIndex is the selected date's index, or -1 when not found.
+int previousDay(const vector<DayRecord>& days, int currentIndex) {
+    if (currentIndex <= 0 ||
+        currentIndex >= static_cast<int>(days.size())) {
+        return -1;
+    }
+    return currentIndex - 1;
+}
+
+
+
 // Calculate conversion rate
 double calculateConversionRate(const DayRecord& record) {
     if (record.visitors == 0) {

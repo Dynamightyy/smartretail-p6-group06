@@ -118,3 +118,4 @@ detail and action; it does not contain a status field.
 ChatGPT assisted with drafting this overall design, diagram and pseudocode.
 The team must review and revise the documentation against the project brief
 and the final C++ implementation.
+

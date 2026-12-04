@@ -1,9 +1,9 @@
 # SmartRetail P6 — Software Architecture (T16)
 
-**Project:** P6 — Store Intelligence & Alert Engine
-**Course:** Fundamentals of Programming (C++17)
-**Team:** Group 06
-**Documentation task:** T16 — Overall flow, function relationships, data structures, input/output, and algorithms
+**Project:** P6 — Store Intelligence & Alert Engine  
+**Course:** Fundamentals of Programming (C++17)  
+**Team:** Group 06  
+**Documentation task:** T16 — Overall flow, function relationships, data structures, input/output, and algorithms  
 **Document status:** Integration draft, reviewed against the project brief and GitHub sources on **2026-12-03**. Update the implementation-status sections after the remaining PRs are merged.
 
 > **Read this first — design versus implementation.** Sections 1–5 explain the **required, intended final system**, and explicitly identify the parts that have already been implemented. As checked on 2026-12-03, `main` contains the CSV loader and KPI calculations; it does **not yet provide the full command-line reporting, alert, TREND and SUMMARY pipeline**. These features must not be described as integrated until the final `src/main.cpp` is verified. PR #17 (reporting), #18 (alert rules), #19 (core alerts), and #20 (T04–T05 documentation) were open at the time of review.
@@ -228,7 +228,7 @@ The mandatory implementation writes reports to **standard output**, not to a gen
 - **No replenishment quantity calculation:** the alerts recommend actions but do not calculate how much to order.
 - **No processing of unrelated SmartRetail projects' CSV files:** mandatory P6 consumes `daily_store.csv` only.
 - **No classes, pointers, or inheritance:** Section 5 of the P6 project brief explicitly prohibits using classes, pointers, and inheritance. The program must use the permitted course techniques, including functions, structs, vectors, strings, file I/O, references, manually implemented searching and sorting, and recursion.
-
+  
 - **No calendar-day assumption:** “previous day” and alert streaks use available records; a missing date in the calendar does not automatically break a streak.
 
 ## 5. Algorithms, Searching, Sorting and Recursion
@@ -311,72 +311,3 @@ This section is **a review checklist, not a claim that the whole project already
 ### AI assistance
 
 ChatGPT (OpenAI) was used to compare the lecturer-provided requirements with the team's GitHub source, organize the program architecture, draft the English technical descriptions, and identify integration issues. The team leader and reviewers are responsible for verifying accuracy and updating this document to reflect the **actual final compiled program**.
-
-
-## Appendix A. Reporting Module (T12-T14)
-
-This appendix documents the reporting functionality implemented in PR #17.
-The original T16 architecture documentation is preserved above.
-
-### A.1 Reporting Functions
-
-**T12 — Daily KPI Report**
-
-`printReport(records, storeId, date)`:
-
-- Finds the requested store and date.
-- Finds the most recent earlier available record for comparison.
-- Calculates daily KPIs and changes from the previous available date.
-- Generates inventory, conversion, and sales alerts.
-- Sorts alerts by priority, with HIGH alerts before MEDIUM alerts.
-- Displays the report and proposed actions.
-
-**T13 — KPI Trend Report**
-
-`printTrend(records, storeId)`:
-
-- Filters records for the selected store.
-- Sorts the records by date in ascending order.
-- Calculates conversion and target achievement for each record.
-- Generates alert codes: `INV`, `CONV`, and `SALES`.
-- Displays the KPI trend for all available records.
-
-**T14 — Store Summary Report**
-
-`calculateSummary(records, storeId)`:
-
-- Filters records for the selected store.
-- Sorts records by date in ascending order.
-- Counts days with HIGH alerts.
-- Finds the lowest valid conversion rate and its date.
-- Identifies the longest consecutive alert streak.
-- Returns the results in a `StoreSummary`.
-
-`printSummary(summary, storeId)`:
-
-- Receives a previously calculated `StoreSummary`.
-- Displays HIGH-alert statistics, the lowest conversion rate, and the longest alert streak.
-
-### A.2 Reporting Function Relationships
-
-The reporting functions are implemented independently of the current `main()` execution flow.
-
-```text
-T12: printReport()
- ├── calculateConversionRate()
- ├── calculateTargetAchievement()
- └── ReportAlert sorting
-
-T13: printTrend()
- ├── calculateConversionRate()
- └── calculateTargetAchievement()
-
-T14: calculateSummary()
- ├── calculateConversionRate()
- └── calculateTargetAchievement()
-
-T14: printSummary()
- └── Receives StoreSummary
-```
-
-`printSummary()` does not call `calculateSummary()` internally. The summary must be calculated separately and passed to the printing function.
