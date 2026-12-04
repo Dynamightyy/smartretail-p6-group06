@@ -369,6 +369,64 @@ int previousDay(const vector<DayRecord>& days, int currentIndex) {
 }
 
 
+// T08 - Compare with the previous available store day - Thu Hoai
+// Preconditions: validated records for one store, sorted by ascending date.
+struct DayComparison {
+    bool currentFound = false;
+    bool hasPrevious = false;
+    bool conversionChangeValid = false;
+
+    string currentDate;
+    string previousDate;
+    KPIResult currentKPI;
+    KPIResult previousKPI;
+    int currentStockouts = 0;
+    int previousStockouts = 0;
+
+    double conversionChangePts = 0.0;
+    double targetChangePts = 0.0;
+};
+
+DayComparison compareDays(const vector<DayRecord>& storeDays,
+                          int currentIndex) {
+    DayComparison result;
+
+    if (currentIndex < 0 ||
+        currentIndex >= static_cast<int>(storeDays.size())) {
+        return result;
+    }
+
+    const DayRecord& current = storeDays[currentIndex];
+    result.currentFound = true;
+    result.currentDate = current.date;
+    result.currentStockouts = current.stockouts;
+    result.currentKPI = calculateKPI(current);
+
+    int previousIndex = previousDay(storeDays, currentIndex);
+    if (previousIndex == -1) {
+        return result;
+    }
+
+    const DayRecord& previous = storeDays[previousIndex];
+    result.hasPrevious = true;
+    result.previousDate = previous.date;
+    result.previousStockouts = previous.stockouts;
+    result.previousKPI = calculateKPI(previous);
+
+    result.targetChangePts =
+        result.currentKPI.targetAchievement -
+        result.previousKPI.targetAchievement;
+
+    if (result.currentKPI.conversionValid &&
+        result.previousKPI.conversionValid) {
+        result.conversionChangeValid = true;
+        result.conversionChangePts =
+            result.currentKPI.conversion - result.previousKPI.conversion;
+    }
+
+    return result;
+}
+
 
 #ifndef UNIT_TEST
 int main() {
