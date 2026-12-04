@@ -320,6 +320,11 @@ KPIResult calculateKPI(const DayRecord& d) {
 
     return result;
 }
+<<<<<<< HEAD
+=======
+// T07 - Store filtering and date processing - Thu Hoai
+// Input records have already passed CSV validation.
+>>>>>>> origin/main
 vector<DayRecord> filterStoreDays(const vector<DayRecord>& records,
                                  const string& storeId) {
     vector<DayRecord> result;
@@ -378,6 +383,7 @@ int previousDay(const vector<DayRecord>& days, int currentIndex) {
 }
 
 
+<<<<<<< HEAD
 
 // Calculate conversion rate
 double calculateConversionRate(const DayRecord& record) {
@@ -807,6 +813,8 @@ void printSummary(const StoreSummary& summary,
 
     cout << "==========================================\n";
 }
+=======
+>>>>>>> origin/main
 
 #ifndef UNIT_TEST
 int main() {
