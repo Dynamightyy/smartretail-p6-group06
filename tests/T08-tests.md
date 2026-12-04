@@ -116,7 +116,43 @@ edited in the lecturer's CSV.
 
 ## Author's local execution evidence
 
-After running the commands locally, append the actual output or screenshot
-here and identify the operating system/compiler used. The preparation run
-above is the assistant's verification, not a claim that the author already
-ran the files on another computer. Keep failing outcomes and their fixes visible.
+Execution date: 2026-12-04
+Environment: Visual Studio Code integrated terminal — Windows PowerShell
+Compiler: g++
+Compilation flags used for the demo and T07 test driver:
+`-std=c++17 -Wall -Wextra`
+
+The local execution results confirm that all 15 T08 checks and
+all 11 T07 regression checks passed.
+
+Observed test summaries:
+
+```text
+T08 RESULT: 15 passed, 0 failed
+T07 RESULT: 11 passed, 0 failed
+```
+
+Observed T08 demo output:
+
+```text
+Current date: 2026-08-21
+Previous date: 2026-08-20
+Conversion change: -5.67 pts
+Target achievement change: -11.50 pts
+Stockouts: 5 (previous 3)
+```
+
+The full-data tests produced the expected validation warnings:
+
+```text
+Warning: Invalid orders at line 91
+Warning: Invalid target_revenue at line 92
+```
+
+These warnings identify invalid input records in the full dataset.
+They are expected validation messages, and both test suites
+completed with zero failed checks.
+
+Screenshot of the local execution:
+
+![Local T08 tests, comparison demo and T07 regression results](../docs/images/T08-local-test-results.png)
