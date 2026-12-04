@@ -34,6 +34,31 @@ The program reads daily operating metrics for multiple stores from **one `daily_
 8. **Generate TREND and SUMMARY.** Process every available date for the selected store in ascending date order, applying the same KPI/alert conditions throughout.
 9. **Finish.** The mandatory program prints results; it does not automatically approve any proposed action or write an output report file.
 
+### PR #15 single-file integration update
+
+On `feature/m2-data-loader` (commit `76169cc`), the
+Data Loader is integrated directly into `src/main.cpp`.
+
+The current entry point:
+- Accepts an optional dataset directory through `argv[1]`.
+- Defaults to `data/sample` when no directory is supplied.
+- Builds `<data_folder>/daily_store.csv` and calls
+  `loadDailyStore(filePath, records)`.
+- Prints the number of accepted records and calculates KPIs
+  for each accepted record.
+- Returns a nonzero exit code when loading fails.
+
+The standalone build command is:
+
+```bash
+g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p6.exe
+```
+
+The loader has been verified against the sample, full, empty,
+and dirty datasets, plus nine additional boundary scenarios.
+
+The complete store/date selection and daily/TREND/SUMMARY
+reporting workflow still requires final integration.
 ### 1.4 Actual `main` behavior at the review checkpoint
 
 The verified `src/main.cpp` on the `main` branch currently:
