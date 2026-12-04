@@ -1,12 +1,12 @@
-# SmartRetail P6 ΓÇö Software Architecture (T16)
+# SmartRetail P6 — Software Architecture (T16)
 
-**Project:** P6 ΓÇö Store Intelligence & Alert Engine  
+**Project:** P6 — Store Intelligence & Alert Engine  
 **Course:** Fundamentals of Programming (C++17)  
 **Team:** Group 06  
-**Documentation task:** T16 ΓÇö Overall flow, function relationships, data structures, input/output, and algorithms  
+**Documentation task:** T16 — Overall flow, function relationships, data structures, input/output, and algorithms  
 **Document status:** Integration draft, reviewed against the project brief and GitHub sources on **2026-12-03**. Update the implementation-status sections after the remaining PRs are merged.
 
-> **Read this first ΓÇö design versus implementation.** Sections 1ΓÇô5 explain the **required, intended final system**, and explicitly identify the parts that have already been implemented. As checked on 2026-12-03, `main` contains the CSV loader and KPI calculations; it does **not yet provide the full command-line reporting, alert, TREND and SUMMARY pipeline**. These features must not be described as integrated until the final `src/main.cpp` is verified. PR #17 (reporting), #18 (alert rules), #19 (core alerts), and #20 (T04ΓÇôT05 documentation) were open at the time of review.
+> **Read this first — design versus implementation.** Sections 1–5 explain the **required, intended final system**, and explicitly identify the parts that have already been implemented. As checked on 2026-12-03, `main` contains the CSV loader and KPI calculations; it does **not yet provide the full command-line reporting, alert, TREND and SUMMARY pipeline**. These features must not be described as integrated until the final `src/main.cpp` is verified. PR #17 (reporting), #18 (alert rules), #19 (core alerts), and #20 (T04–T05 documentation) were open at the time of review.
 
 ## 1. Overall Program Flow
 
@@ -18,7 +18,7 @@ The program reads daily operating metrics for multiple stores from **one `daily_
 
 ![Overall SmartRetail P6 program flow](flowcharts/T22-main-flow.png)
 
-- [Open the editable overall flowchart](flowcharts/T22-main-flow.drawio) ΓÇö draw.io source, T22.
+- [Open the editable overall flowchart](flowcharts/T22-main-flow.drawio) — draw.io source, T22.
 - [Read overall-flow pseudocode and assumptions](flowcharts/T22-main-flow.md).
 - This overall flowchart is a **target design**. Its documented status is not proof that every step is already wired into the production entry point.
 
@@ -54,9 +54,9 @@ The designated core function is **`evaluateDay(const DayRecord& d)`** (T10). It 
 ![Core evaluateDay flowchart](flowcharts/T22-evaluate-day.png.drawio.png)
 
 - [Core flowcharts, full pseudocode, threshold explanations and verification](flowcharts/T22-core-alerts.md).
-- [Editable draw.io source](flowcharts/SmartRetail_P6_Flowchart.drawio) ΓÇö page `evaluateDay`; also contains `sortAlerts`.
+- [Editable draw.io source](flowcharts/SmartRetail_P6_Flowchart.drawio) — page `evaluateDay`; also contains `sortAlerts`.
 
-### 2.2 Alert conditions ΓÇö exact boundaries
+### 2.2 Alert conditions — exact boundaries
 
 | Rule order | Function | Alert is generated when | Severity | Suggested action |
 | --- | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ main()                                  [T15 - orchestration]
 
 | Struct | Fields and types | Responsibilities and status |
 | --- | --- | --- |
-| `DayRecord` | `date: string`; `store_id: string`; `visitors: int`; `orders: int`; `revenue: long long`; `target_revenue: long long`; `stockouts: int` | Validated daily store input. **Implemented on `main` (T04ΓÇôT05).** |
+| `DayRecord` | `date: string`; `store_id: string`; `visitors: int`; `orders: int`; `revenue: long long`; `target_revenue: long long`; `stockouts: int` | Validated daily store input. **Implemented on `main` (T04–T05).** |
 | `KPIResult` | `conversion: double`; `targetAchievement: double`; `conversionValid: bool` | KPI calculation result. **Implemented on `main` (T06).** |
 | `Alert` (T09/T10) | `severity: int`; `type: string`; `detail: string`; `action: string` | One generated alert, with numeric severity HIGH=3/MEDIUM=2. **Verified on alert feature PRs; not yet integrated on `main`.** |
 | `StoreSummary` (T14) | `highAlertDays: int`; `totalDays: int`; `hasValidConversion: bool`; `lowestConversion: double`; `lowestConversionDate: string`; `longestAlertStreak: int`; `streakStartDate: string`; `streakEndDate: string` | Summary of one store's available-day data. **Defined in PR #17, not yet integrated on `main`.** |
@@ -158,12 +158,12 @@ main()                                  [T15 - orchestration]
 
 | Tasks | Assigned area | Architectural role | Relevant source / PR |
 | --- | --- | --- | --- |
-| T04ΓÇôT05 | Data input and validation ΓÇö team leader | Read, validate and store `DayRecord` objects | Merged [PR #9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9); T04ΓÇôT05 docs [PR #20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20) |
-| T06ΓÇôT08 | KPI and date processing ΓÇö Thu Ho├ái | KPIs, store/date search and comparison | [T06 KPI document](flowcharts/T06-kpi.md), merged [PR #12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12); T07/T08 integration still to verify |
-| T09ΓÇôT11 | Alert engine and proposed actions ΓÇö B├¡ch Thß╗ºy | Alert rules, stable sorting, `PENDING` actions | [Core documentation](flowcharts/T22-core-alerts.md), [PR #18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18), [PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19); T11 integration to verify |
-| T12ΓÇôT14 | Report, TREND and SUMMARY ΓÇö Thanh Thß║úo | Format daily output, per-date trend, aggregates | [PR #17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (open at review checkpoint) |
-| T15ΓÇôT16 | Main integration and architecture ΓÇö team leader | Final entry point, interfaces and system documentation | `src/main.cpp` and this file |
-| T22 | Overall and core flowcharts ΓÇö Thu Ho├ái | Overall design and core algorithm documentation | [T22 overall](flowcharts/T22-main-flow.md), [T22 core](flowcharts/T22-core-alerts.md); merged [PR #13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13) |
+| T04–T05 | Data input and validation — team leader | Read, validate and store `DayRecord` objects | Merged [PR #9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9); T04–T05 docs [PR #20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20) |
+| T06–T08 | KPI and date processing — Thu Hoài | KPIs, store/date search and comparison | [T06 KPI document](flowcharts/T06-kpi.md), merged [PR #12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12); T07/T08 integration still to verify |
+| T09–T11 | Alert engine and proposed actions — Bích Thủy | Alert rules, stable sorting, `PENDING` actions | [Core documentation](flowcharts/T22-core-alerts.md), [PR #18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18), [PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19); T11 integration to verify |
+| T12–T14 | Report, TREND and SUMMARY — Thanh Thảo | Format daily output, per-date trend, aggregates | [PR #17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (open at review checkpoint) |
+| T15–T16 | Main integration and architecture — team leader | Final entry point, interfaces and system documentation | `src/main.cpp` and this file |
+| T22 | Overall and core flowcharts — Thu Hoài | Overall design and core algorithm documentation | [T22 overall](flowcharts/T22-main-flow.md), [T22 core](flowcharts/T22-core-alerts.md); merged [PR #13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13) |
 
 ## 4. Input, Output and Project Boundaries
 
@@ -229,7 +229,7 @@ The mandatory implementation writes reports to **standard output**, not to a gen
 - **No processing of unrelated SmartRetail projects' CSV files:** mandatory P6 consumes `daily_store.csv` only.
 - **No classes, pointers, or inheritance:** Section 5 of the P6 project brief explicitly prohibits using classes, pointers, and inheritance. The program must use the permitted course techniques, including functions, structs, vectors, strings, file I/O, references, manually implemented searching and sorting, and recursion.
   
-- **No calendar-day assumption:** ΓÇ£previous dayΓÇ¥ and alert streaks use available records; a missing date in the calendar does not automatically break a streak.
+- **No calendar-day assumption:** “previous day” and alert streaks use available records; a missing date in the calendar does not automatically break a streak.
 
 ## 5. Algorithms, Searching, Sorting and Recursion
 
@@ -269,13 +269,13 @@ This section is **a review checklist, not a claim that the whole project already
 
 1. **Single-file production requirement:** The submission guide (sections 2.2 and 2.5) says the final program should be contained in `src/main.cpp`; PR #17 currently adds `src/report.cpp`, `src/data_loader.cpp`, and headers. Agree on a compliant integration approach and confirm the documented `g++ -std=c++17 -Wall -Wextra src/main.cpp ...` command succeeds.
 2. **Preserve previously merged code:** PR #17 replaces the contents of `src/main.cpp` and removes `calculateKPI()` from the merged T06 implementation. The merged KPI functions must not disappear during integration.
-3. **Avoid duplicate loader and alert interfaces:** T04ΓÇôT05, PR #15 and PR #17 include overlapping CSV-loading implementations; T09/T10 and PR #17 use different `Alert` shapes. Preserve one coherent implementation or explicitly adapt between representations.
-4. **Connect reporting calls:** The reporting PR has T12ΓÇôT14 functions but its `main()` currently only loads CSV and prints a record count. The entry point must invoke the required daily report, TREND and SUMMARY using selected store/date arguments.
+3. **Avoid duplicate loader and alert interfaces:** T04–T05, PR #15 and PR #17 include overlapping CSV-loading implementations; T09/T10 and PR #17 use different `Alert` shapes. Preserve one coherent implementation or explicitly adapt between representations.
+4. **Connect reporting calls:** The reporting PR has T12–T14 functions but its `main()` currently only loads CSV and prints a record count. The entry point must invoke the required daily report, TREND and SUMMARY using selected store/date arguments.
 5. **Match the mandated TREND format:** The spec shows alert **severity initials** (`HHM`), not `INV, CONV, SALES`.
 6. **Implement the required recursive function:** The brief mandates at least one recursive function. Verify a real recursive call in the final source; a planned function name in a diagram is not sufficient.
 7. **Resolve dataset folder spelling:** The brief/guide use `data/edge/empty`, while the checked repository has `data/edge/emty`. Update paths consistently and retain lecturer-provided test data.
 8. **Avoid competing edits to T16:** PR #17 also changes `docs/architecture.md`, although T16 is the leader's assigned deliverable. Coordinate the final file ownership to avoid overwriting this document.
-9. **Honor course language restrictions:** Verify that production code follows the brief's sessions 1ΓÇô7 scope; PR #17 currently uses pointer variables inside reporting code and should be checked against the instructor's ΓÇ£no pointersΓÇ¥ requirement.
+9. **Honor course language restrictions:** Verify that production code follows the brief's sessions 1–7 scope; PR #17 currently uses pointer variables inside reporting code and should be checked against the instructor's “no pointers” requirement.
 10. **Verify empty data behavior:** The merged CSV loader may return `true` when a valid header is followed by no accepted data rows. The required empty-dataset case must still report no data without crashing.
 
 ### 6.2 Pre-submission checklist
@@ -295,18 +295,18 @@ This section is **a review checklist, not a claim that the whole project already
 
 ### Project requirements
 
-- Lecturer-provided **Project Brief P6 ΓÇö Store Intelligence & Alert Engine**: input and error handling (┬º3), functional rules (┬º4), course technical requirements (┬º5), sample output (┬º6), and tests (┬º7).
-- Lecturer-provided **SmartRetail Submission Guide**: mandated folder structure (┬º2.2), task flowcharts (┬º2.5ΓÇô2.6), the five required architecture contents (┬º3), and the final checklist (┬º7).
+- Lecturer-provided **Project Brief P6 — Store Intelligence & Alert Engine**: input and error handling (§3), functional rules (§4), course technical requirements (§5), sample output (§6), and tests (§7).
+- Lecturer-provided **SmartRetail Submission Guide**: mandated folder structure (§2.2), task flowcharts (§2.5–2.6), the five required architecture contents (§3), and the final checklist (§7).
 - Team [README and task assignment table](../README.md).
 
 ### Reviewed GitHub artifacts
 
-- [CSV loading and validation ΓÇö merged PR #9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9).
-- [KPI calculation ΓÇö merged PR #12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12) and [T06 pseudocode](flowcharts/T06-kpi.md).
-- [Overall/core architecture diagrams ΓÇö merged PR #13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13), [T22 overall](flowcharts/T22-main-flow.md), and [T22 core](flowcharts/T22-core-alerts.md).
-- [T09 rule checks ΓÇö PR #18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18) and [T10 evaluateDay/sortAlerts ΓÇö PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19).
-- [Reporting T12ΓÇôT14 ΓÇö PR #17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17), including proposed `report.cpp` and report test documents.
-- [T04ΓÇôT05 flowchart and pseudocode ΓÇö PR #20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20).
+- [CSV loading and validation — merged PR #9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9).
+- [KPI calculation — merged PR #12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12) and [T06 pseudocode](flowcharts/T06-kpi.md).
+- [Overall/core architecture diagrams — merged PR #13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13), [T22 overall](flowcharts/T22-main-flow.md), and [T22 core](flowcharts/T22-core-alerts.md).
+- [T09 rule checks — PR #18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18) and [T10 evaluateDay/sortAlerts — PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19).
+- [Reporting T12–T14 — PR #17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17), including proposed `report.cpp` and report test documents.
+- [T04–T05 flowchart and pseudocode — PR #20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20).
 
 ### AI assistance
 

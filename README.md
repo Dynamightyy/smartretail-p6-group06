@@ -122,7 +122,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp src/data_loader.cpp -o bin/p6
 
 # Other lecturer-provided datasets
 ./bin/p6 data/full
-./bin/p6 data/edge/emty
+./bin/p6 data/edge/empty
 ./bin/p6 data/edge/dirty
 ```
 
@@ -135,7 +135,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp src/data_loader.cpp -o bin/p6.exe
 .\bin\p6.exe data/sample S001 2026-08-21
 .\bin\p6.exe data/sample
 .\bin\p6.exe data/full
-.\bin\p6.exe data/edge/emty
+.\bin\p6.exe data/edge/empty
 .\bin\p6.exe data/edge/dirty
 ```
 
