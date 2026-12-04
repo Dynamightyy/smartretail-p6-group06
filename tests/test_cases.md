@@ -185,6 +185,6 @@ The empty dataset returns `true` with an empty records vector. The current loade
 
 - Report unit tests: 14 passed, 0 failed.
 - CSV integration scenarios: 4 manually verified.
-- Total: 17 test scenarios documented.
+- Total: 18 test scenarios documented.
 
 The report unit tests and CSV integration tests were executed separately. The CSV integration tests verify the Data Loader and do not represent a full end-to-end test of the complete application.
