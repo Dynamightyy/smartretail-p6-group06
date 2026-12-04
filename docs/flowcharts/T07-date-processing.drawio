@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram id="t07-filterStoreDays" name="filterStoreDays">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1900" pageHeight="1530" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="T07 - Filter records for the selected store" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=35;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="25" width="1770" height="50" />
+        </mxCell>
+        <mxCell id="reference" value="T07 - matches the supplied implementation; review with Ly Ly." vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=23;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="83" width="1770" height="50" />
+        </mxCell>
+        <mxCell id="start" value="Start: filterStoreDays(records, storeId)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="100" y="150" width="800" height="85" />
+        </mxCell>
+        <mxCell id="init" value="vector&lt;DayRecord&gt; result" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="100" y="300" width="800" height="80" />
+        </mxCell>
+        <mxCell id="more" value="More records in records?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="160" y="460" width="680" height="140" />
+        </mxCell>
+        <mxCell id="next" value="Select the next record" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="100" y="680" width="800" height="80" />
+        </mxCell>
+        <mxCell id="match" value="record.store_id == storeId ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="160" y="850" width="680" height="150" />
+        </mxCell>
+        <mxCell id="append" value="result.push_back(record)" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1120" y="885" width="650" height="80" />
+        </mxCell>
+        <mxCell id="join" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#243b53;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="496" y="1106" width="8" height="8" />
+        </mxCell>
+        <mxCell id="end" value="End: return result" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="100" y="1370" width="800" height="85" />
+        </mxCell>
+        <mxCell id="edge0" value="" edge="1" parent="1" source="start" target="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="" edge="1" parent="1" source="init" target="more" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Yes" edge="1" parent="1" source="more" target="next" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="" edge="1" parent="1" source="next" target="match" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" value="Yes" edge="1" parent="1" source="match" target="append" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="No" edge="1" parent="1" source="match" target="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" value="" edge="1" parent="1" source="append" target="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1445" y="1110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="" edge="1" parent="1" source="join" target="more" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="500" y="1200" />
+              <mxPoint x="60" y="1200" />
+              <mxPoint x="60" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="No" edge="1" parent="1" source="more" target="end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1830" y="530" />
+              <mxPoint x="1830" y="1300" />
+              <mxPoint x="500" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="t07-sortDaysByDate" name="sortDaysByDate">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2130" pageHeight="2150" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="T07 - Sort dates ascending with stable bubble sort" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=35;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="25" width="2000" height="50" />
+        </mxCell>
+        <mxCell id="reference" value="T07 - matches the supplied implementation; review with Ly Ly." vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=23;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="83" width="2000" height="50" />
+        </mxCell>
+        <mxCell id="start" value="Start: sortDaysByDate(days)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="150" width="760" height="80" />
+        </mxCell>
+        <mxCell id="init" value="int n = static_cast&lt;int&gt;(days.size())&#10;int pass = 0" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="290" width="760" height="100" />
+        </mxCell>
+        <mxCell id="outer" value="pass &lt; n - 1 ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="260" y="460" width="680" height="140" />
+        </mxCell>
+        <mxCell id="reset" value="bool swapped = false" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="660" width="760" height="75" />
+        </mxCell>
+        <mxCell id="innerinit" value="int i = 0" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="790" width="760" height="75" />
+        </mxCell>
+        <mxCell id="inner" value="i &lt; n - 1 - pass ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="260" y="925" width="680" height="140" />
+        </mxCell>
+        <mxCell id="compare" value="days[i].date &gt;&#10;days[i + 1].date ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="260" y="1130" width="680" height="150" />
+        </mxCell>
+        <mxCell id="swap" value="DayRecord temp = days[i]&#10;days[i] = days[i + 1]&#10;days[i + 1] = temp&#10;swapped = true" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1170" y="1115" width="670" height="180" />
+        </mxCell>
+        <mxCell id="join" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#243b53;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="596" y="1346" width="8" height="8" />
+        </mxCell>
+        <mxCell id="inc" value="++i" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="1400" width="760" height="75" />
+        </mxCell>
+        <mxCell id="break" value="!swapped ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="260" y="1580" width="680" height="140" />
+        </mxCell>
+        <mxCell id="passinc" value="++pass" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="1790" width="760" height="75" />
+        </mxCell>
+        <mxCell id="end" value="End: return (void)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="220" y="1980" width="760" height="80" />
+        </mxCell>
+        <mxCell id="edge0" value="" edge="1" parent="1" source="start" target="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="" edge="1" parent="1" source="init" target="outer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Yes" edge="1" parent="1" source="outer" target="reset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="" edge="1" parent="1" source="reset" target="innerinit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" value="" edge="1" parent="1" source="innerinit" target="inner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="Yes" edge="1" parent="1" source="inner" target="compare" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" value="Yes" edge="1" parent="1" source="compare" target="swap" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="No" edge="1" parent="1" source="compare" target="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" value="" edge="1" parent="1" source="swap" target="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1505" y="1350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" value="" edge="1" parent="1" source="join" target="inc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge10" value="" edge="1" parent="1" source="inc" target="inner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="600" y="1515" />
+              <mxPoint x="180" y="1515" />
+              <mxPoint x="180" y="995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" value="No" edge="1" parent="1" source="inner" target="break" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1900" y="995" />
+              <mxPoint x="1900" y="1540" />
+              <mxPoint x="600" y="1540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge12" value="No" edge="1" parent="1" source="break" target="passinc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge13" value="" edge="1" parent="1" source="passinc" target="outer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="600" y="1910" />
+              <mxPoint x="100" y="1910" />
+              <mxPoint x="100" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge14" value="Yes" edge="1" parent="1" source="break" target="end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1800" y="1650" />
+              <mxPoint x="1800" y="2020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge15" value="No" edge="1" parent="1" source="outer" target="end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2030" y="530" />
+              <mxPoint x="2030" y="2020" />
+              <mxPoint x="1800" y="2020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="t07-findDay" name="findDay">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2200" pageHeight="1660" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="T07 - Recursive binary search for the requested date" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=35;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="25" width="2070" height="50" />
+        </mxCell>
+        <mxCell id="reference" value="T07 - matches the supplied implementation; review with Ly Ly." vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=23;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="83" width="2070" height="50" />
+        </mxCell>
+        <mxCell id="start" value="Start: findDay(days, date, left, right)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="340" y="150" width="800" height="85" />
+        </mxCell>
+        <mxCell id="bounds" value="left &gt; right ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="400" y="330" width="680" height="140" />
+        </mxCell>
+        <mxCell id="notfound" value="End: return -1" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1390" y="360" width="650" height="80" />
+        </mxCell>
+        <mxCell id="mid" value="int mid = left + (right - left) / 2" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="340" y="550" width="800" height="90" />
+        </mxCell>
+        <mxCell id="equal" value="days[mid].date == date ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="400" y="730" width="680" height="150" />
+        </mxCell>
+        <mxCell id="found" value="End: return mid" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1390" y="765" width="650" height="80" />
+        </mxCell>
+        <mxCell id="left" value="date &lt; days[mid].date ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="400" y="980" width="680" height="150" />
+        </mxCell>
+        <mxCell id="recurseleft" value="findDay(days, date, left, mid - 1)" vertex="1" parent="1" style="shape=process;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="100" y="1260" width="850" height="100" />
+        </mxCell>
+        <mxCell id="recurseright" value="findDay(days, date, mid + 1, right)" vertex="1" parent="1" style="shape=process;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1230" y="1260" width="850" height="100" />
+        </mxCell>
+        <mxCell id="returnleft" value="End: return value from recursive call" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="100" y="1470" width="850" height="85" />
+        </mxCell>
+        <mxCell id="returnright" value="End: return value from recursive call" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1230" y="1470" width="850" height="85" />
+        </mxCell>
+        <mxCell id="edge0" value="" edge="1" parent="1" source="start" target="bounds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Yes" edge="1" parent="1" source="bounds" target="notfound" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="No" edge="1" parent="1" source="bounds" target="mid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="" edge="1" parent="1" source="mid" target="equal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" value="Yes" edge="1" parent="1" source="equal" target="found" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="No" edge="1" parent="1" source="equal" target="left" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" value="Yes" edge="1" parent="1" source="left" target="recurseleft" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="740" y="1190" />
+              <mxPoint x="525" y="1190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="No" edge="1" parent="1" source="left" target="recurseright" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1655" y="1055" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="" edge="1" parent="1" source="recurseleft" target="returnleft" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge9" value="" edge="1" parent="1" source="recurseright" target="returnright" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="t07-previousDay" name="previousDay">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2200" pageHeight="980" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="T07 - Previous available date index" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=35;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="25" width="2070" height="50" />
+        </mxCell>
+        <mxCell id="reference" value="T07 - matches the supplied implementation; review with Ly Ly." vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=23;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="65" y="83" width="2070" height="50" />
+        </mxCell>
+        <mxCell id="start" value="Start: previousDay(days, currentIndex)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="150" y="150" width="1100" height="85" />
+        </mxCell>
+        <mxCell id="valid" value="currentIndex &lt;= 0 OR&#10;currentIndex &gt;= static_cast&lt;int&gt;(days.size()) ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="150" y="380" width="1100" height="210" />
+        </mxCell>
+        <mxCell id="none" value="End: return -1" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="1550" y="442.5" width="500" height="85" />
+        </mxCell>
+        <mxCell id="previous" value="End: return currentIndex - 1" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=26;fontFamily=Helvetica;strokeWidth=2;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="250" y="760" width="900" height="85" />
+        </mxCell>
+        <mxCell id="edge0" value="" edge="1" parent="1" source="start" target="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Yes" edge="1" parent="1" source="valid" target="none" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="No" edge="1" parent="1" source="valid" target="previous" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=23;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
