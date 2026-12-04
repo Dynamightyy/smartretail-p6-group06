@@ -71,6 +71,43 @@ bool checkTarget(const DayRecord& d, Alert& alert) {
     alert.action = "Add staff support";
     return true;
 }
+
+void sortAlerts(vector<Alert>& alerts) {
+    int n = static_cast<int>(alerts.size());
+    for (int pass = 0; pass < n - 1; ++pass) {
+        bool swapped = false;
+        for (int i = 0; i < n - 1 - pass; ++i) {
+            if (alerts[i].severity < alerts[i + 1].severity) {
+                Alert temp = alerts[i];
+                alerts[i] = alerts[i + 1];
+                alerts[i + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            break;
+        }
+    }
+}
+
+vector<Alert> evaluateDay(const DayRecord& d) {
+    vector<Alert> alerts;
+    Alert temp;
+
+    if (checkInventory(d, temp)) {
+        alerts.push_back(temp);
+    }
+    if (checkConversion(d, temp)) {
+        alerts.push_back(temp);
+    }
+    if (checkTarget(d, temp)) {
+        alerts.push_back(temp);
+    }
+
+    sortAlerts(alerts);
+    return alerts;
+}
+
 bool isValidDate(const string& date) {
     if (date.size() != 10 ||
         date[4] != '-' || date[7] != '-') {

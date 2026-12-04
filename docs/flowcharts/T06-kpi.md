@@ -28,7 +28,7 @@ If visitors > 0 and orders = 0, conversion is valid and equals 0%.
 
 ## Flowchart
 
-![T06 KPI calculation](../images/T06-kpi.png)
+![T06 KPI calculation](T06-kpi.drawio.png)
 
 Editable source: [T06-kpi.drawio](T06-kpi.drawio)
 
