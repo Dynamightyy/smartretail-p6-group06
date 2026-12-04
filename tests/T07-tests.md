@@ -85,5 +85,10 @@ the author's local execution evidence belongs in the next section.
 
 ## Author's local execution evidence
 
-Append the actual terminal output here after running the commands above.
+### Actual execution evidence
+
+The T07 test driver compiled with C++17, -Wall and -Wextra.
+All 11 checks passed, with 0 failures.
+
+![T07 local test execution results](T07-test-results.png)
 Keep any failing results visible and record their cause and fix.
