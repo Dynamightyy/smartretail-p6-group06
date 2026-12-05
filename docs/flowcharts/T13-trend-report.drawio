@@ -1,7 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="ChatGPT">
   <diagram id="T13-trend-fixed" name="T13-trend-report">
-    <mxGraphModel dx="3121" dy="4097" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="2500" math="0" shadow="0">
+    <mxGraphModel dx="2146" dy="1098" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="2500" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -53,13 +52,13 @@
         <mxCell id="na" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Set conversion = N/A&lt;br&gt;(invalid value)" vertex="1">
           <mxGeometry height="70" width="230" x="870" y="1570" as="geometry" />
         </mxCell>
-        <mxCell id="calc_conv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Calculate conversion =&lt;br&gt;100.0 Ã— orders / visitors" vertex="1">
+        <mxCell id="calc_conv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Calculate conversion =&lt;br&gt;100.0 * orders / visitors" vertex="1">
           <mxGeometry height="70" width="270" x="1300" y="1570" as="geometry" />
         </mxCell>
         <mxCell id="merge_conv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Continue KPI calculations" vertex="1">
           <mxGeometry height="60" width="240" x="1080" y="1730" as="geometry" />
         </mxCell>
-        <mxCell id="calc_ach" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Calculate target achievement =&lt;br&gt;100.0 Ã— revenue / target_revenue&lt;br&gt;(when target_revenue &amp;gt; 0)" vertex="1">
+        <mxCell id="calc_ach" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Calculate target achievement =&lt;br&gt;100.0 * revenue / target_revenue&lt;br&gt;(when target_revenue &amp;gt; 0)" vertex="1">
           <mxGeometry height="85" width="320" x="1040" y="1850" as="geometry" />
         </mxCell>
         <mxCell id="alerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Generate alert codes (concatenate in order):&lt;br&gt;H if stockouts &amp;gt; 3&lt;br&gt;H if conversion is valid and &amp;gt;= 0 and &amp;lt; 20%&lt;br&gt;M if target revenue &amp;gt; 0 and achievement &amp;lt; 80%&lt;br&gt;Use - if no alerts" vertex="1">
@@ -102,7 +101,12 @@
         </mxCell>
         <mxCell id="e8" edge="1" parent="1" source="skip" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="filter_loop" value="Next input record">
           <mxGeometry relative="1" as="geometry">
-            <Array as="points"><mxPoint x="1600" y="622" /><mxPoint x="1600" y="240" /><mxPoint x="850" y="240" /></Array></mxGeometry>
+            <Array as="points">
+              <mxPoint x="1600" y="622" />
+              <mxPoint x="1600" y="240" />
+              <mxPoint x="850" y="240" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e9" edge="1" parent="1" source="filter_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="empty" value="No">
           <mxGeometry relative="1" as="geometry" />
@@ -149,9 +153,16 @@
         <mxCell id="e23" edge="1" parent="1" source="alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="printrow" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e24" edge="1" parent="1" source="printrow" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="loop" value="Next record">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points"><mxPoint x="1720" y="2237" /><mxPoint x="1720" y="1210" /><mxPoint x="940" y="1210" /><mxPoint x="940" y="1295" /></Array></mxGeometry>
+        <mxCell id="e24" edge="1" parent="1" source="printrow" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=0.905;exitY=0.51;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;" target="loop" value="Next record">
+          <mxGeometry relative="1" x="0.012" as="geometry">
+            <Array as="points">
+              <mxPoint x="1321.5" y="2237" />
+              <mxPoint x="1720" y="2237" />
+              <mxPoint x="1720" y="1210" />
+              <mxPoint x="940" y="1210" />
+              <mxPoint x="940" y="1295" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e25" edge="1" parent="1" source="loop" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.897;entryY=0.493;entryDx=0;entryDy=0;entryPerimeter=0;" target="total" value="No">
           <mxGeometry relative="1" x="-0.0686" as="geometry">

@@ -535,24 +535,26 @@ cout << "Previous Stockout Products: "
     1
 });
     }
-
+ostringstream conversionStream;
+conversionStream << fixed << setprecision(2) << conversion;
     if (conversion >= 0 && conversion < 20.0) {
         alerts.push_back({
     "HIGH",
     "Low Conversion",
-    "Conversion rate: " + to_string(conversion) +
+    "Conversion rate: " + conversionStream.str() +
         "% (threshold: < 20%)",
     "Review customer engagement",
     1
 });
     }
-
+ostringstream achievementStream;
+achievementStream << fixed << setprecision(2) << achievement;
     if (currentRecord.target_revenue > 0 &&
     achievement < 80.0) {
         alerts.push_back({
     "MEDIUM",
     "Sales Below Target",
-    "Target achievement: " + to_string(achievement) +
+    "Target achievement: " + achievementStream.str() +
         "% (threshold: < 80%)",
     "Add staff support",
     2

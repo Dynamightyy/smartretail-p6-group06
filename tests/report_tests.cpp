@@ -100,6 +100,17 @@ check(
     "T12: Display all alert details"
 );
 
+// T12: Exact formatting of alert detail percentages
+check(
+    dailyOutput.find(
+        "Details: Conversion rate: 15.00% (threshold: < 20%)"
+    ) != string::npos &&
+    dailyOutput.find(
+        "Details: Target achievement: 71.00% (threshold: < 80%)"
+    ) != string::npos,
+    "T12: Format alert detail percentages to exactly two decimal places"
+);
+
 // T12: Alerts must appear before recommended actions
 size_t alertsPosition = dailyOutput.find("--- Alerts ---");
 size_t actionsPosition = dailyOutput.find("--- Recommended Actions ---");

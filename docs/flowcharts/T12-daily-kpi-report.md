@@ -1,4 +1,4 @@
-﻿# T12 - Daily KPI Report Flowchart and Pseudocode
+# T12 - Daily KPI Report Flowchart and Pseudocode
 
 ## 1. Flowchart
 
@@ -39,20 +39,28 @@ FUNCTION printReport(records, storeId, date)
 
     IF a previous available record exists THEN
 
-        CALCULATE previous conversion rate
-        CALCULATE previous target achievement
+    CALCULATE previous conversion rate
+    CALCULATE previous target achievement
 
-        IF current and previous conversion rates are valid THEN
-            DISPLAY conversion rate change
-        ELSE
-            DISPLAY conversion rate change as N/A
-        END IF
+    DISPLAY previous date
+    DISPLAY previous conversion rate
+    DISPLAY previous target achievement
+    DISPLAY previous stockout products
 
-        DISPLAY target achievement change
-
+    IF current and previous conversion rates are valid THEN
+        CALCULATE conversion rate change in percentage points
+        DISPLAY conversion rate change
     ELSE
-        DISPLAY that no previous available record exists
+        DISPLAY conversion rate change as N/A
     END IF
+
+    CALCULATE target achievement change in percentage points
+    DISPLAY target achievement change
+
+ELSE
+    DISPLAY that no previous available record exists
+END IF
+
 
     CREATE an empty alert list
 
@@ -75,17 +83,29 @@ FUNCTION printReport(records, storeId, date)
         HIGH alerts before MEDIUM alerts
         Preserve the original order for equal priorities
 
-    DISPLAY alerts and proposed actions
+   DISPLAY ALERTS
 
-    IF alert list is empty THEN
-        DISPLAY that no alerts exist
-    ELSE
-        FOR each alert in the sorted list
-            DISPLAY alert severity and name
-            DISPLAY proposed action
-            DISPLAY status as PENDING
-        END FOR
-    END IF
+IF alert list is empty THEN
+    DISPLAY that no alerts exist
+ELSE
+    FOR each alert in the sorted list
+        DISPLAY alert severity and name
+        DISPLAY alert details
+    END FOR
+END IF
+
+DISPLAY RECOMMENDED ACTIONS
+
+IF alert list is empty THEN
+    DISPLAY that no recommended actions exist
+ELSE
+    FOR each alert in the sorted list
+        DISPLAY proposed action
+        DISPLAY status as PENDING
+    END FOR
+END IF
+
+DISPLAY number of pending actions
 
 END FUNCTION
 ```
