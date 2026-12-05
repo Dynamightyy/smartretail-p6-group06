@@ -195,7 +195,7 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T05 | Validate CSV records, skip invalid rows and print warnings with line numbers | `isValidDate()`, `loadDailyStore()` | Ly Ly | Thanh Thảo | [Flowchart and pseudocode](docs/flowcharts/T04-T05-data-input-validation.md) | [#9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9), [#20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20) |
 | T06 | Calculate conversion and target achievement; handle zero denominators | `calculateKPI()` | Thu Hoài | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T06-kpi.md) | [#12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12) |
 | T07 | Filter store records, sort dates, recursively find the selected date and locate the previous available date | `filterStoreDays()`, `sortDaysByDate()`, `findDay()`, `previousDay()` | Thu Hoài | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T07-date-processing.md) | [#22](https://github.com/Dynamightyy/smartretail-p6-group06/pull/22) |
-| T08 | Compare the selected day with the previous available day | `compareDays()` | Thu Hoài | Thanh Thảo | Required | Pending |
+| T08 | Compare the selected day with the previous available day | `DayComparison`, `compareDays()` | Thu Hoài | Thanh Thảo | [Flowchart and pseudocode](docs/flowcharts/T08-compare-days.md) |[#26](https://github.com/Dynamightyy/smartretail-p6-group06/pull/26) |
 | T09 | Check inventory, conversion and target alert rules | `checkInventory()`, `checkConversion()`, `checkTarget()` | Bích Thủy | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T09-alert-rules.md) | [#18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18) |
 | T10 | CORE: generate daily alerts and sort by severity using stable bubble sort | `evaluateDay()`, `sortAlerts()` | Bích Thủy | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T10-evaluate-day.md) | [#19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19) |
 | T11 | Create one proposed action per alert with PENDING status | `createProposedActions()` | Bích Thủy | Thanh Thảo | Required | Pending |
@@ -235,3 +235,6 @@ We used ChatGPT for explanations and reference drafts while developing
 the T07 functions, flowcharts, pseudocode, and tests. We reviewed and
 adapted the suggestions based on the project requirements and verified
 the final work myself.
+ChatGPT assisted with the T08 design, implementation draft, flowchart,
+pseudocode and tests. Thu Hoai is responsible for reviewing,
+understanding and verifying the submitted work.
