@@ -10,7 +10,7 @@
         <mxCell id="reference" value="T12-T14 refactor | shared T06-T11 dependencies; CLI remains owned by T15." vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=11.5;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
           <mxGeometry as="geometry" x="32.5" y="41.5" width="1285.0" height="25.0" />
         </mxCell>
-        <mxCell id="s" value="Start: printTrend(records, storeId)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+        <mxCell id="s" value="Start: printTrend(out, records, storeId)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="75.0" width="500.0" height="45.0" />
         </mxCell>
         <mxCell id="f" value="days = filterStoreDays(records, storeId)&#10;sortDaysByDate(days)" vertex="1" parent="1" style="shape=process;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
@@ -19,13 +19,13 @@
         <mxCell id="empty" value="days.empty() ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="245.0" width="500.0" height="70.0" />
         </mxCell>
-        <mxCell id="err" value="Print no-data error" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="err" value="Print no-data error to cerr" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="800.0" y="255.0" width="450.0" height="45.0" />
         </mxCell>
-        <mxCell id="bad" value="End: return (void)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+        <mxCell id="bad" value="End: return false" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="800.0" y="350.0" width="450.0" height="45.0" />
         </mxCell>
-        <mxCell id="header" value="Print TREND heading and columns" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="header" value="Print TREND heading with day count and columns" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="355.0" width="500.0" height="45.0" />
         </mxCell>
         <mxCell id="init" value="Begin FOR EACH day IN days" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
@@ -61,7 +61,7 @@
         <mxCell id="row" value="Print day.date and conversion with 2 decimals" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="1140.0" width="500.0" height="45.0" />
         </mxCell>
-        <mxCell id="na" value="Print day.date and N/A conversion" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="na" value="Print day.date and n/a conversion" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="800.0" y="1140.0" width="450.0" height="45.0" />
         </mxCell>
         <mxCell id="j2" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#243b53;strokeColor=#243b53;">
@@ -73,10 +73,10 @@
         <mxCell id="next" value="Advance day loop" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="1335.0" width="500.0" height="45.0" />
         </mxCell>
-        <mxCell id="count" value="Print total available days = days.size()" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="count" value="All days printed" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="800.0" y="1400.0" width="450.0" height="45.0" />
         </mxCell>
-        <mxCell id="end" value="End: return (void)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+        <mxCell id="end" value="End: return true" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="800.0" y="1475.0" width="450.0" height="37.5" />
         </mxCell>
         <mxCell id="edge0" value="" edge="1" parent="1" source="s" target="f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">

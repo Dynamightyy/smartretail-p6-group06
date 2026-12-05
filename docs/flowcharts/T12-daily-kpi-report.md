@@ -4,7 +4,9 @@ Owner: Thanh Thao. Reviewers verify this documentation against the final source.
 
 ## Scope and dependencies
 
-`printReport(records, storeId, date)` prints the selected day. It does not
+`printReport(out, records, storeId, date)` prints the selected day to `out`
+in the layout of section 6 of the brief and returns `true`. It returns `false`
+when the store/date has no data, so the caller can stop. It does not
 implement KPI formulas, CSV validation, date sorting/searching, alert rules,
 alert sorting or action generation. Those responsibilities remain in T04-T11.
 
@@ -16,16 +18,17 @@ alert sorting or action generation. Those responsibilities remain in T04-T11.
 | T11 `createProposedActions` | Ordered `vector<ProposedAction>` with initial PENDING status |
 
 Input records have passed CSV validation. A missing selection prints a clear
-error and returns. A missing previous record does not prevent the report.
-An unavailable conversion or conversion difference prints N/A. Rates and
-differences are formatted to two decimals. Alert details are printed directly
+error to `cerr` and returns `false`. A missing previous record does not prevent
+the report. An unavailable conversion prints n/a and its change is omitted.
+Rates and differences are formatted to two decimals; revenue is shown in
+millions of VND with one decimal (71.0M VND). Alert details are printed directly
 from `Alert.detail`, and action text/status directly from T11's result.
 
 ## Flowchart
 
 One function is split across four pages. Connector A links page 1 to page 2,
 B links page 2 to page 3, and C links page 3 to page 4. There is one Start;
-early and normal return paths both return void.
+the early path returns false and the normal path returns true.
 
 ![T12 selection and shared modules](T12-daily-kpi-report.png)
 ![T12 KPI values and comparison](T12-previous-comparison.png)
@@ -38,63 +41,55 @@ Every PNG contains the same editable source and is exported at 200%.
 ## Pseudocode
 
 ```text
-FUNCTION printReport(records, storeId, date)
+FUNCTION printReport(out, records, storeId, date) RETURNS bool
     days <- filterStoreDays(records, storeId)
     CALL sortDaysByDate(days)
     currentIndex <- findDay(days, date, 0, SIZE(days) - 1)
     IF currentIndex = -1 THEN
-        PRINT no-data error
-        RETURN
+        PRINT no-data error TO cerr
+        RETURN false
     END IF
-    currentRecord <- reference to days[currentIndex]
+    current <- reference to days[currentIndex]
     comparison <- compareDays(days, currentIndex)
-    alerts <- evaluateDay(currentRecord)
+    alerts <- evaluateDay(current)
     actions <- createProposedActions(alerts)
 
-    PRINT heading, storeId, date, visitors and orders
-    IF comparison.currentKPI.conversionValid THEN
-        PRINT current conversion to two decimals
-    ELSE
-        PRINT conversion as N/A
+    PRINT "DAILY STORE REPORT - " storeId date, dashed line
+    PRINT visitors and orders
+    PRINT current conversion (formatRate: two decimals, or n/a)
+    IF comparison.hasPrevious THEN
+        PRINT "(previous X%, up/down D pts)" (formatChange; change omitted when n/a)
     END IF
-    PRINT revenue, current target achievement and current stockouts
-
-    IF NOT comparison.hasPrevious THEN
-        PRINT no previous available record
-    ELSE
-        PRINT comparison.previousDate
-        IF comparison.previousKPI.conversionValid THEN
-            PRINT previous conversion to two decimals
-        ELSE
-            PRINT previous conversion as N/A
-        END IF
-        PRINT previous target achievement and previous stockouts
-        IF comparison.conversionChangeValid THEN
-            PRINT comparison.conversionChangePts
-        ELSE
-            PRINT conversion change as N/A
-        END IF
-        PRINT comparison.targetChangePts
+    PRINT revenue / 1,000,000 with one decimal + "M VND"
+    PRINT current target achievement
+    IF comparison.hasPrevious THEN
+        PRINT "(previous X%, up/down D pts)"
     END IF
+    PRINT current stockouts
+    IF comparison.hasPrevious THEN
+        PRINT "(previous N)"
+    END IF
+    PRINT "Compared with: " previousDate, or "none (first day with data)"
 
     PRINT ALERTS heading
     IF alerts is empty THEN
-        PRINT no alerts
-    ELSE
-        FOR EACH alert IN alerts
-            PRINT severity label, alert.type and alert.detail
-        END FOR
+        PRINT "No alerts"
     END IF
+    FOR EACH alert IN alerts
+        PRINT [HIGH] or [MEDIUM], alert.type and alert.detail
+    END FOR
 
-    PRINT RECOMMENDED ACTIONS heading
+    PRINT RECOMMENDED ACTIONS / Approval heading
     IF actions is empty THEN
-        PRINT no recommended actions
-    ELSE
-        FOR i <- 0 WHILE i < SIZE(actions), INCREMENT i
-            PRINT i + 1, actions[i].action and actions[i].status
-        END FOR
+        PRINT "No recommended actions"
     END IF
-    PRINT pending-action count = SIZE(actions)
+    pending <- 0
+    FOR i <- 0 WHILE i < SIZE(actions), INCREMENT i
+        PRINT i + 1, actions[i].action and actions[i].status
+        IF actions[i].status = "PENDING" THEN pending <- pending + 1
+    END FOR
+    PRINT "Waiting for manager approval: " pending
+    RETURN true
 END FUNCTION
 ```
 

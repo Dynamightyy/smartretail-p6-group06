@@ -17,14 +17,14 @@ at 200% resolution.
 ## Pseudocode
 
 ```text
-FUNCTION printTrend(records, storeId)
+FUNCTION printTrend(out, records, storeId) RETURNS bool
     days <- filterStoreDays(records, storeId)
     CALL sortDaysByDate(days)
     IF days is empty THEN
-        PRINT no-data error
-        RETURN
+        PRINT no-data error TO cerr
+        RETURN false
     END IF
-    PRINT trend heading and columns
+    PRINT "TREND - " storeId " (" SIZE(days) " days)" and column headings
     FOR EACH day IN days
         kpi <- calculateKPI(day)
         alerts <- evaluateDay(day)
@@ -37,16 +37,16 @@ FUNCTION printTrend(records, storeId)
         IF kpi.conversionValid THEN
             PRINT conversion with two decimals
         ELSE
-            PRINT conversion as N/A
+            PRINT conversion as n/a
         END IF
         PRINT target achievement, day.stockouts and codes
     END FOR
-    PRINT total available days = SIZE(days)
+    RETURN true
 END FUNCTION
 ```
 
 The shared alert list already has stable severity/rule order. Therefore the
-sample row on 2026-08-21 prints HHM. A zero-visitor day has N/A conversion;
+sample row on 2026-08-21 prints HHM. A zero-visitor day has n/a conversion;
 the shared module decides whether its other alert rules trigger. The input
 records are not changed.
 

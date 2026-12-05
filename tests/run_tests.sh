@@ -1,20 +1,20 @@
 #!/bin/bash
-
+# Build and run every test driver from the repository root.
+# test_*.cpp also picks up test drivers added by later PRs.
 set -e
 
-# Move to the repository root
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-
-echo "===== Building T12-T14 report tests ====="
-
 mkdir -p bin
 
-g++ -std=c++17 -Wall -Wextra \
-    tests/report_tests.cpp \
-    -o bin/report_tests.exe
+for test in tests/report_tests.cpp tests/T07-date-processing-test.cpp \
+            tests/T08-compare-days-test.cpp tests/test_*.cpp; do
+    name="$(basename "$test" .cpp)"
+    echo ""
+    echo "===== $name ====="
+    g++ -std=c++17 -Wall -Wextra -Wpedantic "$test" -o "bin/$name.exe"
+    "./bin/$name.exe"
+done
 
 echo ""
-echo "===== Running T12-T14 report tests ====="
-
-./bin/report_tests.exe
+echo "All test drivers passed."

@@ -238,3 +238,7 @@ understanding and verifying the submitted work.
 ChatGPT assisted with the T12-T14 refactoring draft, flowcharts,
 pseudocode and tests. Thu Hoai assisted Thanh Thao with the
 integration review.
+Claude (Anthropic) assisted Thanh Thao with the T12-T14 output-format
+fixes (section 6 layout, bool returns, ostream parameter), the
+report tests and the matching pseudocode updates. Thanh Thao is
+responsible for reviewing, understanding and verifying this work.

@@ -1,7 +1,7 @@
 # T14 - Summary using shared KPI and alert results
 
 Owner: Thanh Thao. `calculateSummary(records, storeId)` returns StoreSummary.
-`printSummary(summary, storeId)` prints that result. Validated input records
+`printSummary(out, summary)` prints that result. Validated input records
 are filtered and sorted through T07. T06 calculates each KPI; T10 evaluates
 the alerts for each day. No formulas or alert thresholds are repeated here.
 
@@ -61,17 +61,17 @@ FUNCTION calculateSummary(records, storeId) RETURNS StoreSummary
     RETURN summary
 END FUNCTION
 
-FUNCTION printSummary(summary, storeId)
-    PRINT heading, storeId, highAlertDays and totalDays
+FUNCTION printSummary(out, summary)
+    PRINT SUMMARY heading
+    PRINT "Days with HIGH alerts: " highAlertDays "/" totalDays
     IF summary.hasValidConversion THEN
-        PRINT lowestConversion and lowestConversionDate
+        PRINT "Lowest conversion: " lowestConversionDate " (" lowestConversion "%)"
     ELSE
-        PRINT no valid conversion rate
+        PRINT "Lowest conversion: n/a"
     END IF
-    IF summary.longestAlertStreak > 0 THEN
-        PRINT streak length, start date and end date
-    ELSE
-        PRINT no alert streak found
+    PRINT "Longest alert streak: " longestAlertStreak " days"
+    IF longestAlertStreak > 0 THEN
+        PRINT " (" streakStartDate " -> " streakEndDate ")"
     END IF
 END FUNCTION
 ```
