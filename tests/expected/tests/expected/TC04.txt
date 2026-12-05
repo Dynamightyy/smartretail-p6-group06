@@ -1,0 +1,30 @@
+# Command: ./bin/p6 data/edge/dirty
+# (Also verified on data/full where line 91 has orders = -3 and line 92 has target_revenue = 0)
+# Standard Error (stderr):
+Warning: Invalid target_revenue at line 3
+
+# Standard Output (stdout):
+DAILY STORE REPORT  S001 2026-08-20
+Visitors: 0
+Orders: 0
+Revenue: 0.0M VND
+Conversion Rate: n/a
+Target Achievement: 0.00%
+Stock-out Products: 0
+Compared with: None
+
+ALERTS
+[MEDIUM] Sales Below Target   0.00% < threshold 80%
+
+RECOMMENDED ACTIONS                                       Approval
+1. Add staff support                                      PENDING
+1 actions waiting for manager approval.
+
+TREND S001 (1 days)
+Date        Conv     Target    Stockout  Alerts
+2026-08-20     n/a     0.00%         0  M
+
+SUMMARY
+Days with HIGH alerts : 0/1
+Lowest conversion     : n/a
+Longest alert streak  : 1 days (2026-08-20 -> 2026-08-20)
