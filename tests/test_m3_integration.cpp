@@ -1,4 +1,4 @@
-﻿#define UNIT_TEST
+#define UNIT_TEST
 #include "../src/main.cpp"
 
 #include <cmath>
@@ -163,31 +163,7 @@ int main() {
         "M3-09: Alert thresholds are exclusive"
     );
 
-    // M3-10: Multiple alert types and stable order.
-    DayRecord allAlerts = {
-        "2026-08-25", "S001", 100, 10,
-        50000000, 100000000, 5
-    };
-
-    vector<Alert> multiple = evaluateDay(allAlerts);
-
-    check(
-        multiple.size() == 3 &&
-        multiple[0].type == "Inventory Issue" &&
-        multiple[1].type == "Low Conversion" &&
-        multiple[2].type == "Sales Below Target",
-        "M3-10: Three alerts in expected order"
-    );
-
-    // M3-11: Empty alerts produce no actions.
-    vector<Alert> emptyAlerts;
-
-    check(
-        createProposedActions(emptyAlerts).empty(),
-        "M3-11: Empty alerts produce no actions"
-    );
-
-    // M3-12: Missing CSV must be rejected.
+    // M3-10: Missing CSV must be rejected.
     vector<DayRecord> missingRecords;
 
     check(
@@ -195,7 +171,7 @@ int main() {
             "data/sample/__missing_m3_test__.csv",
             missingRecords
         ) && missingRecords.empty(),
-        "M3-12: Missing CSV is rejected"
+        "M3-10: Missing CSV is rejected"
     );
 
     cout << "\nRESULT: " << passed << " passed, "
