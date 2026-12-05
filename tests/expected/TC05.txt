@@ -1,5 +1,1 @@
-# Command: ./bin/p6 data/edge/empty
-# Expected behavior:
-# - CSV header is valid, 0 valid data records exist.
-# - Program prints a clear error message reporting no data for store S001 / empty dataset and exits cleanly (non-zero status, no crash).
 Error: No data available in data/edge/empty/daily_store.csv
