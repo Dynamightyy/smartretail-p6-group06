@@ -196,9 +196,9 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T09 | Check inventory, conversion and target alert rules | `checkInventory()`, `checkConversion()`, `checkTarget()` | Bích Thủy | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T09-alert-rules.md) | [#18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18) |
 | T10 | CORE: generate daily alerts and sort by severity using stable bubble sort | `evaluateDay()`, `sortAlerts()` | Bích Thủy | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T10-evaluate-day.md) | [#19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19) |
 | T11 | Create one proposed action per alert with PENDING status | `createProposedActions()` | Bích Thủy | Thanh Thảo | Required | Pending |
-| T12 | Print the daily KPI report, alerts and proposed actions | `printReport()` | Thanh Thảo | Thu Hoài | Required | Pending |
-| T13 | Print the TREND table for every available day of the selected store | `printTrend()` | Thanh Thảo | Bích Thủy | Required | Pending |
-| T14 | Calculate and print HIGH-alert days, lowest conversion and longest alert streak | `calculateSummary()`, `printSummary()` | Thanh Thảo | Ly Ly | Required | Pending |
+| T12 | Print the daily KPI report, alerts and proposed actions | `printReport()` | Thanh Thảo | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T12-daily-kpi-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) |
+| T13 | Print the TREND table for every available day of the selected store | `printTrend()` | Thanh Thảo | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T13-trend-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) |
+| T14 | Calculate and print HIGH-alert days, lowest conversion and longest alert streak | `calculateSummary()`, `printSummary()` | Thanh Thảo | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T14-summary-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) |
 | T15 | Handle command-line arguments, defaults, errors and the overall program flow | `main()` | Ly Ly | Thanh Thảo | Required | Pending |
 | T16 | Document overall flow, function relationships, structs, input/output and algorithms | `docs/architecture.md` | Ly Ly | Thanh Thảo | Not needed | [#21](https://github.com/Dynamightyy/smartretail-p6-group06/pull/21) |
 | T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | Pending |

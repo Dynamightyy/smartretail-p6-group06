@@ -405,6 +405,7 @@ double calculateTargetAchievement(const DayRecord& record) {
 struct ReportAlert {
     string severity;
     string name;
+    string detail;
     string action;
     int priority;
 };
@@ -495,6 +496,18 @@ const DayRecord& currentRecord = records[currentIndex];
 
     double previousAchievement =
         calculateTargetAchievement(previousRecord);
+        cout << "Previous Conversion Rate: ";
+if (previousConversion < 0) {
+    cout << "N/A\n";
+} else {
+    cout << previousConversion << "%\n";
+}
+
+cout << "Previous Target Achievement: "
+     << previousAchievement << "%\n";
+
+cout << "Previous Stockout Products: "
+     << previousRecord.stockouts << "\n";
 
         if (conversion >= 0 && previousConversion >= 0) {
             cout << "Conversion Rate Change: "
@@ -514,30 +527,36 @@ const DayRecord& currentRecord = records[currentIndex];
 
     if (currentRecord.stockouts > 3) {
         alerts.push_back({
-            "HIGH",
-            "Inventory Issue",
-            "Check and restock shelves",
-            1
-        });
+    "HIGH",
+    "Inventory Issue",
+    "Stockout products: " + to_string(currentRecord.stockouts) +
+        " (threshold: > 3)",
+    "Check and restock shelves",
+    1
+});
     }
 
     if (conversion >= 0 && conversion < 20.0) {
         alerts.push_back({
-            "HIGH",
-            "Low Conversion",
-            "Review customer engagement",
-            1
-        });
+    "HIGH",
+    "Low Conversion",
+    "Conversion rate: " + to_string(conversion) +
+        "% (threshold: < 20%)",
+    "Review customer engagement",
+    1
+});
     }
 
     if (currentRecord.target_revenue > 0 &&
     achievement < 80.0) {
         alerts.push_back({
-            "MEDIUM",
-            "Sales Below Target",
-            "Add staff support",
-            2
-        });
+    "MEDIUM",
+    "Sales Below Target",
+    "Target achievement: " + to_string(achievement) +
+        "% (threshold: < 80%)",
+    "Add staff support",
+    2
+});
     }
 
     // Stable bubble sort: HIGH alerts before MEDIUM alerts
@@ -551,22 +570,33 @@ const DayRecord& currentRecord = records[currentIndex];
         }
     }
 
-    // Display alerts and proposed actions
-    cout << "\n--- Alerts and Proposed Actions ---\n";
+    // Display alerts first
+cout << "\n--- Alerts ---\n";
 
-    if (alerts.empty()) {
-        cout << "No alerts. All KPI conditions are acceptable.\n";
-    } else {
-        for (size_t i = 0; i < alerts.size(); i++) {
-            cout << i + 1 << ". [" << alerts[i].severity
-                 << "] " << alerts[i].name << "\n";
+if (alerts.empty()) {
+    cout << "No alerts. All KPI conditions are acceptable.\n";
+} else {
+    for (size_t i = 0; i < alerts.size(); i++) {
+        cout << i + 1 << ". [" << alerts[i].severity
+             << "] " << alerts[i].name << "\n";
 
-            cout << "   Proposed Action: "
-                 << alerts[i].action << "\n";
-
-            cout << "   Status: PENDING\n";
-        }
+        cout << "   Details: " << alerts[i].detail << "\n";
     }
+}
+
+// Display recommended actions after alerts
+cout << "\n--- Recommended Actions ---\n";
+
+if (alerts.empty()) {
+    cout << "No recommended actions.\n";
+} else {
+    for (size_t i = 0; i < alerts.size(); i++) {
+        cout << i + 1 << ". " << alerts[i].action << "\n";
+        cout << "   Status: PENDING\n";
+    }
+}
+
+cout << "Pending Actions: " << alerts.size() << "\n";
 
     cout << "\n=====================================\n";
 }

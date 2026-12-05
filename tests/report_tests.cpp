@@ -80,6 +80,57 @@ check(
     zeroVisitorOutput.find("Conversion Rate: N/A") != string::npos,
     "T12: Display N/A when visitors are zero"
 );
+// T12: Previous available date KPI values
+check(
+    dailyOutput.find("Previous Date: 2026-08-20") != string::npos &&
+    dailyOutput.find("Previous Conversion Rate: 20.67%") != string::npos &&
+    dailyOutput.find("Previous Target Achievement: 82.50%") != string::npos &&
+    dailyOutput.find("Previous Stockout Products: 3") != string::npos,
+    "T12: Display previous available date KPI values"
+);
+
+// T12: Alert details for all triggered rules
+check(
+    dailyOutput.find("[HIGH] Inventory Issue") != string::npos &&
+    dailyOutput.find("[HIGH] Low Conversion") != string::npos &&
+    dailyOutput.find("[MEDIUM] Sales Below Target") != string::npos &&
+    dailyOutput.find("Details: Stockout products: 5") != string::npos &&
+    dailyOutput.find("Details: Conversion rate:") != string::npos &&
+    dailyOutput.find("Details: Target achievement:") != string::npos,
+    "T12: Display all alert details"
+);
+
+// T12: Alerts must appear before recommended actions
+size_t alertsPosition = dailyOutput.find("--- Alerts ---");
+size_t actionsPosition = dailyOutput.find("--- Recommended Actions ---");
+
+check(
+    alertsPosition != string::npos &&
+    actionsPosition != string::npos &&
+    alertsPosition < actionsPosition,
+    "T12: Display alerts before recommended actions"
+);
+
+// T12: Pending action count
+check(
+    dailyOutput.find("Pending Actions: 3") != string::npos,
+    "T12: Display the correct number of pending actions"
+);
+
+// T12: Every proposed action starts as PENDING
+size_t pendingCount = 0;
+size_t searchPosition = 0;
+
+while ((searchPosition = dailyOutput.find(
+            "Status: PENDING", searchPosition)) != string::npos) {
+    pendingCount++;
+    searchPosition += string("Status: PENDING").length();
+}
+
+check(
+    pendingCount == 3,
+    "T12: Mark all recommended actions as PENDING"
+);
 
     // T13: Trend report
     string trendOutput = captureReportOutput([&]() {
