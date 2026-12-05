@@ -840,33 +840,58 @@ void printSummary(const StoreSummary& summary,
     cout << "==========================================\n";
 }
 
+
 #ifndef UNIT_TEST
-int main() {
+int main(int argc, char* argv[]) {
     vector<DayRecord> records;
 
-    if (!loadDailyStore("data/sample/daily_store.csv", records)) {
+    // Read dataset directory from command-line arguments
+    string dataFolder = (argc > 1)
+        ? argv[1]
+        : "data/sample";
+
+    string filePath = dataFolder + "/daily_store.csv";
+
+    if (!loadDailyStore(filePath, records)) {
         return 1;
     }
 
     cout << "Total records: " << records.size() << "\n";
-    cout << fixed << setprecision(2);
 
-    for (const DayRecord& d : records) {
-        KPIResult kpi = calculateKPI(d);
+    // Select store
+    string storeId = (argc > 2)
+        ? argv[2]
+        : "S001";
 
-        cout << "\nDate: " << d.date
-             << " | Store: " << d.store_id << "\n";
+    // Find the latest available date if no date is supplied
+    string date;
 
-        cout << "Conversion: ";
-        if (kpi.conversionValid) {
-            cout << kpi.conversion << "%\n";
-        } else {
-            cout << "n/a\n";
+    if (argc > 3) {
+        date = argv[3];
+    } else {
+        for (const DayRecord& record : records) {
+            if (record.store_id == storeId &&
+                record.date > date) {
+                date = record.date;
+            }
         }
-
-        cout << "Target achievement: "
-             << kpi.targetAchievement << "%\n";
     }
+
+    if (date.empty()) {
+        cerr << "Error: No data found for store "
+             << storeId << ".\n";
+        return 1;
+    }
+
+    // T12: Daily KPI report
+    printReport(records, storeId, date);
+
+    // T13: Trend report
+    printTrend(records, storeId);
+
+    // T14: Summary report
+    StoreSummary summary = calculateSummary(records, storeId);
+    printSummary(summary, storeId);
 
     return 0;
 }
