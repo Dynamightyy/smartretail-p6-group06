@@ -22,11 +22,8 @@
         <mxCell id="push" value="Append item to actions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="215" y="505" width="230" height="45" as="geometry" />
         </mxCell>
-        <mxCell id="ret" value="Return actions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="530" y="252" width="160" height="46" as="geometry" />
-        </mxCell>
-        <mxCell id="end" value="End" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="550" y="340" width="120" height="45" as="geometry" />
+        <mxCell id="end" value="End&#xa;Return actions" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="242" width="180" height="66" as="geometry" />
         </mxCell>
         <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="start" target="init">
           <mxGeometry relative="1" as="geometry" />
@@ -48,10 +45,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="No" style="edgeStyle=orthogonalEdgeStyle;html=1;fontStyle=1;" edge="1" parent="1" source="loop" target="ret">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="ret" target="end">
+        <mxCell id="e6" value="No" style="edgeStyle=orthogonalEdgeStyle;html=1;fontStyle=1;" edge="1" parent="1" source="loop" target="end">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
