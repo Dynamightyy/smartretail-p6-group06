@@ -105,55 +105,55 @@
         <mxCell id="cv" value="comparison.currentKPI.conversionValid ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="155.0" width="500.0" height="75.0" />
         </mxCell>
-        <mxCell id="cvyes" value="Print current conversion with 2 decimals" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="cvyes" value="convText = conversion, 2 decimals" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="260.0" width="500.0" height="45.0" />
         </mxCell>
-        <mxCell id="cvno" value="Print current conversion as n/a" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="cvno" value="convText = n/a" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="725.0" y="260.0" width="400.0" height="45.0" />
         </mxCell>
         <mxCell id="j0" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#243b53;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="298.0" y="352.0" width="4.0" height="4.0" />
         </mxCell>
-        <mxCell id="fields" value="Print revenue (M VND), target achievement and stockouts" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="fields" value="revText = revenue / 1,000,000, 1 decimal + M VND" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="390.0" width="500.0" height="45.0" />
         </mxCell>
         <mxCell id="prev" value="comparison.hasPrevious ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="475.0" width="500.0" height="75.0" />
         </mxCell>
-        <mxCell id="none" value="Print Compared with: none (first day with data)" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="none" value="Print Conversion, Revenue, Target and Stock-out lines; Compared with: none (first day with data)" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="725.0" y="490.0" width="400.0" height="45.0" />
         </mxCell>
-        <mxCell id="date" value="Print Compared with: comparison.previousDate" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="date" value="comparedWith = comparison.previousDate" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="585.0" width="500.0" height="45.0" />
         </mxCell>
         <mxCell id="pv" value="comparison.previousKPI.conversionValid ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="660.0" width="500.0" height="75.0" />
         </mxCell>
-        <mxCell id="pvyes" value="Print previous conversion with 2 decimals" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="pvyes" value="prevConv = previous conversion, 2 decimals" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="765.0" width="500.0" height="45.0" />
         </mxCell>
-        <mxCell id="pvno" value="Print previous conversion as n/a" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="pvno" value="prevConv = n/a" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="725.0" y="765.0" width="400.0" height="45.0" />
         </mxCell>
         <mxCell id="j1" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#243b53;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="298.0" y="857.0" width="4.0" height="4.0" />
         </mxCell>
-        <mxCell id="pf" value="Print previous target achievement and stockouts" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="pf" value="prevTarget, prevStock = previous target and stockouts" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="895.0" width="500.0" height="45.0" />
         </mxCell>
         <mxCell id="delta" value="comparison.conversionChangeValid ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="975.0" width="500.0" height="75.0" />
         </mxCell>
-        <mxCell id="dy" value="Print comparison.conversionChangePts" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="dy" value="convChange = up/down |conversionChangePts| pts (or no change)" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="1080.0" width="500.0" height="45.0" />
         </mxCell>
-        <mxCell id="dn" value="Omit conversion change (n/a)" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="dn" value="convChange omitted (n/a)" vertex="1" parent="1" style="html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="725.0" y="1080.0" width="400.0" height="45.0" />
         </mxCell>
         <mxCell id="j2" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#243b53;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="298.0" y="1157.0" width="4.0" height="4.0" />
         </mxCell>
-        <mxCell id="target" value="Print comparison.targetChangePts" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+        <mxCell id="target" value="Print lines with (previous prevConv, convChange), (previous prevTarget, up/down |targetChangePts| pts), (previous prevStock); Compared with" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
           <mxGeometry as="geometry" x="50.0" y="1190.0" width="500.0" height="45.0" />
         </mxCell>
         <mxCell id="B" value="B" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">

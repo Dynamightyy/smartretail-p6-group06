@@ -56,20 +56,35 @@ FUNCTION printReport(out, records, storeId, date) RETURNS bool
 
     PRINT "DAILY STORE REPORT - " storeId date, dashed line
     PRINT visitors and orders
-    PRINT current conversion (formatRate: two decimals, or n/a)
-    IF comparison.hasPrevious THEN
-        PRINT "(previous X%, up/down D pts)" (formatChange; change omitted when n/a)
+    IF comparison.currentKPI.conversionValid THEN
+        convText <- current conversion with two decimals
+    ELSE
+        convText <- "n/a"
     END IF
-    PRINT revenue / 1,000,000 with one decimal + "M VND"
-    PRINT current target achievement
-    IF comparison.hasPrevious THEN
-        PRINT "(previous X%, up/down D pts)"
+    revText <- revenue / 1,000,000 with one decimal + "M VND"
+
+    IF NOT comparison.hasPrevious THEN
+        PRINT Conversion (convText), Revenue (revText), Target and Stock-out lines
+        PRINT "Compared with: none (first day with data)"
+    ELSE
+        comparedWith <- comparison.previousDate
+        IF comparison.previousKPI.conversionValid THEN
+            prevConv <- previous conversion with two decimals
+        ELSE
+            prevConv <- "n/a"
+        END IF
+        prevTarget, prevStock <- previous target achievement and stockouts
+        IF comparison.conversionChangeValid THEN
+            convChange <- "up"/"down" |conversionChangePts| "pts" (or "no change")
+        ELSE
+            convChange omitted
+        END IF
+        PRINT Conversion convText "(previous " prevConv convChange ")"
+        PRINT Revenue revText
+        PRINT Target "(previous " prevTarget, up/down |targetChangePts| "pts)"
+        PRINT Stock-out "(previous " prevStock ")"
+        PRINT "Compared with: " comparedWith
     END IF
-    PRINT current stockouts
-    IF comparison.hasPrevious THEN
-        PRINT "(previous N)"
-    END IF
-    PRINT "Compared with: " previousDate, or "none (first day with data)"
 
     PRINT ALERTS heading
     IF alerts is empty THEN
