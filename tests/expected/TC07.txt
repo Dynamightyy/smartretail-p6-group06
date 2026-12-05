@@ -1,17 +1,11 @@
-# Command: ./bin/p6 data/full S001 2026-08-04
-# Standard Error (stderr):
-Warning: Invalid orders at line 91
-Warning: Invalid target_revenue at line 92
-
-# Standard Output (stdout):
-DAILY STORE REPORT  S001 2026-08-04
+DAILY STORE REPORT - S001 2026-08-04
 Visitors: 194
 Orders: 38
 Revenue: 88.8M VND
 Conversion Rate: 19.59% (previous 13.61%, up 5.98 pts)
 Target Achievement: 88.80% (previous 67.60%, up 21.20 pts)
-Stock-out Products: 5
-Compared with: 2026-08-03 (previous 1)
+Stock-out Products: 5 (previous 1)
+Compared with: 2026-08-03
 
 ALERTS
 [HIGH]   Inventory Issue      5 products out of stock
@@ -22,7 +16,7 @@ RECOMMENDED ACTIONS                                       Approval
 2. Review customer engagement                             PENDING
 2 actions waiting for manager approval.
 
-TREND S001 (30 days)
+TREND - S001 (30 days)
 Date        Conv     Target    Stockout  Alerts
 2026-08-01  22.49%    85.10%         3  -
 2026-08-02  25.98%   146.80%         5  H
