@@ -207,7 +207,7 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | Pending |
 | T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md` | Thanh Thảo | Bích Thủy | Not needed | Pending |
 | T19 | Prepare presentation slides and the live demo plan | `docs/slides.pdf` | Thanh Thảo | Bích Thủy | Not needed | Pending |
-| T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#8] https://github.com/Dynamightyy/smartretail-p6-group06/pull/8), [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28) |
+| T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#8] (https://github.com/Dynamightyy/smartretail-p6-group06/pull/8), [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28) |
 | T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | N/A |
 | T22 | Draw the overall project flowchart and document core alert flowcharts/pseudocode | [Overall flow](docs/flowcharts/T22-main-flow.md), [Core alerts](docs/flowcharts/T22-core-alerts.md) | Thu Hoài | Ly Ly | Required | [#13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13) |
 
