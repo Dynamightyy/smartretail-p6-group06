@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" pages="1">
+  <diagram id="t08-compareDays" name="compareDays">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1200.0" pageHeight="1215.0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="T08 - Compare KPIs with the previous available store day" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=17.5;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="32.5" y="12.5" width="1135.0" height="25.0" />
+        </mxCell>
+        <mxCell id="reference" value="T08 | reuses T06 calculateKPI and T07 previousDay; validated, sorted input." vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=11.5;fontFamily=Helvetica;strokeColor=none;fillColor=none;">
+          <mxGeometry as="geometry" x="32.5" y="41.5" width="1135.0" height="25.0" />
+        </mxCell>
+        <mxCell id="start" value="Start: compareDays(storeDays, currentIndex)" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="75.0" width="450.0" height="42.5" />
+        </mxCell>
+        <mxCell id="init" value="DayComparison result&#10;Default flags false; numeric placeholders 0" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="147.5" width="450.0" height="50.0" />
+        </mxCell>
+        <mxCell id="invalid" value="currentIndex &lt; 0 OR&#10;currentIndex &gt;= static_cast&lt;int&gt;(storeDays.size()) ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="85.0" y="227.5" width="360.0" height="85.0" />
+        </mxCell>
+        <mxCell id="badreturn" value="End: return result&#10;currentFound = false" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="710.0" y="242.5" width="425.0" height="55.0" />
+        </mxCell>
+        <mxCell id="current" value="current = reference to storeDays[currentIndex]&#10;result.currentFound = true&#10;Copy result.currentDate and result.currentStockouts" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="350.0" width="450.0" height="52.5" />
+        </mxCell>
+        <mxCell id="currentkpi" value="result.currentKPI = calculateKPI(current)" vertex="1" parent="1" style="shape=process;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="435.0" width="450.0" height="45.0" />
+        </mxCell>
+        <mxCell id="previous" value="previousIndex = previousDay(storeDays, currentIndex)" vertex="1" parent="1" style="shape=process;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="512.5" width="450.0" height="47.5" />
+        </mxCell>
+        <mxCell id="noprevious" value="previousIndex == -1 ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="85.0" y="595.0" width="360.0" height="75.0" />
+        </mxCell>
+        <mxCell id="firstreturn" value="End: return result&#10;Current data available; hasPrevious = false" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="710.0" y="605.0" width="425.0" height="55.0" />
+        </mxCell>
+        <mxCell id="previousdata" value="previous = reference to storeDays[previousIndex]&#10;result.hasPrevious = true&#10;Copy result.previousDate and result.previousStockouts" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="707.5" width="450.0" height="52.5" />
+        </mxCell>
+        <mxCell id="previouskpi" value="result.previousKPI = calculateKPI(previous)" vertex="1" parent="1" style="shape=process;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="792.5" width="450.0" height="45.0" />
+        </mxCell>
+        <mxCell id="target" value="result.targetChangePts =&#10;result.currentKPI.targetAchievement -&#10;result.previousKPI.targetAchievement" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="867.5" width="450.0" height="65.0" />
+        </mxCell>
+        <mxCell id="valid" value="result.currentKPI.conversionValid AND&#10;result.previousKPI.conversionValid ?" vertex="1" parent="1" style="rhombus;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#fff3d6;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="85.0" y="960.0" width="360.0" height="80.0" />
+        </mxCell>
+        <mxCell id="conversion" value="result.conversionChangeValid = true&#10;result.conversionChangePts =&#10;result.currentKPI.conversion - result.previousKPI.conversion" vertex="1" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e9f3fb;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="690.0" y="967.5" width="465.0" height="70.0" />
+        </mxCell>
+        <mxCell id="join" value="" vertex="1" parent="1" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#243b53;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="263.0" y="1093.0" width="4.0" height="4.0" />
+        </mxCell>
+        <mxCell id="end" value="End: return result" vertex="1" parent="1" style="rounded=1;arcSize=100;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13.0;fontFamily=Helvetica;strokeWidth=1.0;fillColor=#e6f3e9;strokeColor=#243b53;">
+          <mxGeometry as="geometry" x="40.0" y="1145.0" width="450.0" height="42.5" />
+        </mxCell>
+        <mxCell id="edge0" value="" edge="1" parent="1" source="start" target="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="" edge="1" parent="1" source="init" target="invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Yes" edge="1" parent="1" source="invalid" target="badreturn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="No" edge="1" parent="1" source="invalid" target="current" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" value="" edge="1" parent="1" source="current" target="currentkpi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="" edge="1" parent="1" source="currentkpi" target="previous" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" value="" edge="1" parent="1" source="previous" target="noprevious" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="Yes" edge="1" parent="1" source="noprevious" target="firstreturn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" value="No" edge="1" parent="1" source="noprevious" target="previousdata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge9" value="" edge="1" parent="1" source="previousdata" target="previouskpi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge10" value="" edge="1" parent="1" source="previouskpi" target="target" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge11" value="" edge="1" parent="1" source="target" target="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge12" value="Yes" edge="1" parent="1" source="valid" target="conversion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge13" value="No" edge="1" parent="1" source="valid" target="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge14" value="" edge="1" parent="1" source="conversion" target="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="922.5" y="1095.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge15" value="" edge="1" parent="1" source="join" target="end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.0;fontSize=11.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
