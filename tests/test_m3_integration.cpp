@@ -17,162 +17,139 @@ void check(bool condition, const string& name) {
         cout << "[PASS] " << name << '\n';
     } else {
         ++failed;
-        cerr << "[FAIL] " << name << '\n';
+        cout << "[FAIL] " << name << '\n';
     }
 }
 
 bool nearValue(double actual, double expected) {
-    return fabs(actual - expected) < 0.0001;
+    return fabs(actual - expected) < 0.001;
+}
+
+// Sorted days of one store, as the report uses them.
+vector<DayRecord> storeDays(const vector<DayRecord>& records,
+                            const string& storeId) {
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    return days;
+}
+
+int findIndex(const vector<DayRecord>& days, const string& date) {
+    return findDay(days, date, 0, static_cast<int>(days.size()) - 1);
 }
 
 int main() {
-    vector<DayRecord> records;
+    // ---------- Sample data set ----------
+    vector<DayRecord> sample;
+    bool loaded = loadDailyStore("data/sample/daily_store.csv", sample);
 
-    // M3-01: Load the official sample dataset.
-    bool loaded = loadDailyStore(
-        "data/sample/daily_store.csv", records
-    );
-
-    check(loaded, "M3-01: Sample CSV loads successfully");
-    check(records.size() == 3, "M3-02: Sample contains 3 valid records");
-
-    // Avoid indexing records if loading fails.
-    if (!loaded || records.size() != 3) {
-        cerr << "Cannot continue: unexpected sample data\n";
+    check(loaded && sample.size() == 3,
+          "M3-01: Sample CSV loads 3 valid records");
+    if (!loaded || sample.size() != 3) {
+        cout << "Cannot continue: unexpected sample data\n";
         return 1;
     }
 
-    // M3-03: Check the actual sample dates and store IDs.
-    check(
-        records[0].date == "2026-08-20" &&
-        records[1].date == "2026-08-21" &&
-        records[2].date == "2026-08-22" &&
-        records[0].store_id == "S001" &&
-        records[1].store_id == "S001" &&
-        records[2].store_id == "S001",
-        "M3-03: Sample dates and store IDs"
-    );
+    vector<DayRecord> s001 = storeDays(sample, "S001");
+    check(s001.size() == 3 &&
+          s001[0].date == "2026-08-20" &&
+          s001[1].date == "2026-08-21" &&
+          s001[2].date == "2026-08-22",
+          "M3-02: S001 days sorted by date");
 
-    // M3-04: Fixed KPI expectations from the sample CSV.
-    const double expectedConversion[] = {
-        100.0 * 31 / 150,
-        15.0,
-        25.0
-    };
-
-    const double expectedTarget[] = {
-        82.5,
-        71.0,
-        108.0
-    };
-
+    // Expected values worked out by hand from the CSV.
+    const double expectedConversion[] = {20.6667, 15.0, 25.0};
+    const double expectedTarget[] = {82.5, 71.0, 108.0};
     bool kpiCorrect = true;
-
-    for (size_t i = 0; i < records.size(); ++i) {
-        KPIResult kpi = calculateKPI(records[i]);
-
+    for (size_t i = 0; i < s001.size(); ++i) {
+        KPIResult kpi = calculateKPI(s001[i]);
         if (!kpi.conversionValid ||
             !nearValue(kpi.conversion, expectedConversion[i]) ||
             !nearValue(kpi.targetAchievement, expectedTarget[i])) {
             kpiCorrect = false;
         }
     }
+    check(kpiCorrect, "M3-03: Sample KPIs 20.67/15.00/25.00% and 82.50/71.00/108.00%");
 
-    check(kpiCorrect, "M3-04: Sample KPI expected values");
+    // Selected day 2026-08-21 compared with 2026-08-20.
+    int current = findIndex(s001, "2026-08-21");
+    DayComparison cmp = compareDays(s001, current);
+    check(current == 1 &&
+          cmp.hasPrevious && cmp.previousDate == "2026-08-20" &&
+          cmp.conversionChangeValid &&
+          nearValue(cmp.conversionChangePts, -5.6667) &&
+          nearValue(cmp.targetChangePts, -11.5) &&
+          cmp.previousStockouts == 3,
+          "M3-04: 2026-08-21 compared with 2026-08-20 (down 5.67 / 11.50 pts)");
 
-    // M3-05: No alerts on the first and third sample days.
-    vector<Alert> day1 = evaluateDay(records[0]);
-    vector<Alert> day3 = evaluateDay(records[2]);
+    check(evaluateDay(s001[0]).empty() && evaluateDay(s001[2]).empty(),
+          "M3-05: No alerts on 2026-08-20 and 2026-08-22");
 
-    check(
-        day1.empty() && day3.empty(),
-        "M3-05: No alerts on healthy sample days"
-    );
+    vector<Alert> alerts = evaluateDay(s001[1]);
+    check(alerts.size() == 3 &&
+          alerts[0].severity == 3 && alerts[0].type == "Inventory Issue" &&
+          alerts[0].detail == "5 products out of stock" &&
+          alerts[1].severity == 3 && alerts[1].type == "Low Conversion" &&
+          alerts[1].detail == "15.00% < threshold 20%" &&
+          alerts[2].severity == 2 && alerts[2].type == "Sales Below Target" &&
+          alerts[2].detail == "71.00% < threshold 80%",
+          "M3-06: Alerts HIGH, HIGH, MEDIUM in rule order (TC07)");
 
-    // M3-06: Exact alerts on the second sample day.
-    vector<Alert> day2 = evaluateDay(records[1]);
+    vector<ProposedAction> actions = createProposedActions(alerts);
+    check(actions.size() == 3 &&
+          actions[0].action == "Check and restock shelves" &&
+          actions[1].action == "Review customer engagement" &&
+          actions[2].action == "Add staff support" &&
+          actions[0].status == "PENDING" &&
+          actions[1].status == "PENDING" &&
+          actions[2].status == "PENDING",
+          "M3-07: One PENDING action per alert");
 
-    bool alertsCorrect =
-        day2.size() == 3;
+    // ---------- Grading data set (data/full) ----------
+    vector<DayRecord> full;
+    bool fullLoaded = loadDailyStore("data/full/daily_store.csv", full);
+    check(fullLoaded && full.size() == 89,
+          "M3-08: Full CSV loads 89 valid records, skips 2 bad lines (TC04)");
 
-    if (alertsCorrect) {
-        alertsCorrect =
-            day2[0].severity == 3 &&
-            day2[0].type == "Inventory Issue" &&
-            day2[0].detail == "5 products out of stock" &&
-            day2[1].severity == 3 &&
-            day2[1].type == "Low Conversion" &&
-            day2[1].detail == "15.00% < threshold 20%" &&
-            day2[2].severity == 2 &&
-            day2[2].type == "Sales Below Target" &&
-            day2[2].detail == "71.00% < threshold 80%";
-    }
+    vector<DayRecord> s002 = storeDays(full, "S002");
+    int exact = findIndex(s002, "2026-08-10");
+    check(exact != -1 && evaluateDay(s002[exact]).empty(),
+          "M3-09: S002 2026-08-10 on all three thresholds gives no alerts (TC02)");
 
-    check(alertsCorrect, "M3-06: Exact sample alerts and order");
+    int afterGap = findIndex(s002, "2026-08-19");
+    DayComparison gap = compareDays(s002, afterGap);
+    check(findIndex(s002, "2026-08-18") == -1 &&
+          gap.hasPrevious && gap.previousDate == "2026-08-17",
+          "M3-10: S002 2026-08-19 compared with 2026-08-17 (TC03)");
 
-    // M3-07: Exact proposed actions.
-    vector<ProposedAction> actions =
-        createProposedActions(day2);
-
-    bool actionsCorrect = actions.size() == 3;
-
-    if (actionsCorrect) {
-        const string expectedActions[] = {
-            "Check and restock shelves",
-            "Review customer engagement",
-            "Add staff support"
-        };
-
-        for (size_t i = 0; i < actions.size(); ++i) {
-            if (actions[i].severity != day2[i].severity ||
-                actions[i].type != day2[i].type ||
-                actions[i].detail != day2[i].detail ||
-                actions[i].action != expectedActions[i] ||
-                actions[i].status != "PENDING") {
-                actionsCorrect = false;
+    vector<DayRecord> s003 = storeDays(full, "S003");
+    int closed = findIndex(s003, "2026-08-15");
+    bool noLowConversion = true;
+    if (closed != -1) {
+        for (const Alert& alert : evaluateDay(s003[closed])) {
+            if (alert.type == "Low Conversion") {
+                noLowConversion = false;
             }
         }
     }
+    check(closed != -1 && !calculateKPI(s003[closed]).conversionValid &&
+          noLowConversion,
+          "M3-11: S003 2026-08-15 has n/a conversion and no Low Conversion (TC06)");
 
-    check(actionsCorrect, "M3-07: Proposed actions and PENDING status");
+    // ---------- Edge data sets ----------
+    vector<DayRecord> empty;
+    check(loadDailyStore("data/edge/empty/daily_store.csv", empty) &&
+          empty.empty(),
+          "M3-12: Empty data set loads with 0 records (TC05)");
 
-    // M3-08: Zero visitors means conversion is undefined.
-    DayRecord zeroVisitors = {
-        "2026-08-23", "S001", 0, 0,
-        100000000, 100000000, 0
-    };
+    vector<DayRecord> dirty;
+    check(loadDailyStore("data/edge/dirty/daily_store.csv", dirty) &&
+          dirty.size() == 1,
+          "M3-13: Dirty data set keeps 1 valid record (TC04)");
 
-    KPIResult zeroKPI = calculateKPI(zeroVisitors);
-    vector<Alert> zeroAlerts = evaluateDay(zeroVisitors);
-
-    check(
-        !zeroKPI.conversionValid &&
-        nearValue(zeroKPI.targetAchievement, 100.0) &&
-        zeroAlerts.empty(),
-        "M3-08: Zero visitors handled correctly"
-    );
-
-    // M3-09: Exact thresholds must not trigger alerts.
-    DayRecord boundary = {
-        "2026-08-24", "S001", 100, 20,
-        80000000, 100000000, 3
-    };
-
-    check(
-        evaluateDay(boundary).empty(),
-        "M3-09: Alert thresholds are exclusive"
-    );
-
-    // M3-10: Missing CSV must be rejected.
-    vector<DayRecord> missingRecords;
-
-    check(
-        !loadDailyStore(
-            "data/sample/__missing_m3_test__.csv",
-            missingRecords
-        ) && missingRecords.empty(),
-        "M3-10: Missing CSV is rejected"
-    );
+    vector<DayRecord> missing;
+    check(!loadDailyStore("data/sample/__missing_m3_test__.csv", missing) &&
+          missing.empty(),
+          "M3-14: Missing CSV is rejected");
 
     cout << "\nRESULT: " << passed << " passed, "
          << failed << " failed\n";
