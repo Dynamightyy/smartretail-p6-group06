@@ -107,7 +107,7 @@ vector<Alert> evaluateDay(const DayRecord& d) {
     sortAlerts(alerts);
     return alerts;
 }
-
+// T11 - Proposed actions generation
 struct ProposedAction {
     int severity; 
     string type;
