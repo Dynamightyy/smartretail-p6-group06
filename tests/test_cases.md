@@ -58,3 +58,46 @@ Additional T07 cases, reproduction commands and execution evidence:
 [T07 tests](T07-tests.md).
 
 These additional tests do not replace the mandatory TC01–TC07 cases.
+
+## M3 - TC01 Integration Testing
+
+These integration tests verify the existing SmartRetail P6 components using the official sample CSV and selected boundary conditions. They complement the existing T06-T11 unit tests.
+
+**Test file:** `tests/test_m3_integration.cpp`
+
+### Reproduction commands - Windows PowerShell
+
+Run from the repository root:
+
+```powershell
+g++ -std=c++17 -Wall -Wextra -Wpedantic tests/test_m3_integration.cpp -o bin/test_m3_integration.exe
+.\bin\test_m3_integration.exe
+```
+
+### Test results
+
+| ID | Scenario | Expected result | Actual result | Status |
+|---|---|---|---|---|
+| M3-01 | Load sample CSV | CSV loads successfully | Loaded successfully | PASS |
+| M3-02 | Sample record count | 3 valid records | 3 valid records | PASS |
+| M3-03 | Dates and store IDs | Dates 2026-08-20 to 2026-08-22; store S001 | All values matched | PASS |
+| M3-04 | Sample KPIs | Conversion 20.67%, 15.00%, 25.00%; target 82.50%, 71.00%, 108.00% | All assertions passed | PASS |
+| M3-05 | Healthy sample days | No alerts on first and third days | No alerts generated | PASS |
+| M3-06 | Second-day alerts | 3 alerts with expected severity, details and order | All assertions passed | PASS |
+| M3-07 | Proposed actions | 3 expected actions with PENDING status | All assertions passed | PASS |
+| M3-08 | Zero visitors | Undefined conversion, 100% target achievement, no alerts | All assertions passed | PASS |
+| M3-09 | Exact thresholds | No alerts at conversion 20%, target achievement 80%, stockouts 3 | No alerts generated | PASS |
+| M3-10 | Missing CSV | Loading fails; record list stays empty | Missing file rejected | PASS |
+
+### Execution evidence
+
+Compiled using C++17 with `-Wall -Wextra -Wpedantic`.
+
+```text
+RESULT: 10 passed, 0 failed
+Exit code: 0
+```
+
+The missing-file error printed during M3-10 is expected.
+
+Tests were executed manually from the repository root. These checks do not constitute full end-to-end testing or coverage of the full and edge datasets.
