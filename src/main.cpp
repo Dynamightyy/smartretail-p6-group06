@@ -118,7 +118,27 @@ vector<Alert> evaluateDay(const DayRecord& d) {
     sortAlerts(alerts);
     return alerts;
 }
-
+// T11 - Proposed actions generation
+struct ProposedAction {
+    int severity; 
+    string type;
+    string detail;
+    string action;
+    string status; 
+};
+vector<ProposedAction> createProposedActions(const vector<Alert>& alerts) {
+    vector<ProposedAction> actions;
+    for (const Alert& alert : alerts) {
+        ProposedAction item;
+        item.severity = alert.severity;
+        item.type = alert.type;
+        item.detail = alert.detail;
+        item.action = alert.action;
+        item.status = "PENDING";
+        actions.push_back(item);
+    }
+    return actions;
+}
 bool isValidDate(const string& date) {
     if (date.size() != 10 ||
         date[4] != '-' || date[7] != '-') {
@@ -379,6 +399,64 @@ int previousDay(const vector<DayRecord>& days, int currentIndex) {
     return currentIndex - 1;
 }
 
+
+// T08 - Compare with the previous available store day - Thu Hoai
+// Preconditions: validated records for one store, sorted by ascending date.
+struct DayComparison {
+    bool currentFound = false;
+    bool hasPrevious = false;
+    bool conversionChangeValid = false;
+
+    string currentDate;
+    string previousDate;
+    KPIResult currentKPI;
+    KPIResult previousKPI;
+    int currentStockouts = 0;
+    int previousStockouts = 0;
+
+    double conversionChangePts = 0.0;
+    double targetChangePts = 0.0;
+};
+
+DayComparison compareDays(const vector<DayRecord>& storeDays,
+                          int currentIndex) {
+    DayComparison result;
+
+    if (currentIndex < 0 ||
+        currentIndex >= static_cast<int>(storeDays.size())) {
+        return result;
+    }
+
+    const DayRecord& current = storeDays[currentIndex];
+    result.currentFound = true;
+    result.currentDate = current.date;
+    result.currentStockouts = current.stockouts;
+    result.currentKPI = calculateKPI(current);
+
+    int previousIndex = previousDay(storeDays, currentIndex);
+    if (previousIndex == -1) {
+        return result;
+    }
+
+    const DayRecord& previous = storeDays[previousIndex];
+    result.hasPrevious = true;
+    result.previousDate = previous.date;
+    result.previousStockouts = previous.stockouts;
+    result.previousKPI = calculateKPI(previous);
+
+    result.targetChangePts =
+        result.currentKPI.targetAchievement -
+        result.previousKPI.targetAchievement;
+
+    if (result.currentKPI.conversionValid &&
+        result.previousKPI.conversionValid) {
+        result.conversionChangeValid = true;
+        result.conversionChangePts =
+            result.currentKPI.conversion - result.previousKPI.conversion;
+    }
+
+    return result;
+}
 
 
 // Calculate conversion rate
