@@ -1,142 +1,87 @@
-# T14 - Summary Report Flowchart and Pseudocode
+# T14 - Summary using shared KPI and alert results
 
-## 1. Flowcharts
+Owner: Thanh Thao. `calculateSummary(records, storeId)` returns StoreSummary.
+`printSummary(summary, storeId)` prints that result. Validated input records
+are filtered and sorted through T07. T06 calculates each KPI; T10 evaluates
+the alerts for each day. No formulas or alert thresholds are repeated here.
 
-The diagrams below describe the summary calculation and printing processes implemented by `calculateSummary()` and `printSummary()` in `src/main.cpp`.
+## Flowcharts
 
-### 1.1. calculateSummary()
+calculateSummary spans two pages. Connector S continues from the statistics
+page to the streak page; connector N returns to the outer range-for loop.
 
-![T14 Calculate Summary Flowchart](T14-calculate-summary.png)
+![T14 daily statistics](T14-calculate-summary.png)
+![T14 alert streak](T14-alert-streak.png)
+![T14 summary output](T14-print-summary.png)
 
-### 1.2. printSummary()
+[Editable three-page source](T14-summary-report.drawio). Each PNG includes
+the full editable source at 200% resolution.
 
-![T14 Print Summary Flowchart](T14-print-summary.png)
-
-The editable diagrams are provided in `T14-summary-report.drawio`, which contains two pages: `calculateSummary` and `printSummary`.
-
-## 2. Pseudocode
+## Pseudocode
 
 ```text
-FUNCTION calculateSummary(records, storeId)
+FUNCTION calculateSummary(records, storeId) RETURNS StoreSummary
+    summary <- default StoreSummary
+    days <- filterStoreDays(records, storeId)
+    CALL sortDaysByDate(days)
+    summary.totalDays <- SIZE(days)
+    currentStreak <- 0
+    currentStartDate <- empty
 
-    CREATE an empty StoreSummary
+    FOR EACH day IN days
+        kpi <- calculateKPI(day)
+        alerts <- evaluateDay(day)
+        hasHighAlert <- false
+        FOR EACH alert IN alerts
+            IF alert.severity = 3 THEN hasHighAlert <- true
+        END FOR
+        IF hasHighAlert THEN INCREMENT summary.highAlertDays
 
-    FILTER records into storeRecords
-        WHERE record.store_id = storeId
-
-    SORT storeRecords by date in ascending order
-
-    SET summary.totalDays = SIZE(storeRecords)
-
-    INITIALIZE currentStreak = 0
-    INITIALIZE currentStartDate = ""
-
-    FOR each record in storeRecords
-
-        CALCULATE conversion using calculateConversionRate(record)
-        CALCULATE achievement using calculateTargetAchievement(record)
-
-        SET hasHighAlert to FALSE
-
-        IF record.stockouts > 3 OR
-           (conversion >= 0 AND conversion < 20.0) THEN
-            SET hasHighAlert to TRUE
+        IF kpi.conversionValid AND
+           (NOT summary.hasValidConversion OR
+            kpi.conversion < summary.lowestConversion) THEN
+            summary.hasValidConversion <- true
+            summary.lowestConversion <- kpi.conversion
+            summary.lowestConversionDate <- day.date
         END IF
 
-        IF hasHighAlert THEN
-            INCREMENT summary.highAlertDays
-        END IF
-
-        IF conversion >= 0 THEN
-
-            IF no valid lowest conversion has been recorded OR
-               conversion < summary.lowestConversion THEN
-
-                SET summary.hasValidConversion = TRUE
-                UPDATE summary.lowestConversion
-                UPDATE summary.lowestConversionDate
-
-            END IF
-
-        END IF
-
-        SET hasAlert to FALSE
-
-        IF record.stockouts > 3 OR
-           (conversion >= 0 AND conversion < 20.0) OR
-           (record.target_revenue > 0 AND achievement < 80.0) THEN
-
-            SET hasAlert to TRUE
-
-        END IF
-
-        IF hasAlert THEN
-
-            IF currentStreak = 0 THEN
-                SET currentStartDate = record.date
-            END IF
-
+        IF alerts is not empty THEN
+            IF currentStreak = 0 THEN currentStartDate <- day.date
             INCREMENT currentStreak
-
             IF currentStreak > summary.longestAlertStreak THEN
-                UPDATE summary.longestAlertStreak
-                UPDATE summary.streakStartDate
-                UPDATE summary.streakEndDate
+                summary.longestAlertStreak <- currentStreak
+                summary.streakStartDate <- currentStartDate
+                summary.streakEndDate <- day.date
             END IF
-
         ELSE
-
-            RESET currentStreak = 0
-            RESET currentStartDate = ""
-
+            currentStreak <- 0
+            CLEAR currentStartDate
         END IF
-
     END FOR
-
     RETURN summary
-
 END FUNCTION
 
-
 FUNCTION printSummary(summary, storeId)
-
-    DISPLAY summary heading for storeId
-
-    DISPLAY highAlertDays and totalDays
-
+    PRINT heading, storeId, highAlertDays and totalDays
     IF summary.hasValidConversion THEN
-        DISPLAY lowest conversion rate and its date
+        PRINT lowestConversion and lowestConversionDate
     ELSE
-        DISPLAY that no valid conversion rate is available
+        PRINT no valid conversion rate
     END IF
-
     IF summary.longestAlertStreak > 0 THEN
-        DISPLAY longest alert streak length
-        DISPLAY streak start date and end date
+        PRINT streak length, start date and end date
     ELSE
-        DISPLAY that no alert streak exists
+        PRINT no alert streak found
     END IF
-
 END FUNCTION
 ```
 
-## 3. Summary Metrics
+HIGH-alert days are counted once per day, even if two HIGH alerts trigger.
+The longest streak includes any day whose shared alert list is nonempty,
+including MEDIUM-only days. Missing calendar dates do not break consecutive
+available records. Sorting and strict `<` / `>` updates preserve the earliest
+date/run on ties. Invalid conversion is excluded from the minimum.
 
-| Metric | Calculation rule |
-|---|---|
-| HIGH-alert days | Count records with stockouts > 3 or valid conversion rate < 20% |
-| Lowest conversion | Minimum valid conversion rate among records with visitors > 0 |
-| Longest alert streak | Longest consecutive sequence of available records with at least one alert |
-| INV alert | stockouts > 3 |
-| CONV alert | Valid conversion rate < 20% |
-| SALES alert | target_revenue > 0 AND target achievement < 80% |
-
-## 4. Function Result
-
-- `calculateSummary()` returns summary statistics for the selected store.
-- Records with zero visitors are excluded when calculating the lowest conversion rate.
-- A day is counted as HIGH-alert if it has at least one HIGH alert.
-- SALES alerts are evaluated only when target revenue is positive.
-- Alert streaks are calculated using consecutive available records in ascending date order.
-- The earliest occurrence is kept when multiple lowest conversion rates or longest streaks are tied.
-- `printSummary()` displays the summary statistics separately; `calculateSummary()` does not call `printSummary()`.
+Checks: [report tests](../../tests/T12-T14-refactor-checks.md).
+ChatGPT assisted with the refactoring draft, diagrams, pseudocode and tests.
+Contributors must review, understand and verify the submitted work.

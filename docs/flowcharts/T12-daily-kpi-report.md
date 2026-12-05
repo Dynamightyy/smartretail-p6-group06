@@ -1,130 +1,109 @@
-# T12 - Daily KPI Report Flowchart and Pseudocode
+# T12 - Daily report using shared processing modules
 
-## 1. Flowchart
+Owner: Thanh Thao. Reviewers verify this documentation against the final source.
 
-The diagram below describes the daily KPI reporting process implemented by `printReport()` in `src/main.cpp`.
+## Scope and dependencies
 
-![T12 Daily KPI Report Flowchart](T12-daily-kpi-report.png)
+`printReport(records, storeId, date)` prints the selected day. It does not
+implement KPI formulas, CSV validation, date sorting/searching, alert rules,
+alert sorting or action generation. Those responsibilities remain in T04-T11.
 
-The editable diagram is provided in `T12-daily-kpi-report.drawio`.
+| Dependency | Used for |
+| --- | --- |
+| T07 `filterStoreDays`, `sortDaysByDate`, recursive `findDay` | Select the current record |
+| T08 `compareDays` (internally T06 `calculateKPI` and T07 `previousDay`) | Current/previous KPIs and unrounded percentage-point changes |
+| T10 `evaluateDay` (internally T09 checks and `sortAlerts`) | Ordered `vector<Alert>` |
+| T11 `createProposedActions` | Ordered `vector<ProposedAction>` with initial PENDING status |
 
-## 2. Pseudocode
+Input records have passed CSV validation. A missing selection prints a clear
+error and returns. A missing previous record does not prevent the report.
+An unavailable conversion or conversion difference prints N/A. Rates and
+differences are formatted to two decimals. Alert details are printed directly
+from `Alert.detail`, and action text/status directly from T11's result.
+
+## Flowchart
+
+One function is split across four pages. Connector A links page 1 to page 2,
+B links page 2 to page 3, and C links page 3 to page 4. There is one Start;
+early and normal return paths both return void.
+
+![T12 selection and shared modules](T12-daily-kpi-report.png)
+![T12 KPI values and comparison](T12-previous-comparison.png)
+![T12 shared alert output](T12-alerts.png)
+![T12 action output](T12-actions.png)
+
+[Editable four-page source](T12-daily-kpi-report.drawio).
+Every PNG contains the same editable source and is exported at 200%.
+
+## Pseudocode
 
 ```text
 FUNCTION printReport(records, storeId, date)
-
-    FIND the record matching storeId and date
-
-    IF no matching record exists THEN
-        DISPLAY record-not-found error
+    days <- filterStoreDays(records, storeId)
+    CALL sortDaysByDate(days)
+    currentIndex <- findDay(days, date, 0, SIZE(days) - 1)
+    IF currentIndex = -1 THEN
+        PRINT no-data error
         RETURN
     END IF
+    currentRecord <- reference to days[currentIndex]
+    comparison <- compareDays(days, currentIndex)
+    alerts <- evaluateDay(currentRecord)
+    actions <- createProposedActions(alerts)
 
-    FIND the most recent available record:
-        - belonging to the same storeId
-        - having a date earlier than the selected date
-
-    CALCULATE conversion using calculateConversionRate(currentRecord)
-    CALCULATE achievement using calculateTargetAchievement(currentRecord)
-
-    DISPLAY daily KPI report
-
-    IF conversion < 0 THEN
-        DISPLAY conversion rate as N/A
+    PRINT heading, storeId, date, visitors and orders
+    IF comparison.currentKPI.conversionValid THEN
+        PRINT current conversion to two decimals
     ELSE
-        DISPLAY conversion rate
+        PRINT conversion as N/A
     END IF
+    PRINT revenue, current target achievement and current stockouts
 
-    DISPLAY target achievement and stockout products
-
-    IF a previous available record exists THEN
-
-    CALCULATE previous conversion rate
-    CALCULATE previous target achievement
-
-    DISPLAY previous date
-    DISPLAY previous conversion rate
-    DISPLAY previous target achievement
-    DISPLAY previous stockout products
-
-    IF current and previous conversion rates are valid THEN
-        CALCULATE conversion rate change in percentage points
-        DISPLAY conversion rate change
+    IF NOT comparison.hasPrevious THEN
+        PRINT no previous available record
     ELSE
-        DISPLAY conversion rate change as N/A
+        PRINT comparison.previousDate
+        IF comparison.previousKPI.conversionValid THEN
+            PRINT previous conversion to two decimals
+        ELSE
+            PRINT previous conversion as N/A
+        END IF
+        PRINT previous target achievement and previous stockouts
+        IF comparison.conversionChangeValid THEN
+            PRINT comparison.conversionChangePts
+        ELSE
+            PRINT conversion change as N/A
+        END IF
+        PRINT comparison.targetChangePts
     END IF
 
-    CALCULATE target achievement change in percentage points
-    DISPLAY target achievement change
-
-ELSE
-    DISPLAY that no previous available record exists
-END IF
-
-
-    CREATE an empty alert list
-
-    IF stockouts > 3 THEN
-        ADD a HIGH inventory alert
-        SET proposed action to check and restock shelves
+    PRINT ALERTS heading
+    IF alerts is empty THEN
+        PRINT no alerts
+    ELSE
+        FOR EACH alert IN alerts
+            PRINT severity label, alert.type and alert.detail
+        END FOR
     END IF
 
-    IF conversion >= 0 AND conversion < 20.0 THEN
-        ADD a HIGH conversion alert
-        SET proposed action to review customer engagement
+    PRINT RECOMMENDED ACTIONS heading
+    IF actions is empty THEN
+        PRINT no recommended actions
+    ELSE
+        FOR i <- 0 WHILE i < SIZE(actions), INCREMENT i
+            PRINT i + 1, actions[i].action and actions[i].status
+        END FOR
     END IF
-
-    IF target_revenue > 0 AND achievement < 80.0 THEN
-        ADD a MEDIUM sales alert
-        SET proposed action to add staff support
-    END IF
-
-    SORT alerts by priority using bubble sort
-        HIGH alerts before MEDIUM alerts
-        Preserve the original order for equal priorities
-
-   DISPLAY ALERTS
-
-IF alert list is empty THEN
-    DISPLAY that no alerts exist
-ELSE
-    FOR each alert in the sorted list
-        DISPLAY alert severity and name
-        DISPLAY alert details
-    END FOR
-END IF
-
-DISPLAY RECOMMENDED ACTIONS
-
-IF alert list is empty THEN
-    DISPLAY that no recommended actions exist
-ELSE
-    FOR each alert in the sorted list
-        DISPLAY proposed action
-        DISPLAY status as PENDING
-    END FOR
-END IF
-
-DISPLAY number of pending actions
-
+    PRINT pending-action count = SIZE(actions)
 END FUNCTION
 ```
 
-## 3. KPI and Alert Conditions
+## Verification and attribution
 
-| Metric / Alert | Calculation rule |
-|---|---|
-| Conversion rate | `100.0 * orders / visitors`, valid only when `visitors > 0` |
-| Target achievement | `100.0 * revenue / target_revenue`, valid only when `target_revenue > 0` |
-| Inventory alert | `stockouts > 3`, HIGH |
-| Conversion alert | Valid conversion rate < 20%, HIGH |
-| Sales alert | `target_revenue > 0` AND target achievement < 80%, MEDIUM |
-
-## 4. Function Result
-
-- Displays an error and returns if the requested store and date cannot be found.
-- Displays daily KPIs and comparisons with the most recent previous available record for the same store.
-- Displays conversion rate as N/A when visitors are zero.
-- Generates alerts only when their corresponding conditions are satisfied.
-- Displays alerts in priority order, with HIGH alerts before MEDIUM alerts.
-- Preserves the input records without modifying them.
+Commands and preparation results: [report checks](../../tests/T12-T14-refactor-checks.md).
+The review-only demo is outside the production entry point. CLI/T15 integration
+must be completed and checked by its owner; these files do not certify M3.
+ChatGPT assisted with this refactoring draft, diagrams, pseudocode and tests.
+Thu Hoai assisted Thanh Thao with the integration review. Each contributor must
+understand and verify the submitted work; commit authorship must reflect the
+actual contributor.

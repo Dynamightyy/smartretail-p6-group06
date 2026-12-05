@@ -1,7 +1,6 @@
 
-#define main smartretail_program_main
+#define UNIT_TEST
 #include "../src/main.cpp"
-#undef main
 
 #include <iostream>
 #include <vector>
@@ -94,19 +93,19 @@ check(
     dailyOutput.find("[HIGH] Inventory Issue") != string::npos &&
     dailyOutput.find("[HIGH] Low Conversion") != string::npos &&
     dailyOutput.find("[MEDIUM] Sales Below Target") != string::npos &&
-    dailyOutput.find("Details: Stockout products: 5") != string::npos &&
-    dailyOutput.find("Details: Conversion rate:") != string::npos &&
-    dailyOutput.find("Details: Target achievement:") != string::npos,
+    dailyOutput.find("Details: 5 products out of stock") != string::npos &&
+    dailyOutput.find("Details: 15.00% < threshold 20%") != string::npos &&
+    dailyOutput.find("Details: 71.00% < threshold 80%") != string::npos,
     "T12: Display all alert details"
 );
 
 // T12: Exact formatting of alert detail percentages
 check(
     dailyOutput.find(
-        "Details: Conversion rate: 15.00% (threshold: < 20%)"
+        "Details: 15.00% < threshold 20%"
     ) != string::npos &&
     dailyOutput.find(
-        "Details: Target achievement: 71.00% (threshold: < 80%)"
+        "Details: 71.00% < threshold 80%"
     ) != string::npos,
     "T12: Format alert detail percentages to exactly two decimal places"
 );

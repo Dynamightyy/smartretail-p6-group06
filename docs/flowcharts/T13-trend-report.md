@@ -1,97 +1,55 @@
-# T13 - Trend Report Flowchart and Pseudocode
+# T13 - Trend report using shared processing modules
 
-## 1. Flowchart
+Owner: Thanh Thao. Input: validated records and storeId. Output: one row per
+available day of the selected store, ordered by ascending date.
 
-The diagram below describes the trend reporting process implemented by `printTrend()` in `src/main.cpp`.
+`printTrend` reuses T07 filtering/sorting, T06 KPI calculation, and T10 alert
+evaluation. It does not duplicate formulas, alert thresholds or sorting code.
+Severity values returned by the shared alert module are mapped to H (3) or
+M (2); this is presentation of existing results, not alert generation.
 
-![T13 Trend Report Flowchart](T13-trend-report.png)
+## Flowchart
 
-The editable diagram is provided in `T13-trend-report.drawio`.
+![T13 shared-module trend](T13-trend-report.png)
+[Editable source](T13-trend-report.drawio). PNG includes the editable source
+at 200% resolution.
 
-## 2. Pseudocode
+## Pseudocode
 
 ```text
 FUNCTION printTrend(records, storeId)
-
-    CREATE an empty list trendRecords
-
-    FOR each record in records
-        IF record.store_id equals storeId THEN
-            ADD record to trendRecords
-        END IF
-    END FOR
-
-    IF trendRecords is empty THEN
-        DISPLAY no-records error
+    days <- filterStoreDays(records, storeId)
+    CALL sortDaysByDate(days)
+    IF days is empty THEN
+        PRINT no-data error
         RETURN
     END IF
-
-    SORT trendRecords by date in ascending order using bubble sort
-
-    DISPLAY KPI TREND REPORT heading
-    DISPLAY selected store ID
-    DISPLAY table header and separator
-
-    FOR each record in trendRecords
-
-        CALCULATE conversion using calculateConversionRate(record)
-        CALCULATE achievement using calculateTargetAchievement(record)
-
-        CREATE an empty alert-code string
-
-        IF record.stockouts > 3 THEN
-            ADD H to alert-code string
-        END IF
-
-        IF conversion >= 0 AND conversion < 20.0 THEN
-            ADD H to alert-code string
-        END IF
-
-        IF record.target_revenue > 0 AND achievement < 80.0 THEN
-            ADD M to alert-code string
-        END IF
-
-        IF alert codes are empty THEN
-            SET alert codes to "-"
-        END IF
-
-        DISPLAY record date
-        IF conversion < 0 THEN
-            DISPLAY conversion as N/A
+    PRINT trend heading and columns
+    FOR EACH day IN days
+        kpi <- calculateKPI(day)
+        alerts <- evaluateDay(day)
+        codes <- empty string
+        FOR EACH alert IN alerts
+            APPEND (alert.severity = 3 ? H : M) TO codes
+        END FOR
+        IF codes is empty THEN codes <- "-"
+        PRINT day.date
+        IF kpi.conversionValid THEN
+            PRINT conversion with two decimals
         ELSE
-            DISPLAY conversion percentage
+            PRINT conversion as N/A
         END IF
-
-        DISPLAY target achievement percentage
-        DISPLAY stockout count
-        DISPLAY concatenated alert-code string without separators
-
+        PRINT target achievement, day.stockouts and codes
     END FOR
-
-    DISPLAY table separator
-    DISPLAY total number of available days
-    DISPLAY report footer
-
+    PRINT total available days = SIZE(days)
 END FUNCTION
 ```
 
-## 3. KPI and Alert Code Conditions
+The shared alert list already has stable severity/rule order. Therefore the
+sample row on 2026-08-21 prints HHM. A zero-visitor day has N/A conversion;
+the shared module decides whether its other alert rules trigger. The input
+records are not changed.
 
-| Metric / Alert code | Calculation rule |
-|---|---|
-| Conversion rate | `100.0 * orders / visitors`, valid only when `visitors > 0` |
-| Target achievement | `100.0 * revenue / target_revenue`, valid only when `target_revenue > 0` |
-| H | `stockouts > 3` |
-| H | Valid conversion rate >= 0 and < 20% |
-| M | `target_revenue > 0` AND target achievement < 80% |
-| No alert | Display `-` when no alert codes are generated |
-
-## 4. Function Result
-
-- Displays an error and returns if the selected store has no records.
-- Sorts the selected store's records by date in ascending order using bubble sort.
-- Displays KPI values and applicable alert codes for every available record.
-- Displays conversion rate as N/A when visitors are zero.
-- Generates M alert codes only when target revenue is positive.
-- Displays the total number of available days.
-- Does not modify the original input records.
+Checks: [report tests](../../tests/T12-T14-refactor-checks.md).
+ChatGPT assisted with the refactoring draft, diagram, pseudocode and tests.
+Contributors must review, understand and verify the submitted work.

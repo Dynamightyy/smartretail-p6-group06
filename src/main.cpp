@@ -24,18 +24,6 @@ struct Alert {
     string action;
 };
 
-struct StoreSummary {
-    int highAlertDays = 0;
-    int totalDays = 0;
-
-    bool hasValidConversion = false;
-    double lowestConversion = 0.0;
-    std::string lowestConversionDate;
-
-    int longestAlertStreak = 0;
-    std::string streakStartDate;
-    std::string streakEndDate;
-};
 bool checkInventory(const DayRecord& d, Alert& alert) {
     if (d.stockouts <= 3) {
         return false;
@@ -83,6 +71,7 @@ bool checkTarget(const DayRecord& d, Alert& alert) {
     alert.action = "Add staff support";
     return true;
 }
+
 void sortAlerts(vector<Alert>& alerts) {
     int n = static_cast<int>(alerts.size());
     for (int pass = 0; pass < n - 1; ++pass) {
@@ -459,519 +448,231 @@ DayComparison compareDays(const vector<DayRecord>& storeDays,
 }
 
 
-// Calculate conversion rate
-double calculateConversionRate(const DayRecord& record) {
-    if (record.visitors == 0) {
-        return -1.0;
-    }
-
-    return (static_cast<double>(record.orders) /
-            record.visitors) * 100.0;
-}
-
-// Calculate target achievement
-double calculateTargetAchievement(const DayRecord& record) {
-    if (record.target_revenue <= 0) {
-        return 0.0;
-    }
-
-    return (static_cast<double>(record.revenue) /
-            record.target_revenue) * 100.0;
-}
-
-// Alert structure
-struct ReportAlert {
-    string severity;
-    string name;
-    string detail;
-    string action;
-    int priority;
+// T12-T14 - Reporting and summary - Thanh Thao
+// Shared dependencies T06-T11 are defined earlier in src/main.cpp.
+struct StoreSummary {
+    int highAlertDays = 0;
+    int totalDays = 0;
+    bool hasValidConversion = false;
+    double lowestConversion = 0.0;
+    string lowestConversionDate;
+    int longestAlertStreak = 0;
+    string streakStartDate;
+    string streakEndDate;
 };
 
-// Main T12 function
+// T12: Print one selected day using the team's shared processing modules.
 void printReport(const vector<DayRecord>& records,
                  const string& storeId,
                  const string& date) {
-
-    int currentIndex = -1;
-int previousIndex = -1;
-
-// Find the requested store and date
-for (size_t i = 0; i < records.size(); i++) {
-    if (records[i].store_id == storeId &&
-        records[i].date == date) {
-        currentIndex = static_cast<int>(i);
-        break;
-    }
-}
-
-if (currentIndex == -1) {
-    cout << "Error: No data found for store "
-         << storeId << " on " << date << ".\n";
-    return;
-}
-
-// Find the most recent earlier available date
-for (size_t i = 0; i < records.size(); i++) {
-    if (records[i].store_id == storeId &&
-        records[i].date < date) {
-
-        if (previousIndex == -1 ||
-            records[i].date > records[previousIndex].date) {
-            previousIndex = static_cast<int>(i);
-        }
-    }
-}
-
-const DayRecord& currentRecord = records[currentIndex];
-
-    double conversion =
-        calculateConversionRate(currentRecord);
-
-    double achievement =
-        calculateTargetAchievement(currentRecord);
-
-    cout << fixed << setprecision(2);
-
-    // Display daily KPI report
-    cout << "\n========== DAILY KPI REPORT ==========\n";
-    cout << "Store ID: " << currentRecord.store_id << "\n";
-    cout << "Date: " << currentRecord.date << "\n";
-
-    cout << "\n--- Daily Performance ---\n";
-    cout << "Visitors: " << currentRecord.visitors << "\n";
-    cout << "Orders: " << currentRecord.orders << "\n";
-    cout << "Revenue: " << currentRecord.revenue << " VND\n";
-    cout << "Target Revenue: "
-         << currentRecord.target_revenue << " VND\n";
-
-    if (conversion < 0) {
-        cout << "Conversion Rate: N/A\n";
-    } else {
-        cout << "Conversion Rate: "
-             << conversion << "%\n";
-    }
-
-    cout << "Target Achievement: "
-         << achievement << "%\n";
-
-    cout << "Stockout Products: "
-         << currentRecord.stockouts << "\n";
-
-    // Compare with previous available date
-    cout << "\n--- Comparison with Previous Available Date ---\n";
-
-    if (previousIndex == -1) {
-    cout << "No previous available data for comparison.\n";
-} else {
-    const DayRecord& previousRecord = records[previousIndex];
-
-    cout << "Previous Date: "
-         << previousRecord.date << "\n";
-
-    double previousConversion =
-        calculateConversionRate(previousRecord);
-
-    double previousAchievement =
-        calculateTargetAchievement(previousRecord);
-        cout << "Previous Conversion Rate: ";
-if (previousConversion < 0) {
-    cout << "N/A\n";
-} else {
-    cout << previousConversion << "%\n";
-}
-
-cout << "Previous Target Achievement: "
-     << previousAchievement << "%\n";
-
-cout << "Previous Stockout Products: "
-     << previousRecord.stockouts << "\n";
-
-        if (conversion >= 0 && previousConversion >= 0) {
-            cout << "Conversion Rate Change: "
-                 << conversion - previousConversion
-                 << " percentage points\n";
-        } else {
-            cout << "Conversion Rate Change: N/A\n";
-        }
-
-        cout << "Target Achievement Change: "
-             << achievement - previousAchievement
-             << " percentage points\n";
-    }
-
-    // Generate alerts
-    vector<ReportAlert> alerts;
-
-    if (currentRecord.stockouts > 3) {
-        alerts.push_back({
-    "HIGH",
-    "Inventory Issue",
-    "Stockout products: " + to_string(currentRecord.stockouts) +
-        " (threshold: > 3)",
-    "Check and restock shelves",
-    1
-});
-    }
-ostringstream conversionStream;
-conversionStream << fixed << setprecision(2) << conversion;
-    if (conversion >= 0 && conversion < 20.0) {
-        alerts.push_back({
-    "HIGH",
-    "Low Conversion",
-    "Conversion rate: " + conversionStream.str() +
-        "% (threshold: < 20%)",
-    "Review customer engagement",
-    1
-});
-    }
-ostringstream achievementStream;
-achievementStream << fixed << setprecision(2) << achievement;
-    if (currentRecord.target_revenue > 0 &&
-    achievement < 80.0) {
-        alerts.push_back({
-    "MEDIUM",
-    "Sales Below Target",
-    "Target achievement: " + achievementStream.str() +
-        "% (threshold: < 80%)",
-    "Add staff support",
-    2
-});
-    }
-
-    // Stable bubble sort: HIGH alerts before MEDIUM alerts
-    for (size_t i = 0; i < alerts.size(); i++) {
-        for (size_t j = 0; j + 1 < alerts.size() - i; j++) {
-            if (alerts[j].priority > alerts[j + 1].priority) {
-                ReportAlert temp = alerts[j];
-                alerts[j] = alerts[j + 1];
-                alerts[j + 1] = temp;
-            }
-        }
-    }
-
-    // Display alerts first
-cout << "\n--- Alerts ---\n";
-
-if (alerts.empty()) {
-    cout << "No alerts. All KPI conditions are acceptable.\n";
-} else {
-    for (size_t i = 0; i < alerts.size(); i++) {
-        cout << i + 1 << ". [" << alerts[i].severity
-             << "] " << alerts[i].name << "\n";
-
-        cout << "   Details: " << alerts[i].detail << "\n";
-    }
-}
-
-// Display recommended actions after alerts
-cout << "\n--- Recommended Actions ---\n";
-
-if (alerts.empty()) {
-    cout << "No recommended actions.\n";
-} else {
-    for (size_t i = 0; i < alerts.size(); i++) {
-        cout << i + 1 << ". " << alerts[i].action << "\n";
-        cout << "   Status: PENDING\n";
-    }
-}
-
-cout << "Pending Actions: " << alerts.size() << "\n";
-
-    cout << "\n=====================================\n";
-}
-
-// T13: Print KPI trend for all available days of a store
-void printTrend(const vector<DayRecord>& records,
-                const string& storeId) {
-
-    vector<DayRecord> trendRecords;
-
-    // Collect records belonging to the selected store
-    for (const DayRecord& record : records) {
-        if (record.store_id == storeId) {
-            trendRecords.push_back(record);
-        }
-    }
-
-    if (trendRecords.empty()) {
-        cout << "\nError: No data found for store "
-             << storeId << ".\n";
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    int currentIndex = findDay(days, date, 0,
+                              static_cast<int>(days.size()) - 1);
+    if (currentIndex == -1) {
+        cout << "Error: No data found for store " << storeId
+             << " on " << date << ".\n";
         return;
     }
 
-    // Sort records by date using bubble sort
-    for (size_t i = 0; i < trendRecords.size(); i++) {
-        for (size_t j = 0;
-             j + 1 < trendRecords.size() - i; j++) {
+    const DayRecord& currentRecord = days[currentIndex];
+    DayComparison comparison = compareDays(days, currentIndex);
+    vector<Alert> alerts = evaluateDay(currentRecord);
+    vector<ProposedAction> actions = createProposedActions(alerts);
 
-            if (trendRecords[j].date > trendRecords[j + 1].date) {
-                DayRecord temp = trendRecords[j];
-                trendRecords[j] = trendRecords[j + 1];
-                trendRecords[j + 1] = temp;
-            }
+    cout << fixed << setprecision(2);
+    cout << "\n========== DAILY KPI REPORT ==========\n";
+    cout << "Store ID: " << storeId << "\nDate: " << date << '\n';
+    cout << "Visitors: " << currentRecord.visitors << '\n';
+    cout << "Orders: " << currentRecord.orders << '\n';
+    cout << "Conversion Rate: ";
+    if (comparison.currentKPI.conversionValid) {
+        cout << comparison.currentKPI.conversion << "%\n";
+    } else {
+        cout << "N/A\n";
+    }
+    cout << "Revenue: " << currentRecord.revenue << " VND\n";
+    cout << "Target Achievement: "
+         << comparison.currentKPI.targetAchievement << "%\n";
+    cout << "Stockout Products: " << comparison.currentStockouts << '\n';
+
+    if (!comparison.hasPrevious) {
+        cout << "No previous available data for comparison.\n";
+    } else {
+        cout << "Previous Date: " << comparison.previousDate << '\n';
+        cout << "Previous Conversion Rate: ";
+        if (comparison.previousKPI.conversionValid) {
+            cout << comparison.previousKPI.conversion << "%\n";
+        } else {
+            cout << "N/A\n";
         }
+        cout << "Previous Target Achievement: "
+             << comparison.previousKPI.targetAchievement << "%\n";
+        cout << "Previous Stockout Products: "
+             << comparison.previousStockouts << '\n';
+        cout << "Conversion Rate Change: ";
+        if (comparison.conversionChangeValid) {
+            cout << comparison.conversionChangePts << " percentage points\n";
+        } else {
+            cout << "N/A\n";
+        }
+        cout << "Target Achievement Change: "
+             << comparison.targetChangePts << " percentage points\n";
+    }
+
+    cout << "\n--- Alerts ---\n";
+    if (alerts.empty()) {
+        cout << "No alerts. All KPI conditions are acceptable.\n";
+    } else {
+        for (const Alert& alert : alerts) {
+            cout << '[' << (alert.severity == 3 ? "HIGH" : "MEDIUM")
+                 << "] " << alert.type << '\n';
+            cout << "   Details: " << alert.detail << '\n';
+        }
+    }
+
+    cout << "\n--- Recommended Actions ---\n";
+    if (actions.empty()) {
+        cout << "No recommended actions.\n";
+    } else {
+        for (size_t i = 0; i < actions.size(); ++i) {
+            cout << i + 1 << ". " << actions[i].action << '\n';
+            cout << "   Status: " << actions[i].status << '\n';
+        }
+    }
+    cout << "Pending Actions: " << actions.size() << '\n';
+}
+
+// T13: Print every available day in the selected store.
+void printTrend(const vector<DayRecord>& records, const string& storeId) {
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    if (days.empty()) {
+        cout << "Error: No data found for store " << storeId << ".\n";
+        return;
     }
 
     cout << "\n========== KPI TREND REPORT ==========\n";
-    cout << "Store ID: " << storeId << "\n\n";
-
-    cout << left
-         << setw(13) << "Date"
-         << right
-         << setw(12) << "Conversion"
-         << setw(15) << "Achievement"
-         << setw(12) << "Stockouts"
+    cout << "Store ID: " << storeId << '\n';
+    cout << left << setw(13) << "Date" << right << setw(12) << "Conversion"
+         << setw(15) << "Achievement" << setw(12) << "Stockouts"
          << "  Alerts\n";
 
-    cout << string(72, '-') << "\n";
+    for (const DayRecord& day : days) {
+        KPIResult kpi = calculateKPI(day);
+        vector<Alert> alerts = evaluateDay(day);
+        string codes;
+        for (const Alert& alert : alerts) {
+            codes += (alert.severity == 3 ? 'H' : 'M');
+        }
+        if (codes.empty()) codes = "-";
 
-    // Display KPI trend for each available day
-    for (const DayRecord& record : trendRecords) {
-
-        double conversion = calculateConversionRate(record);
-        double achievement = calculateTargetAchievement(record);
-
-        // Generate alert codes: H = HIGH, M = MEDIUM
-string alertCodes = "";
-
-if (record.stockouts > 3) {
-    alertCodes += "H";
-}
-
-if (conversion >= 0 && conversion < 20.0) {
-    alertCodes += "H";
-}
-
-if (record.target_revenue > 0 && achievement < 80.0) {
-    alertCodes += "M";
-}
-
-if (alertCodes.empty()) {
-    alertCodes = "-";
-}
-
-        cout << left << setw(13) << record.date;
-
-        cout << right << setw(11);
-
-        if (conversion < 0) {
-            cout << "N/A";
+        cout << left << setw(13) << day.date << right << setw(11);
+        if (kpi.conversionValid) {
+            cout << fixed << setprecision(2) << kpi.conversion << '%';
         } else {
-            cout << fixed << setprecision(2)
-                 << conversion << "%";
+            cout << "N/A";
         }
-
         cout << setw(14) << fixed << setprecision(2)
-             << achievement << "%";
-
-        cout << setw(12) << record.stockouts;
-
-        cout << "  " << alertCodes << "\n";
+             << kpi.targetAchievement << '%' << setw(12) << day.stockouts
+             << "  " << codes << '\n';
     }
-
-    cout << string(72, '-') << "\n";
-    cout << "Total available days: "
-         << trendRecords.size() << "\n";
-
-    cout << "======================================\n";
+    cout << "Total available days: " << days.size() << '\n';
 }
 
-// T14: Calculate summary statistics
-StoreSummary calculateSummary(
-    const vector<DayRecord>& records,
-    const string& storeId) {
-
+// T14: Derive summary metrics; reuse the shared KPI and alert rules.
+StoreSummary calculateSummary(const vector<DayRecord>& records,
+                              const string& storeId) {
     StoreSummary summary;
-
-    vector<DayRecord> storeRecords;
-
-    // Collect records for the selected store
-    for (const DayRecord& record : records) {
-        if (record.store_id == storeId) {
-            storeRecords.push_back(record);
-        }
-    }
-
-    // Sort records by date
-    for (size_t i = 0; i < storeRecords.size(); i++) {
-        for (size_t j = 0;
-             j + 1 < storeRecords.size() - i; j++) {
-
-            if (storeRecords[j].date > storeRecords[j + 1].date) {
-                DayRecord temp = storeRecords[j];
-                storeRecords[j] = storeRecords[j + 1];
-                storeRecords[j + 1] = temp;
-            }
-        }
-    }
-
-    summary.totalDays = static_cast<int>(storeRecords.size());
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    summary.totalDays = static_cast<int>(days.size());
 
     int currentStreak = 0;
     string currentStartDate;
-
-    // Analyze each available day
-    for (const DayRecord& record : storeRecords) {
-
-        double conversion = calculateConversionRate(record);
-        double achievement = calculateTargetAchievement(record);
-
-        // Check HIGH alerts
+    for (const DayRecord& day : days) {
+        KPIResult kpi = calculateKPI(day);
+        vector<Alert> alerts = evaluateDay(day);
         bool hasHighAlert = false;
+        for (const Alert& alert : alerts) {
+            if (alert.severity == 3) hasHighAlert = true;
+        }
+        if (hasHighAlert) ++summary.highAlertDays;
 
-        if (record.stockouts > 3) {
-            hasHighAlert = true;
+        if (kpi.conversionValid &&
+            (!summary.hasValidConversion ||
+             kpi.conversion < summary.lowestConversion)) {
+            summary.hasValidConversion = true;
+            summary.lowestConversion = kpi.conversion;
+            summary.lowestConversionDate = day.date;
         }
 
-        if (conversion >= 0 && conversion < 20.0) {
-            hasHighAlert = true;
-        }
-
-        if (hasHighAlert) {
-            summary.highAlertDays++;
-        }
-
-        // Find lowest valid conversion rate
-        if (conversion >= 0) {
-            if (!summary.hasValidConversion ||
-                conversion < summary.lowestConversion) {
-
-                summary.hasValidConversion = true;
-                summary.lowestConversion = conversion;
-                summary.lowestConversionDate = record.date;
-            }
-        }
-
-        // Check whether this day has at least one alert
-        bool hasAlert = false;
-
-        if (record.stockouts > 3 ||
-    (conversion >= 0 && conversion < 20.0) ||
-    (record.target_revenue > 0 && achievement < 80.0)) {
-
-    hasAlert = true;
-}
-
-        // Calculate longest alert streak
-        if (hasAlert) {
-            if (currentStreak == 0) {
-                currentStartDate = record.date;
-            }
-
-            currentStreak++;
-
+        if (!alerts.empty()) {
+            if (currentStreak == 0) currentStartDate = day.date;
+            ++currentStreak;
             if (currentStreak > summary.longestAlertStreak) {
                 summary.longestAlertStreak = currentStreak;
                 summary.streakStartDate = currentStartDate;
-                summary.streakEndDate = record.date;
+                summary.streakEndDate = day.date;
             }
         } else {
             currentStreak = 0;
-            currentStartDate = "";
+            currentStartDate.clear();
         }
     }
-
     return summary;
 }
 
-// T14: Print summary report
-void printSummary(const StoreSummary& summary,
-                  const string& storeId) {
-
+// T14: Print the result returned by calculateSummary().
+void printSummary(const StoreSummary& summary, const string& storeId) {
     cout << "\n========== STORE SUMMARY REPORT ==========\n";
-
-    cout << "Store ID: " << storeId << "\n";
-
-    cout << "\n--- HIGH Alert Statistics ---\n";
-
-    cout << "HIGH-alert days: "
-         << summary.highAlertDays << " / "
-         << summary.totalDays << "\n";
-
-    cout << "\n--- Lowest Conversion Rate ---\n";
-
+    cout << "Store ID: " << storeId << '\n';
+    cout << "HIGH-alert days: " << summary.highAlertDays
+         << " / " << summary.totalDays << '\n';
     if (summary.hasValidConversion) {
-        cout << "Lowest Conversion Rate: "
-             << fixed << setprecision(2)
+        cout << "Lowest Conversion Rate: " << fixed << setprecision(2)
              << summary.lowestConversion << "%\n";
-
-        cout << "Date: "
-             << summary.lowestConversionDate << "\n";
+        cout << "Date: " << summary.lowestConversionDate << '\n';
     } else {
         cout << "No valid conversion rate available.\n";
     }
-
-    cout << "\n--- Longest Alert Streak ---\n";
-
     if (summary.longestAlertStreak > 0) {
-        cout << "Longest Alert Streak: "
-             << summary.longestAlertStreak << " days\n";
-
-        cout << "Start Date: "
-             << summary.streakStartDate << "\n";
-
-        cout << "End Date: "
-             << summary.streakEndDate << "\n";
+        cout << "Longest Alert Streak: " << summary.longestAlertStreak
+             << " days\n";
+        cout << "Start Date: " << summary.streakStartDate << '\n';
+        cout << "End Date: " << summary.streakEndDate << '\n';
     } else {
         cout << "No alert streak found.\n";
     }
-
-    cout << "==========================================\n";
 }
 
-
 #ifndef UNIT_TEST
-int main(int argc, char* argv[]) {
+int main() {
     vector<DayRecord> records;
 
-    // Read dataset directory from command-line arguments
-    string dataFolder = (argc > 1)
-        ? argv[1]
-        : "data/sample";
-
-    string filePath = dataFolder + "/daily_store.csv";
-
-    if (!loadDailyStore(filePath, records)) {
+    if (!loadDailyStore("data/sample/daily_store.csv", records)) {
         return 1;
     }
 
     cout << "Total records: " << records.size() << "\n";
+    cout << fixed << setprecision(2);
 
-    // Select store
-    string storeId = (argc > 2)
-        ? argv[2]
-        : "S001";
+    for (const DayRecord& d : records) {
+        KPIResult kpi = calculateKPI(d);
 
-    // Find the latest available date if no date is supplied
-    string date;
+        cout << "\nDate: " << d.date
+             << " | Store: " << d.store_id << "\n";
 
-    if (argc > 3) {
-        date = argv[3];
-    } else {
-        for (const DayRecord& record : records) {
-            if (record.store_id == storeId &&
-                record.date > date) {
-                date = record.date;
-            }
+        cout << "Conversion: ";
+        if (kpi.conversionValid) {
+            cout << kpi.conversion << "%\n";
+        } else {
+            cout << "n/a\n";
         }
+
+        cout << "Target achievement: "
+             << kpi.targetAchievement << "%\n";
     }
-
-    if (date.empty()) {
-        cerr << "Error: No data found for store "
-             << storeId << ".\n";
-        return 1;
-    }
-
-    // T12: Daily KPI report
-    printReport(records, storeId, date);
-
-    // T13: Trend report
-    printTrend(records, storeId);
-
-    // T14: Summary report
-    StoreSummary summary = calculateSummary(records, storeId);
-    printSummary(summary, storeId);
 
     return 0;
 }

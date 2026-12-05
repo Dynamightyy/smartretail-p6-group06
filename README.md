@@ -235,3 +235,6 @@ the final work myself.
 ChatGPT assisted with the T08 design, implementation draft, flowchart,
 pseudocode and tests. Thu Hoai is responsible for reviewing,
 understanding and verifying the submitted work.
+ChatGPT assisted with the T12-T14 refactoring draft, flowcharts,
+pseudocode and tests. Thu Hoai assisted Thanh Thao with the
+integration review.
