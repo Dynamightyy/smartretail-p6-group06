@@ -21,9 +21,12 @@ This C++17 console program reads daily store metrics, calculates KPIs,
 compares the selected day with the previous available day, generates
 alerts and proposes actions for a manager to review.
 
-The following sections describe the required program behaviour.
-Implementation is in progress; the build/run commands must be verified
-after the source code and datasets are added.
+The following sections describe the required final program behaviour.
+
+Individual modules have been implemented and reviewed. Integration of
+the complete command-line reporting workflow is still in progress.
+The documented build/run commands and complete report output must be
+verified against the integrated main branch before final submission.
 
 ### Input
 
