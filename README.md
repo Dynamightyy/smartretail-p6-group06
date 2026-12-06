@@ -21,11 +21,19 @@ This C++17 console program reads daily store metrics, calculates KPIs,
 compares the selected day with the previous available day, generates
 alerts and proposes actions for a manager to review.
 
-The following sections describe the required final program behaviour.
-Individual modules have been implemented and reviewed. Integration of
-the complete command-line reporting workflow is still in progress.
-The documented build/run commands and complete report output must be
-verified against the integrated main branch before final submission.
+The following sections specify the required final program behaviour.
+
+Implementation status checked on 2026-12-06 against `main` commit
+`201f3d822d1f09c666237fabac09e76a99c69a30`:
+
+- The shared input, KPI, date-processing, alert and proposed-action modules
+  (T04-T11) are merged.
+- The T12-T14 reporting module is under review in [PR #17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17).
+- The production `main()` currently reads `data/sample/daily_store.csv`
+  and prints KPI results. Complete command-line handling and report
+  orchestration belong to T15 and still require integration.
+- The commands below describe the required final CLI. Verify them and
+  TC01-TC07 on the integrated `main` before claiming system-test completion.
 
 ### Input
 
@@ -181,10 +189,15 @@ to the repository.
   required README contents.
 - Lecturer-provided GitHub workflow guide.
 ## Task assignment table
-This plan follows our team's agreed areas of responsibility.
-Function names, reviewers and supporting documentation tasks are proposed and will be agreed during review.
-All C++ functions and structs will be implemented in 'src/main.cpp'.
-Core function: 'evaluateDay ()' - T10 - Bích Thủy.
+The table records implementation and supporting-documentation responsibilities.
+All production C++ functions and structs are kept in `src/main.cpp`.
+Core function: `evaluateDay()` - T10 - Bích Thủy.
+
+PR links identify submitted work. An open PR is still awaiting review/merge;
+its presence in this table does not establish completion of the task.
+Flowchart links for T12-T14 will be added after the reporting documents
+are available on `main` through PR #17.
+
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 | --- | --- | --- | --- | --- | --- | --- |
 | T01 | Set up public repository, invite collaborators and protect main | GitHub repository settings | Ly Ly | N/A | Not needed | N/A |
@@ -198,13 +211,13 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T09 | Check inventory, conversion and target alert rules | `checkInventory()`, `checkConversion()`, `checkTarget()` | Bích Thủy | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T09-alert-rules.md) | [#18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18) |
 | T10 | CORE: generate daily alerts and sort by severity using stable bubble sort | `evaluateDay()`, `sortAlerts()` | Bích Thủy | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T10-evaluate-day.md) | [#19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19) |
 | T11 | Create one proposed action per alert with PENDING status | `createProposedActions()` | Bích Thủy | Thanh Thảo | [Flowchart and pseudocode](docs/flowcharts/T11-proposed-actions.md) | [#27](https://github.com/Dynamightyy/smartretail-p6-group06/pull/27) |
-| T12 | Print the daily KPI report, alerts and proposed actions | `printReport()` | Thanh Thảo | Thu Hoài | Required | Pending |
-| T13 | Print the TREND table for every available day of the selected store | `printTrend()` | Thanh Thảo | Bích Thủy | Required | Pending |
-| T14 | Calculate and print HIGH-alert days, lowest conversion and longest alert streak | `calculateSummary()`, `printSummary()` | Thanh Thảo | Ly Ly | Required | Pending |
+| T12 | Print the daily KPI report, alerts and proposed actions | `printReport()` | Thanh Thảo | Thu Hoài | Required | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (open) |
+| T13 | Print the TREND table for every available day of the selected store | `printTrend()` | Thanh Thảo | Bích Thủy | Required | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (open) |
+| T14 | Calculate and print HIGH-alert days, lowest conversion and longest alert streak | `calculateSummary()`, `printSummary()` | Thanh Thảo | Ly Ly | Required | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (open) |
 | T15 | Handle command-line arguments, defaults, errors and the overall program flow | `main()` | Ly Ly | Thanh Thảo | Required | Pending |
 | T16 | Document overall flow, function relationships, structs, input/output and algorithms | `docs/architecture.md` | Ly Ly | Thanh Thảo | Not needed | [#21](https://github.com/Dynamightyy/smartretail-p6-group06/pull/21) |
-| T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | Pending |
-| T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md` | Thanh Thảo | Bích Thủy | Not needed | Pending |
+| T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | [#31](https://github.com/Dynamightyy/smartretail-p6-group06/pull/31) (open) |
+| T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md` | Thanh Thảo | Bích Thủy | Not needed | [Module checks #30](https://github.com/Dynamightyy/smartretail-p6-group06/pull/30) (open); mandatory system-test execution pending |
 | T19 | Prepare presentation slides and the live demo plan | `docs/slides.pdf` | Thanh Thảo | Bích Thủy | Not needed | Pending |
 | T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#8](https://github.com/Dynamightyy/smartretail-p6-group06/pull/8), [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28) |
 | T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | N/A |
@@ -230,10 +243,15 @@ and pseudocode. T06 was checked locally using the sample dataset
 and two edge cases: zero visitors and positive visitors with zero
 orders. The team is responsible for reviewing and understanding
 the submitted code and documentation.
-We used ChatGPT for explanations and reference drafts while developing
-the T07 functions, flowcharts, pseudocode, and tests. We reviewed and
-adapted the suggestions based on the project requirements and verified
-the final work myself.
+ChatGPT assisted with explanations and reference drafts for the T07
+functions, flowcharts, pseudocode and tests. Thu Hoai remains responsible
+for reviewing, understanding and verifying the submitted work.
 ChatGPT assisted with the T08 design, implementation draft, flowchart,
 pseudocode and tests. Thu Hoai is responsible for reviewing,
 understanding and verifying the submitted work.
+
+ChatGPT also assisted Thu Hoai with checking the README requirements and
+drafting the T20 documentation updates, and with drafting/revising the T22
+overall/core flowcharts and pseudocode. Production CLI and complete report
+verification remain pending integration; this declaration does not claim
+that the mandatory system tests have passed.
