@@ -1,0 +1,74 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206112234
+Username: DESKTOP-ERFQTMP\DELL
+RunAs User: DESKTOP-ERFQTMP\DELL
+Configuration Name: 
+Machine: DESKTOP-ERFQTMP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "d:\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 19612
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\tests\evidence\T22-local-verification.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cDELL\x5cDownloads\x5csmartretail-p6-group06PS C:\Users\DELL\Downloads\smartretail-p6-group06> ]633;B
+PS>try {
+    git branch --show-current
+    git rev-parse HEAD
+    g++ --version
+
+    foreach ($t22Test in @("test_T09", "test_T10", "test_T11")) {
+        Write-Output "BUILD: $t22Test with C++17 -Wall -Wextra -Wpedantic"
+
+        g++ -std=c++17 -Wall -Wextra -Wpedantic "tests/$t22Test.cpp" -o "bin/$t22Test.exe"
+        $t22BuildExit = $LASTEXITCODE
+        Write-Output "Build exit code: $t22BuildExit"
+
+        if ($t22BuildExit -ne 0) {
+            throw "Build failed: $t22Test"
+        }
+
+        Write-Output "RUN: $t22Test"
+        & ".\bin\$t22Test.exe"
+        $t22RunExit = $LASTEXITCODE
+        Write-Output "Run exit code: $t22RunExit"
+
+        if ($t22RunExit -ne 0) {
+            throw "Test failed: $t22Test"
+        }
+    }
+}
+finally {
+    Stop-Transcript
+}
+
+
+
+BUILD: test_T09 with C++17 -Wall -Wextra -Wpedantic
+
+Build exit code: 0
+RUN: test_T09
+
+Run exit code: 0
+BUILD: test_T10 with C++17 -Wall -Wextra -Wpedantic
+
+Build exit code: 0
+RUN: test_T10
+
+Run exit code: 0
+BUILD: test_T11 with C++17 -Wall -Wextra -Wpedantic
+
+Build exit code: 0
+RUN: test_T11
+
+Run exit code: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261206112303
+**********************
