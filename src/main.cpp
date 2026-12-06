@@ -448,6 +448,226 @@ DayComparison compareDays(const vector<DayRecord>& storeDays,
 }
 
 
+// T12-T14 - Reporting and summary - Thanh Thao
+// Shared dependencies T06-T11 are defined earlier in src/main.cpp.
+struct StoreSummary {
+    int highAlertDays = 0;
+    int totalDays = 0;
+    bool hasValidConversion = false;
+    double lowestConversion = 0.0;
+    string lowestConversionDate;
+    int longestAlertStreak = 0;
+    string streakStartDate;
+    string streakEndDate;
+};
+
+// T12-T14 helper: a rate as "15.00%", or "n/a" when it cannot be computed.
+string formatRate(bool valid, double value) {
+    if (!valid) {
+        return "n/a";
+    }
+    ostringstream oss;
+    oss << fixed << setprecision(2) << value << '%';
+    return oss.str();
+}
+
+// T12 helper: "(previous 20.67%, down 5.67 pts)".
+string formatChange(bool previousValid, double previous,
+                    bool changeValid, double change) {
+    string text = "(previous " + formatRate(previousValid, previous);
+    if (changeValid) {
+        ostringstream oss;
+        oss << fixed << setprecision(2);
+        if (change > -0.005 && change < 0.005) {
+            oss << ", no change";
+        } else if (change > 0) {
+            oss << ", up " << change << " pts";
+        } else {
+            oss << ", down " << -change << " pts";
+        }
+        text += oss.str();
+    }
+    return text + ")";
+}
+
+// T12: Print the selected day in the section 6 layout.
+// Returns false (error on cerr) when the store/date has no data.
+bool printReport(ostream& out, const vector<DayRecord>& records,
+                 const string& storeId, const string& date) {
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    int currentIndex = findDay(days, date, 0,
+                               static_cast<int>(days.size()) - 1);
+    if (currentIndex == -1) {
+        cerr << "Error: No data found for store " << storeId
+             << " on " << date << ".\n";
+        return false;
+    }
+
+    const DayRecord& current = days[currentIndex];
+    DayComparison cmp = compareDays(days, currentIndex);
+    vector<Alert> alerts = evaluateDay(current);
+    vector<ProposedAction> actions = createProposedActions(alerts);
+
+    out << fixed << setprecision(2) << left;
+    out << "DAILY STORE REPORT - " << storeId << ' ' << date << '\n';
+    out << "--------------------------------\n";
+    out << "Visitors: " << current.visitors
+        << "   Orders: " << current.orders << '\n';
+
+    out << "Conversion Rate    : " << setw(9)
+        << formatRate(cmp.currentKPI.conversionValid,
+                      cmp.currentKPI.conversion);
+    if (cmp.hasPrevious) {
+        out << formatChange(cmp.previousKPI.conversionValid,
+                            cmp.previousKPI.conversion,
+                            cmp.conversionChangeValid,
+                            cmp.conversionChangePts);
+    }
+    out << '\n';
+
+    out << "Revenue            : " << setprecision(1)
+        << current.revenue / 1000000.0 << "M VND\n" << setprecision(2);
+
+    out << "Target Achievement : " << setw(9)
+        << formatRate(true, cmp.currentKPI.targetAchievement);
+    if (cmp.hasPrevious) {
+        out << formatChange(true, cmp.previousKPI.targetAchievement,
+                            true, cmp.targetChangePts);
+    }
+    out << '\n';
+
+    out << "Stock-out Products : " << setw(9) << current.stockouts;
+    if (cmp.hasPrevious) {
+        out << "(previous " << cmp.previousStockouts << ')';
+    }
+    out << '\n';
+
+    out << "Compared with      : "
+        << (cmp.hasPrevious ? cmp.previousDate : "none (first day with data)")
+        << '\n';
+
+    out << "\nALERTS\n";
+    if (alerts.empty()) {
+        out << "No alerts\n";
+    }
+    for (const Alert& alert : alerts) {
+        out << setw(9) << (alert.severity == 3 ? "[HIGH]" : "[MEDIUM]")
+            << setw(21) << alert.type << alert.detail << '\n';
+    }
+
+    out << "\nRECOMMENDED ACTIONS              Approval\n";
+    if (actions.empty()) {
+        out << "No recommended actions\n";
+    }
+    int pending = 0;
+    for (size_t i = 0; i < actions.size(); ++i) {
+        out << setw(33) << to_string(i + 1) + ". " + actions[i].action
+            << actions[i].status << '\n';
+        if (actions[i].status == "PENDING") {
+            ++pending;
+        }
+    }
+    out << "Waiting for manager approval: " << pending << '\n';
+    out << right;
+    return true;
+}
+
+// T13: Print every available day of the store, oldest first.
+// Returns false (error on cerr) when the store has no data.
+bool printTrend(ostream& out, const vector<DayRecord>& records,
+                const string& storeId) {
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    if (days.empty()) {
+        cerr << "Error: No data found for store " << storeId << ".\n";
+        return false;
+    }
+
+    out << "\nTREND - " << storeId << " (" << days.size() << " days)\n";
+    out << "Date        Conv     Target   Stockout  Alerts\n";
+    for (const DayRecord& day : days) {
+        KPIResult kpi = calculateKPI(day);
+        vector<Alert> alerts = evaluateDay(day);
+        string codes;
+        for (const Alert& alert : alerts) {
+            codes += (alert.severity == 3 ? 'H' : 'M');
+        }
+        if (codes.empty()) {
+            codes = "-";
+        }
+        out << left << setw(12) << day.date
+            << setw(6) << formatRate(kpi.conversionValid, kpi.conversion)
+            << right << setw(9) << formatRate(true, kpi.targetAchievement)
+            << setw(10) << day.stockouts << "  " << codes << '\n';
+    }
+    return true;
+}
+
+// T14: Derive summary metrics; reuse the shared KPI and alert rules.
+StoreSummary calculateSummary(const vector<DayRecord>& records,
+                              const string& storeId) {
+    StoreSummary summary;
+    vector<DayRecord> days = filterStoreDays(records, storeId);
+    sortDaysByDate(days);
+    summary.totalDays = static_cast<int>(days.size());
+
+    int currentStreak = 0;
+    string currentStartDate;
+    for (const DayRecord& day : days) {
+        KPIResult kpi = calculateKPI(day);
+        vector<Alert> alerts = evaluateDay(day);
+        bool hasHighAlert = false;
+        for (const Alert& alert : alerts) {
+            if (alert.severity == 3) hasHighAlert = true;
+        }
+        if (hasHighAlert) ++summary.highAlertDays;
+
+        if (kpi.conversionValid &&
+            (!summary.hasValidConversion ||
+             kpi.conversion < summary.lowestConversion)) {
+            summary.hasValidConversion = true;
+            summary.lowestConversion = kpi.conversion;
+            summary.lowestConversionDate = day.date;
+        }
+
+        if (!alerts.empty()) {
+            if (currentStreak == 0) currentStartDate = day.date;
+            ++currentStreak;
+            if (currentStreak > summary.longestAlertStreak) {
+                summary.longestAlertStreak = currentStreak;
+                summary.streakStartDate = currentStartDate;
+                summary.streakEndDate = day.date;
+            }
+        } else {
+            currentStreak = 0;
+            currentStartDate.clear();
+        }
+    }
+    return summary;
+}
+
+// T14: Print the result returned by calculateSummary().
+void printSummary(ostream& out, const StoreSummary& summary) {
+    out << "\nSUMMARY\n";
+    out << "Days with HIGH alerts        : " << summary.highAlertDays
+        << '/' << summary.totalDays << '\n';
+    out << "Lowest conversion            : ";
+    if (summary.hasValidConversion) {
+        out << summary.lowestConversionDate << " ("
+            << formatRate(true, summary.lowestConversion) << ")\n";
+    } else {
+        out << "n/a\n";
+    }
+    out << "Longest alert streak         : "
+        << summary.longestAlertStreak << " days";
+    if (summary.longestAlertStreak > 0) {
+        out << " (" << summary.streakStartDate << " -> "
+            << summary.streakEndDate << ')';
+    }
+    out << '\n';
+}
+
 #ifndef UNIT_TEST
 int main() {
     vector<DayRecord> records;
