@@ -107,7 +107,27 @@ vector<Alert> evaluateDay(const DayRecord& d) {
     sortAlerts(alerts);
     return alerts;
 }
-
+// T11 - Proposed actions generation
+struct ProposedAction {
+    int severity; 
+    string type;
+    string detail;
+    string action;
+    string status; 
+};
+vector<ProposedAction> createProposedActions(const vector<Alert>& alerts) {
+    vector<ProposedAction> actions;
+    for (const Alert& alert : alerts) {
+        ProposedAction item;
+        item.severity = alert.severity;
+        item.type = alert.type;
+        item.detail = alert.detail;
+        item.action = alert.action;
+        item.status = "PENDING";
+        actions.push_back(item);
+    }
+    return actions;
+}
 bool isValidDate(const string& date) {
     if (date.size() != 10 ||
         date[4] != '-' || date[7] != '-') {
