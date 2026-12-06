@@ -51,16 +51,16 @@ int main() {
 
     vector<DayRecord> s001 = storeDays(sample, "S001");
 
-if (s001.size() != 3) {
-    check(false, "M3-02: S001 days sorted by date");
-    cout << "Cannot continue: expected exactly 3 S001 records\n";
-    return 1;
-}
+    if (s001.size() != 3) {
+        check(false, "M3-02: S001 days sorted by date");
+        cout << "Cannot continue: expected exactly 3 S001 records\n";
+        return 1;
+    }
 
-check(s001[0].date == "2026-08-20" &&
-      s001[1].date == "2026-08-21" &&
-      s001[2].date == "2026-08-22",
-      "M3-02: S001 days sorted by date");
+    check(s001[0].date == "2026-08-20" &&
+          s001[1].date == "2026-08-21" &&
+          s001[2].date == "2026-08-22",
+          "M3-02: S001 days sorted by date");
 
     // Expected values worked out by hand from the CSV.
     const double expectedConversion[] = {20.6667, 15.0, 25.0};
