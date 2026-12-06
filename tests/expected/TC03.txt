@@ -1,8 +1,8 @@
 DAILY STORE REPORT - S002 2026-08-19
 Visitors: 192
 Orders: 52
-Revenue: 107.0M VND
 Conversion Rate: 27.08% (previous 21.67%, up 5.42 pts)
+Revenue: 107.0M VND
 Target Achievement: 112.63% (previous 70.63%, up 42.00 pts)
 Stock-out Products: 6 (previous 1)
 Compared with: 2026-08-17
