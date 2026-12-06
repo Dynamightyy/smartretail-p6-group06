@@ -75,7 +75,7 @@ Run from the repository root (`bin/` is not in the repository):
 ```powershell
 New-Item -ItemType Directory -Force bin | Out-Null
 g++ -std=c++17 -Wall -Wextra -Wpedantic tests/test_m3_integration.cpp -o bin/test_m3_integration.exe
-.in	est_m3_integration.exe
+.\bin\test_m3_integration.exe
 ```
 
 ### Test results
