@@ -94,3 +94,52 @@ Additional T07 cases, reproduction commands and execution evidence:
 [T07 tests](T07-tests.md).
 
 These additional tests do not replace the mandatory TC01–TC07 cases.
+
+## M3 - Module integration tests (sample, full and edge data)
+
+These tests call the shared modules (T04-T11) together on the lecturer's
+sample, full and edge data sets. They check the numbers behind the report;
+they do not compare the printed program output, which needs the T15
+`main()`. They do not replace the mandatory TC01-TC07 system tests (T17).
+
+**Test file:** `tests/test_m3_integration.cpp`
+
+### Reproduction commands - Windows PowerShell
+
+Run from the repository root (`bin/` is not in the repository):
+
+```powershell
+New-Item -ItemType Directory -Force bin | Out-Null
+g++ -std=c++17 -Wall -Wextra -Wpedantic tests/test_m3_integration.cpp -o bin/test_m3_integration.exe
+.\bin\test_m3_integration.exe
+```
+
+### Test results
+
+| ID | Brief case | Input | Expected result | Actual result | Status |
+|---|---|---|---|---|---|
+| M3-01 | - | data/sample | Loads; 3 valid records | 3 records | PASS |
+| M3-02 | - | data/sample, S001 | Days sorted 08-20, 08-21, 08-22 | Sorted | PASS |
+| M3-03 | TC01 | data/sample, S001 | Conversion 20.67%, 15.00%, 25.00%; target 82.50%, 71.00%, 108.00% | All matched | PASS |
+| M3-04 | TC01 | data/sample, S001 2026-08-21 | Compared with 2026-08-20; conversion -5.67 pts, target -11.50 pts, previous stockouts 3 | All matched | PASS |
+| M3-05 | TC01 | data/sample, 08-20 and 08-22 | No alerts | No alerts | PASS |
+| M3-06 | TC01, TC07 | data/sample, S001 2026-08-21 | Inventory Issue (HIGH), Low Conversion (HIGH), Sales Below Target (MEDIUM), in that order | Same order and details | PASS |
+| M3-07 | TC01 | Alerts of M3-06 | 3 actions in the same order, all PENDING | All matched | PASS |
+| M3-08 | TC04 | data/full | 89 valid records; warnings for lines 91 and 92 | 89 records; both warnings | PASS |
+| M3-09 | TC02 | data/full, S002 2026-08-10 | No alerts (exactly 20%, 80%, 3 stockouts) | No alerts | PASS |
+| M3-10 | TC03 | data/full, S002 2026-08-19 | 2026-08-18 missing; compared with 2026-08-17 | Compared with 2026-08-17 | PASS |
+| M3-11 | TC06 | data/full, S003 2026-08-15 | Conversion n/a; no Low Conversion alert | n/a; no Low Conversion | PASS |
+| M3-12 | TC05 | data/edge/empty | Loads with 0 records, no crash | 0 records | PASS |
+| M3-13 | TC04 | data/edge/dirty | Line 3 (target_revenue = 0) skipped with a warning; 1 record kept | Warning at line 3; 1 record | PASS |
+| M3-14 | - | Missing file | Loading fails; record list stays empty | Rejected with an error | PASS |
+
+### Execution evidence
+
+Run on 2026-12-06 with `g++ -std=c++17 -Wall -Wextra -Wpedantic`: no compiler warnings.
+
+```text
+RESULT: 14 passed, 0 failed
+```
+
+The warnings for lines 91, 92 and 3 and the missing-file error are expected
+output of the cases above.
