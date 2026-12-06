@@ -193,6 +193,17 @@ result; their output was inspected. These module checks do not certify
 the production CLI or completion of TC01-TC07. Each reviewer should
 reproduce the relevant checks before approval.
 
+### Local execution evidence
+
+The existing T09, T10 and T11 drivers were built and run locally
+with C++17, `-Wall -Wextra -Wpedantic`.
+
+[Commands, compiler information and actual output](../../tests/evidence/T22-local-verification.txt)
+
+All three builds completed without warnings and returned exit code 0.
+The T09/T10 printed results were inspected against the documented
+contracts. All three assertion-based T11 cases passed.
+
 ## References and AI assistance
 
 - Lecturer-provided P6 project brief and submission guide, especially
