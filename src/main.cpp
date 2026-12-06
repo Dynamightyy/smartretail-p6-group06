@@ -669,32 +669,76 @@ void printSummary(ostream& out, const StoreSummary& summary) {
 }
 
 #ifndef UNIT_TEST
-int main() {
-    vector<DayRecord> records;
-
-    if (!loadDailyStore("data/sample/daily_store.csv", records)) {
+// T15 - Main integration - Ly Ly
+int main(int argc, char* argv[]) {
+    if (argc < 2 || argc > 4) {
+        cerr << "Usage: p6 <data_folder> [store_id] [date]\n";
         return 1;
     }
 
-    cout << "Total records: " << records.size() << "\n";
-    cout << fixed << setprecision(2);
+    string dataFolder = argv[1];
+    string filePath = dataFolder + "/daily_store.csv";
 
-    for (const DayRecord& d : records) {
-        KPIResult kpi = calculateKPI(d);
+    string storeId = "S001";
+    string selectedDate = "";
 
-        cout << "\nDate: " << d.date
-             << " | Store: " << d.store_id << "\n";
-
-        cout << "Conversion: ";
-        if (kpi.conversionValid) {
-            cout << kpi.conversion << "%\n";
-        } else {
-            cout << "n/a\n";
-        }
-
-        cout << "Target achievement: "
-             << kpi.targetAchievement << "%\n";
+    if (argc >= 3) {
+        storeId = argv[2];
     }
+
+    if (argc == 4) {
+        selectedDate = argv[3];
+    }
+
+    vector<DayRecord> records;
+
+    if (!loadDailyStore(filePath, records)) {
+        return 1;
+    }
+
+
+    if (records.empty()) {
+        cerr << "Error: No valid records found.\n";
+        return 1;
+    }
+
+    vector<DayRecord> storeDays = filterStoreDays(records, storeId);
+
+    if (storeDays.empty()) {
+        cerr << "Error: No data found for store " << storeId << "\n";
+        return 1;
+    }
+
+    sortDaysByDate(storeDays);
+
+
+    if (argc < 4) {
+        selectedDate = storeDays.back().date;
+    }
+
+    int currentIndex = findDay(
+        storeDays,
+        selectedDate,
+        0,
+        static_cast<int>(storeDays.size()) - 1
+    );
+
+    if (currentIndex == -1) {
+        cerr << "Error: Date " << selectedDate
+             << " not found for store " << storeId << "\n";
+        return 1;
+    }
+
+    if (!printReport(cout, records, storeId, selectedDate)) {
+        return 1;
+    }
+
+    if (!printTrend(cout, records, storeId)) {
+        return 1;
+    }
+
+    StoreSummary summary = calculateSummary(records, storeId);
+    printSummary(cout, summary);
 
     return 0;
 }
