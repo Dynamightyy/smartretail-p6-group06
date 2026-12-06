@@ -199,7 +199,7 @@ Core function: 'evaluateDay ()' - T10 - Bích Thủy.
 | T12 | Print the daily KPI report, alerts and proposed actions | `printReport()` | Thanh Thảo | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T12-daily-kpi-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) |
 | T13 | Print the TREND table for every available day of the selected store | `printTrend()` | Thanh Thảo | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T13-trend-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) |
 | T14 | Calculate and print HIGH-alert days, lowest conversion and longest alert streak | `calculateSummary()`, `printSummary()` | Thanh Thảo | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T14-summary-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) |
-| T15 | Handle command-line arguments, defaults, errors and the overall program flow | `main()` | Ly Ly | Thanh Thảo | Required | Pending |
+| T15 | Handle command-line arguments, defaults, errors and the overall program flow | `main()` | Ly Ly | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T15-main-integration.md) | [#33](https://github.com/Dynamightyy/smartretail-p6-group06/pull/33) |
 | T16 | Document overall flow, function relationships, structs, input/output and algorithms | `docs/architecture.md` | Ly Ly | Thanh Thảo | Not needed | [#21](https://github.com/Dynamightyy/smartretail-p6-group06/pull/21) |
 | T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | Pending |
 | T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md` | Thanh Thảo | Bích Thủy | Not needed | Pending |
@@ -242,3 +242,7 @@ Claude (Anthropic) assisted Thanh Thao with the T12-T14 output-format
 fixes (section 6 layout, bool returns, ostream parameter), the
 report tests and the matching pseudocode updates. Thanh Thao is
 responsible for reviewing, understanding and verifying this work.
+For Ly Ly's T15 (PR #33), ChatGPT (OpenAI) assisted with
+command-line argument handling, error handling,
+testing guidance, code review, flowchart and pseudocode
+drafting.
