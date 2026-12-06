@@ -1,0 +1,41 @@
+T22 local verification
+2026-12-06 11:45:44 +07:00
+docs/t22-current-module-status
+88e45953c1e5e1b2502c232f23aaf001d8405520
+g++.exe (Rev5, Built by MSYS2 project) 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+BUILD: g++ -std=c++17 -Wall -Wextra -Wpedantic tests/test_T09.cpp -o bin/test_T09.exe
+Build exit code: 0
+RUN: .\bin\test_T09.exe
+TC1 stockouts=3: 0
+TC2 stockouts=4: 1 | sev=3 | Inventory Issue
+TC3 visitors=0:  0
+TC4 conv=20.00%: 0
+TC5 conv=19.90%: 1 | sev=3 | 19.90% < threshold 20%
+TC6 achv=80.00%: 0
+TC7 achv=79.90%: 1 | sev=2 | 79.90% < threshold 80%
+Run exit code: 0
+BUILD: g++ -std=c++17 -Wall -Wextra -Wpedantic tests/test_T10.cpp -o bin/test_T10.exe
+Build exit code: 0
+RUN: .\bin\test_T10.exe
+TC1 (all 3 rules, size=3):
+  [0] sev=3 | Inventory Issue
+  [1] sev=3 | Low Conversion
+  [2] sev=2 | Sales Below Target
+TC2 (visitors=0, size=2):
+  [0] sev=3 | Inventory Issue
+  [1] sev=2 | Sales Below Target
+TC3 (empty=0, singleton=1): OK
+TC4 (stability): Inv_B(sev=3) Conv_C(sev=3) Target_A(sev=2) Target_D(sev=2) 
+Run exit code: 0
+BUILD: g++ -std=c++17 -Wall -Wextra -Wpedantic tests/test_T11.cpp -o bin/test_T11.exe
+Build exit code: 0
+RUN: .\bin\test_T11.exe
+[PASS] TC1 (empty): size=0
+[PASS] TC2 (single): size=1 | type=Sales Below Target | action=Add staff support | status=PENDING
+[PASS] TC3 (multi): size=3 | order=HIGH,HIGH,MEDIUM | all status=PENDING
+RESULT: ALL T11 UNIT TESTS PASSED
+Run exit code: 0
