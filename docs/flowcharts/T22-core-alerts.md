@@ -215,7 +215,9 @@ documented expectations. All three T11 cases passed.
 
 #### T11 results
 
-![T11 build and execution results](../../tests/evidence/images/T22-T11-result.png)## References and AI assistance
+![T11 build and execution results](../../tests/evidence/images/T22-T11-result.png)
+
+## References and AI assistance
 
 - Lecturer-provided P6 project brief and submission guide, especially
   submission guide sections 2.5 and 2.6.
