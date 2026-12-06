@@ -195,16 +195,27 @@ reproduce the relevant checks before approval.
 
 ### Local execution evidence
 
-The existing T09, T10 and T11 drivers were built and run locally
-with C++17, `-Wall -Wextra -Wpedantic`.
+The T09, T10 and T11 drivers were built and run locally with
+C++17, `-Wall -Wextra -Wpedantic`.
 
-[Commands, compiler information and actual output](../../tests/evidence/T22-local-verification.txt)
+[Full execution log](../../tests/evidence/T22-local-verification.txt)
 
-All three builds completed without warnings and returned exit code 0.
-The T09/T10 printed results were inspected against the documented
-contracts. All three assertion-based T11 cases passed.
+All three builds completed without compiler warnings.
+Build and run exit codes were 0.
+The printed T09/T10 results were manually checked against the
+documented expectations. All three T11 cases passed.
 
-## References and AI assistance
+#### T09 results
+
+![T09 build and execution results](../../tests/evidence/images/T22-T09-result.png)
+
+#### T10 results
+
+![T10 build and execution results](../../tests/evidence/images/T22-T10-result.png)
+
+#### T11 results
+
+![T11 build and execution results](../../tests/evidence/images/T22-T11-result.png)## References and AI assistance
 
 - Lecturer-provided P6 project brief and submission guide, especially
   submission guide sections 2.5 and 2.6.
