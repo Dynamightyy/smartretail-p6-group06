@@ -179,6 +179,20 @@ arguments, missing stores, missing dates, and missing input files.
 Official system-test Actual and Pass/Fail records are maintained
 under T18.
 
+### Local execution evidence
+
+The following screenshots document preliminary development
+and module integration, not the final report output:
+
+- [Initial build](../images/T15/T15-preview-build.png)
+- [T08 integration](../images/T15/T15-T08-integration.png)
+- [T11 integration](../images/T15/T15-T11-integration.png)
+
+The remaining nine screenshots document the final build
+and selected system-test results.
+
+[View all T15 execution evidence](../images/T15/)
+
 ## 8. AI Tools and References
 
 ChatGPT (OpenAI) assisted with command-line handling, module
