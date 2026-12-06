@@ -8,8 +8,8 @@ This is the planned overall program design for T22. The detailed core
 alert-generation and stable sorting diagrams are in
 [T22-core-alerts.md](T22-core-alerts.md).
 
-The current main branch contains the CSV loader and a temporary loader-test
-main. It does not yet implement this complete flow. This document must be
+The current main branch contains the shared T04-T11 modules and a temporary
+`main()` that loads the sample CSV and prints KPI results. It does not yet implement this complete flow. This document must be
 checked against the integrated C++ implementation before final submission.
 The activity names below describe responsibilities, not confirmed C++
 function signatures. The final argument syntax and input-file path policy
@@ -101,17 +101,27 @@ END PROGRAM
 - [ ] Record the implementation PR or commit reviewed for the overall flow.
 - [x] Core evaluateDay and sortAlerts were checked against PR #19, commit
   f7d9edd3759b697e2b6343636cf6abfe9f97c40e. See T22-core-alerts.md.
-- [ ] Check the proposed-action/status integration once T11 is implemented.
+- [x] Review T11's module contract on `main` commit
+  `201f3d822d1f09c666237fabac09e76a99c69a30`: PR #27 is merged;
+  `createProposedActions` returns ordered `ProposedAction` records with
+  `status = "PENDING"`. All three existing T11 test cases pass.
+- [ ] Check the complete T11/report/CLI orchestration after T12-T15 integration.
 
 ## Core verification reference
 
 The core alert documentation has been aligned with
 [PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19),
 commit f7d9edd3759b697e2b6343636cf6abfe9f97c40e.
-This verifies the core functions on that branch, not the planned overall
-main flow or the future T11 proposed-action/status implementation.
-The Alert returned by the checked implementation contains severity, type,
-detail and action; it does not contain a status field.
+The original reference verifies the core functions on that branch. A fresh
+module check on `main` commit `201f3d822d1f09c666237fabac09e76a99c69a30`
+also covers the unchanged core and the merged T11 module; see
+T22-core-alerts.md. The `Alert` returned by `evaluateDay` contains
+severity, type, detail and action; it has no status field. T11 assigns
+`PENDING` to separate `ProposedAction` records.
+
+The overall flowchart is still a planned design. Its final function names,
+variables, output order and error paths must be aligned with the integrated
+T15 `main()` and the T12-T14 report module before final submission.
 
 ## AI assistance
 
