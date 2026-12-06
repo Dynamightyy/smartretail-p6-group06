@@ -1,8 +1,8 @@
 DAILY STORE REPORT - S003 2026-08-15
 Visitors: 0
 Orders: 0
-Revenue: 0.0M VND
 Conversion Rate: n/a (previous 14.57%)
+Revenue: 0.0M VND
 Target Achievement: 0.00% (previous 59.18%, down 59.18 pts)
 Stock-out Products: 2 (previous 0)
 Compared with: 2026-08-14
