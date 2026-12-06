@@ -15,8 +15,8 @@ This revision documents the actual core implementation in:
 
 The T09 helpers are included in the checked T10 branch. The core diagrams
 and pseudocode below have been compared with that source. The overall
-main program and future T11 proposed-action/status integration remain
-subject to a separate integration review.
+main program remains subject to T15 integration review. T11 has since been
+merged through PR #27; its current contract is documented below.
 
 ## Input, output and ownership
 
@@ -35,8 +35,9 @@ rows are rejected by the input module before the core is called.
 
 **There is no `Alert.status` field in the checked implementation.** T09
 populates the suggested action text; T10 collects and sorts alerts. The
-project's initial `PENDING` action status belongs to the later
-proposed-action/report integration and is not assigned by these functions.
+project's initial `PENDING` action status is assigned by T11
+`createProposedActions()`, which returns `vector<ProposedAction>`.
+T09/T10 do not assign an action status.
 
 ## evaluateDay flowchart
 
@@ -138,7 +139,7 @@ The strict `<` comparison places HIGH before MEDIUM and never swaps equal
 severities. Rule order is therefore stable. `swapped` implements the early
 exit found in the C++ source. Empty and singleton vectors are unchanged.
 
-## Verification evidence
+## Historical verification evidence
 
 Independent reviewer checks used the exact source at the commits above,
 compiled with g++ 14.2, C++17, `-Wall -Wextra`. The checked production file
@@ -161,6 +162,60 @@ the production `main()` itself still only exercises the CSV loader.
 PR #18 review probes: 13 checks passed. PR #19 probes: 21 checks passed,
 including the T09 checks. This is verification of the named commits, not
 certification of later revisions or the complete integrated application.
+
+## Current main verification (2026-12-06)
+
+Source reviewed: `main` commit
+`201f3d822d1f09c666237fabac09e76a99c69a30`.
+The current `evaluateDay` and `sortAlerts` implementations match the
+function signatures, rule order, strict severity comparison, loop bounds
+and early-exit behaviour documented above. The historical diagram-source
+commit labels remain valid references for the unchanged core algorithm.
+
+T11 is merged through [PR #27](https://github.com/Dynamightyy/smartretail-p6-group06/pull/27).
+`createProposedActions(const vector<Alert>& alerts)` copies each alert's
+`severity`, `type`, `detail` and `action` to a `ProposedAction`, sets
+`item.status = "PENDING"`, and appends it in the existing alert order.
+An empty alert vector produces an empty action vector. The `Alert` struct
+still has no `status` field.
+
+Independent checks during this documentation review used C++17,
+`-Wall -Wextra -Wpedantic`, with no compiler warnings:
+
+| Existing driver | Observed result |
+| --- | --- |
+| `tests/test_T09.cpp` | Seven printed boundary/zero-visitor results match the helper contracts |
+| `tests/test_T10.cpp` | Four printed cases match the expected alert order, zero-visitor handling, empty/singleton handling and stable sorting |
+| `tests/test_T11.cpp` | All three assertion-based cases pass: empty, single and multiple actions |
+
+T09/T10 drivers print observations rather than asserting every expected
+result; their output was inspected. These module checks do not certify
+the production CLI or completion of TC01-TC07. Each reviewer should
+reproduce the relevant checks before approval.
+
+### Local execution evidence
+
+The T09, T10 and T11 drivers were built and run locally with
+C++17, `-Wall -Wextra -Wpedantic`.
+
+[Full execution log](../../tests/evidence/T22-local-verification.txt)
+
+All three builds completed without compiler warnings.
+Build and run exit codes were 0.
+The printed T09/T10 results were manually checked against the
+documented expectations. All three T11 cases passed.
+
+#### T09 results
+
+![T09 build and execution results](../../tests/evidence/images/T22-T09-result.png)
+
+#### T10 results
+
+![T10 build and execution results](../../tests/evidence/images/T22-T10-result.png)
+
+#### T11 results
+
+![T11 build and execution results](../../tests/evidence/images/T22-T11-result.png)
 
 ## References and AI assistance
 
