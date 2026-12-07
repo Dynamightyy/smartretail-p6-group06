@@ -2,18 +2,18 @@
 
 **Project:** SmartRetail P6 — Store Intelligence & Alert Engine  
 **Group:** 06  
-**Branch for this documentation:** `feature/final-t19-presentation`  
-**Environment:** Windows PowerShell, `g++` (C++17)
+**Branch:** `feature/final-t19-presentation`  
+**Environment:** Windows PowerShell, C++17 (`g++`)
 
-## 1. Prepare the demonstration
+## 1. Preparation
 
-Open VS Code at the **GitHub-linked repository**, not the separate `M2 Group Project` draft folder:
+Open the **GitHub-linked repository** in VS Code (not the separate `M2 Group Project` draft folder):
 
 ```text
 D:\my file\my document\College\Subjects\Fundamentals of Programming\smartretail-p6-group06
 ```
 
-Run in the repository root:
+In the repository root:
 
 ```powershell
 New-Item -ItemType Directory -Force bin | Out-Null
@@ -22,49 +22,71 @@ if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Write-Host "BUILD SUCCESS"
 ```
 
-**Observed in the supplied local run:** Build succeeded; no compiler diagnostics appeared. If the build fails during the presentation, do not continue with an old executable.
+Do not proceed with an old executable if compilation fails. Verify the latest integrated `src/main.cpp` before the presentation.
 
-## 2. Main demo — approximately 3 minutes
+## 2. Three live scenarios (about 3 minutes)
 
-| Order | PowerShell command | Expected evidence | Suggested time |
+| Order | Command | Evidence to point out | Time |
 | --- | --- | --- | --- |
-| 1. Normal case (TC01) | `.\bin\p6.exe data/sample S001 2026-08-21` | 15.00% conversion; 71.00% target; HIGH Inventory, HIGH Low Conversion, MEDIUM Sales Below Target; three PENDING actions; three-day TREND; 1/3 HIGH-alert days | 90 s |
-| 2. Boundary case (TC02) | `.\bin\p6.exe data/full S002 2026-08-10` | Exactly 20.00% conversion, 80.00% target and three stockouts; **No alerts** | 45 s |
-| 3. Empty dataset (TC05) | `.\bin\p6.exe data/edge/empty` | `Error: No valid records found.`; expected exit code **1** | 30 s |
+| 1. TC01 normal | `.\bin\p6.exe data/sample S001 2026-08-21` | Conversion 15.00%, target 71.00%, five stockouts, HIGH Inventory, HIGH Low Conversion, MEDIUM Sales Below Target; 3 PENDING actions; TREND and SUMMARY | 90 s |
+| 2. TC02 exact boundary | `.\bin\p6.exe data/full S002 2026-08-10` | 20.00% conversion, 80.00% target, 3 stockouts; no alerts | 45 s |
+| 3. TC05 empty data | `.\bin\p6.exe data/edge/empty` | `Error: No valid records found.` and exit code 1 | 30 s |
 
-Optional, if time permits:
+**Timing note:** The three scenarios take approximately 2 minutes and 45 seconds, leaving 15 seconds for transitions. Open the terminal and prepare the commands before starting the live demo.
+
+Immediately after the empty-data command, run:
+
+```powershell
+$LASTEXITCODE
+```
+
+Expected value: `1`. Avoid running another executable before this check.
+
+**Optional sorting demonstration:**
 
 ```powershell
 .\bin\p6.exe data/full S001 2026-08-04
 ```
 
-This shows two HIGH alerts in stable order: Inventory Issue before Low Conversion. Allow the remaining time for transitions or questions.
+Point out the order of two HIGH alerts (Inventory Issue before Low Conversion). The observable order supports the demo; verify the sorting code separately before claiming a specific algorithm is implemented.
 
-## 3. Suggested narration
+## 3. Presenting the 10 slides
 
-**Normal:** “We select store S001 on August 21. The program calculates the KPIs, identifies three alerts, and suggests three actions. Notice that these actions are still PENDING. The trend and summary show the store's performance across available dates.”
+- **Slide 2:** Explain explicitly: no automatic approval and no calculation of replenishment quantity.
+- **Slide 3:** Use the condensed decision flowchart. Mention that the detailed T22 flowchart is in `docs/flowcharts/`.
+- **Slide 4:** Show the simplified `main()` call graph and the principal structs; verify names against the latest source.
+- **Slide 5:** Explain the stable sorting property and its equal-severity example; confirm implementation before submission.
+- **Slide 6:** Show the selected daily report, TREND and SUMMARY excerpts.
+- **Slide 7:** Explain sample/full/edge datasets, invalid-row warnings, zero visitors and missing dates.
+- **Slide 8:** Explain 8 PASS / 0 FAIL and execute the three commands above.
+- **Slide 9:** State the current limitations and realistic extensions.
+- **Slide 10:** Cover team responsibilities and AI declaration.
 
-**Boundary:** “At exactly 20% conversion and 80% target achievement, with three stockouts, the program produces no alerts. This verifies the strict threshold conditions.” Show the daily report and `No alerts` line only; do not read the 29-day trend aloud.
+## 4. Contingency and evidence
 
-**Empty dataset:** “When there are no valid records, the program reports a clear error and exits with code one. This is expected error handling, not a crash.” Immediately run `$LASTEXITCODE` before any other executable.
+- Invalid rows 91 and 92 of the full dataset may produce warnings while valid rows continue; stdout/stderr can interleave.
+- The full dataset can print a long TREND. Focus on the report and `No alerts` instead of reading the full table.
+- Check `Get-Location` if paths fail; run `Get-ChildItem data -Recurse -Filter daily_store.csv` to confirm datasets.
+- If time runs short, prioritize TC01 and TC05 and explain TC02 verbally using recorded evidence.
+- Source evidence: `tests/test_cases.md` and `tests/actual/` (16 stdout/stderr files for eight cases). These results represent **functional** comparison, not byte-for-byte matching.
+- Slides contain abbreviated excerpts. Use the console or recorded evidence for full output.
 
-## 4. Error handling and contingency
+## 5. PR #35 / FINAL submission checks
 
-- **Full dataset warnings:** Invalid CSV rows 91 and 92 generate warnings; other valid records are still processed. Warnings may appear before or after report output because stdout and stderr are separate streams.
-- **Long output:** `data/full` prints a 29-day trend for S002. Show the daily report and `No alerts` line; scroll past the trend or use the terminal search. Do not read the entire table. Allocate 45 seconds maximum to TC02.
-- **Check empty-data exit code:** Immediately after running TC05, enter `$LASTEXITCODE` in PowerShell; it should be `1`. Do this before another executable runs.
-- **Wrong directory:** Run `Get-Location` and `Get-ChildItem data -Recurse -Filter daily_store.csv` to confirm the repository and datasets.
-- **Compiler unavailable:** Check `g++ --version`. Do not claim a successful live build if compilation fails.
-- **Time is short:** Prioritize TC01 and TC05, and verbally summarize TC02 with the slide evidence.
+- Ensure `docs/slides.pptx`, `docs/slides.pdf`, `docs/presentation_script.md`, and `docs/live_demo_plan.md` are updated **together** in PR #35.
+- Confirm `docs/slides.pdf` has **exactly 10 pages**.
+- Confirm slide 3 accurately condenses the T22 overall program flow; the full flowchart is a separate documentation artifact.
+- **Verify slide 4’s function/struct names and slide 5’s bubble-sort explanation against the latest `src/main.cpp`** before reviewer approval. The T22 image alone does not prove the sort algorithm.
+- After approval, merge PR #35 so the PDF is on `main`. Coordinate with the group leader to ensure the `final` tag points to the finished `main` commit by the instructor's updated deadline of **08 December 2026, 23:59**.
 
-## 5. Slide accuracy note
+## T22 Slide 3 presenter cue
 
-Slides 5 and 6 contain **selected excerpts** from observed console output, not complete verbatim transcripts. Slide 6 omits the `Stockout` trend column and abbreviates the summary for readability. Refer to the terminal run or `tests/actual/` for full evidence. Slide 3 describes the logical workflow and names representative C++ functions; it is not a separate-module diagram.
+Explain the main success and failure paths of the T22 flowchart.
 
-## 6. Evidence and submission checklist
+The program validates command-line arguments, loads CSV records, filters the selected store, sorts records by date, and finds the requested day.
 
-The 8 mandatory T18 cases (TC01, TC02, TC03, TC04a, TC04b, TC05, TC06, TC07) are documented as **8 PASS / 0 FAIL** using *functional verification*, not byte-for-byte matching. The recorded results and raw stdout/stderr are in `tests/test_cases.md` and `tests/actual/` on the T18 branch; ensure PR #34 is merged before claiming they are present on `main`.
+Invalid arguments, failed data loading, missing store data, missing dates, or failed report/trend generation lead to `return 1`.
 
-For FINAL submission, confirm that `docs/slides.pdf` exists on `main`, all required files are included, relevant PRs have been reviewed and merged, and the team leader creates the `final` tag on `main`. The instructor's updated deadline, as communicated by the team, is **08 December 2026 at 23:59**; retain the instructor's announcement because the older brief still displays 09 December.
+If the daily report and TREND are generated successfully, the program calculates and prints SUMMARY, then finishes with `return 0`.
 
-**Scope:** T19 provides presentation/demo documentation. It does not modify production C++ code or independently establish that the FINAL submission has been accepted.
+Optional store and date arguments use default values when omitted.
