@@ -1,0 +1,24 @@
+DAILY STORE REPORT - S001 2026-08-20
+--------------------------------
+Visitors: 0   Orders: 0
+Conversion Rate    : n/a      
+Revenue            : 0.0M VND
+Target Achievement : 0.00%    
+Stock-out Products : 0        
+Compared with      : none (first day with data)
+
+ALERTS
+[MEDIUM] Sales Below Target   0.00% < threshold 80%
+
+RECOMMENDED ACTIONS              Approval
+1. Add staff support             PENDING
+Waiting for manager approval: 1
+
+TREND - S001 (1 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  n/a       0.00%         0  M
+
+SUMMARY
+Days with HIGH alerts        : 0/1
+Lowest conversion            : n/a
+Longest alert streak         : 1 days (2026-08-20 -> 2026-08-20)
