@@ -1,131 +1,179 @@
 # T22 - Overall project flow
 
-Documentation owner: Thu Hoai. Integration owner: Ly Ly (T15/T16).
+Documentation owner: Thu Hoai. Integration owner/reviewer: Ly Ly.
 
-## Scope and status
+## Scope and source checkpoint
 
-This is the planned overall program design for T22. The detailed core
-alert-generation and stable sorting diagrams are in
-[T22-core-alerts.md](T22-core-alerts.md).
+This diagram documents the integrated production entry point
+`int main(int argc, char* argv[])`, rather than a planned design.
 
-The current main branch contains the shared T04-T11 modules and a temporary
-`main()` that loads the sample CSV and prints KPI results. It does not yet implement this complete flow. This document must be
-checked against the integrated C++ implementation before final submission.
-The activity names below describe responsibilities, not confirmed C++
-function signatures. The final argument syntax and input-file path policy
-must agree with the README and the integrated main.
+Source checked: [main commit d6255f3](https://github.com/Dynamightyy/smartretail-p6-group06/blob/d6255f3c7a3d1c09d3bb255d435cc6f1d762f62c/src/main.cpp),
+merged through [PR #33](https://github.com/Dynamightyy/smartretail-p6-group06/pull/33).
+The diagram and pseudocode use the actual function names, variables,
+condition boundaries, call order and return paths of that snapshot.
 
-## Flowchart
+Detailed core algorithms: [T22-core-alerts.md](T22-core-alerts.md).
+T15 implementation documentation: [T15-main-integration.md](T15-main-integration.md).
 
-![Overall project flow](T22-main-flow.png)
+## Overall flowchart
 
-Editable source: [T22-main-flow.drawio](T22-main-flow.drawio), page main-overall.
+![T22 overall program flow](T22-main-flow.png)
+
+Editable source: [T22-main-flow.drawio](T22-main-flow.drawio),
+page `main-overall`.
+
+The diagram uses a white background, black text, black borders and black
+arrows. The PNG is rendered at 200% and contains its editable draw.io
+diagram. The layout was adapted from the reviewed T15 diagram in PR #33.
 
 ## Pseudocode
 
 ```text
-PROGRAM main
-    READ command-line arguments
-    APPLY default store S001 when store is omitted
-    IF arguments are invalid THEN
-        PRINT a clear error
+FUNCTION main(argc, argv) RETURNS int
+
+    IF argc < 2 OR argc > 4 THEN
+        PRINT TO cerr:
+            "Usage: p6 <data_folder> [store_id] [date]"
         RETURN 1
     END IF
 
-    LOAD the configured daily_store.csv
-        VALIDATE each data row
-        WARN with a line number and SKIP invalid data rows
-    IF the file cannot be read or its header is invalid THEN
-        PRINT a clear error
+    dataFolder <- argv[1]
+    filePath <- dataFolder + "/daily_store.csv"
+
+    storeId <- "S001"
+    selectedDate <- ""
+
+    IF argc >= 3 THEN
+        storeId <- argv[2]
+    END IF
+
+    IF argc = 4 THEN
+        selectedDate <- argv[3]
+    END IF
+
+    DECLARE records AS empty vector<DayRecord>
+
+    IF loadDailyStore(filePath, records) = false THEN
         RETURN 1
     END IF
 
-    FILTER valid records for the selected store
-    SORT available dates in ascending order using the team's manual algorithm
-    IF no valid records remain for the selected store THEN
-        PRINT a clear error
+    IF records IS EMPTY THEN
+        PRINT TO cerr:
+            "Error: No valid records found."
         RETURN 1
     END IF
 
-    IF a date is supplied THEN
-        selectedDate <- requested date
-    ELSE
-        selectedDate <- latest available date for the selected store
-    END IF
+    storeDays <- filterStoreDays(records, storeId)
 
-    FIND the selected date using the team's date-search implementation
-    IF the selected date is unavailable THEN
-        PRINT a clear error
+    IF storeDays IS EMPTY THEN
+        PRINT TO cerr:
+            "Error: No data found for store " + storeId
         RETURN 1
     END IF
 
-    FIND the most recent earlier available date for the same store, if any
-    CALCULATE selected-day KPIs
-    GENERATE selected-day alerts using evaluateDay
-        APPLY stable descending severity sorting as documented in T22-core-alerts
-    PRINT daily KPIs, alerts and their PENDING proposed actions
-    IF a previous available date exists THEN
-        PRINT the comparison with that date
-    ELSE
-        PRINT that no previous-day comparison is available
+    CALL sortDaysByDate(storeDays)
+
+    IF argc < 4 THEN
+        selectedDate <- storeDays.back().date
     END IF
 
-    FOR each available record of this store, in ascending date order
-        CALCULATE daily KPIs
-        GENERATE daily alerts with the same alert rules
-        BUILD the TREND row
-        UPDATE SUMMARY statistics
-    END FOR
-    PRINT TREND
-    PRINT SUMMARY
+    currentIndex <- findDay(
+        storeDays,
+        selectedDate,
+        0,
+        static_cast<int>(storeDays.size()) - 1
+    )
+
+    IF currentIndex = -1 THEN
+        PRINT TO cerr:
+            "Error: Date " + selectedDate
+            + " not found for store " + storeId
+        RETURN 1
+    END IF
+
+    IF printReport(cout, records, storeId,
+                   selectedDate) = false THEN
+        RETURN 1
+    END IF
+
+    IF printTrend(cout, records, storeId) = false THEN
+        RETURN 1
+    END IF
+
+    summary <- calculateSummary(records, storeId)
+
+    CALL printSummary(cout, summary)
+
     RETURN 0
-END PROGRAM
+
+END FUNCTION
 ```
 
-## Contracts to preserve during integration
+## Responsibility boundaries and dependencies
 
-- A missing earlier date does not stop the daily report.
-- Missing calendar dates are skipped when finding the previous available date.
-- For visitors = 0, conversion is n/a and Low Conversion is not generated.
-- Invalid rows, including target_revenue <= 0, are rejected by the loader.
-- SUMMARY uses the same alert rules as the daily report and TREND; minimum
-  conversion ignores n/a, and the alert streak uses consecutive available records with at least one
-  HIGH or MEDIUM alert for the selected store. Equal minima use the earliest date.
-- This diagram delegates function internals to their own task documents.
-  It does not claim that every delegated function has already been implemented.
+| Called by main | Responsibility |
+| --- | --- |
+| `loadDailyStore(filePath, records)` | Read the CSV and reject invalid rows with numbered warnings |
+| `filterStoreDays(records, storeId)` | Select records of one store |
+| `sortDaysByDate(storeDays)` | Sort valid dates in ascending order |
+| `findDay(storeDays, selectedDate, 0, static_cast<int>(storeDays.size()) - 1)` | Recursively find the selected date |
+| `printReport(cout, records, storeId, selectedDate)` | Print daily KPIs, previous-day comparisons, alerts and proposed actions |
+| `printTrend(cout, records, storeId)` | Print every available date of the selected store |
+| `calculateSummary(records, storeId)` | Compute HIGH days, lowest valid conversion and longest alert streak |
+| `printSummary(cout, summary)` | Print the computed summary |
 
-## Verification before final submission
+`main()` delegates reporting internals. It does not separately call
+`calculateKPI()`, `compareDays()`, `evaluateDay()` or
+`createProposedActions()` before `printReport()`.
+The reporting functions reuse these shared modules internally.
+The T22 core document describes `evaluateDay()` and `sortAlerts()`;
+T11 assigns `PENDING` to separate `ProposedAction` records.
 
-- [ ] Match arguments, defaults and file path with the integrated main and README.
-- [ ] Match called functions and return/error handling with the integrated code.
-- [ ] Record the implementation PR or commit reviewed for the overall flow.
-- [x] Core evaluateDay and sortAlerts were checked against PR #19, commit
-  f7d9edd3759b697e2b6343636cf6abfe9f97c40e. See T22-core-alerts.md.
-- [x] Review T11's module contract on `main` commit
-  `201f3d822d1f09c666237fabac09e76a99c69a30`: PR #27 is merged;
-  `createProposedActions` returns ordered `ProposedAction` records with
-  `status = "PENDING"`. All three existing T11 test cases pass.
-- [ ] Check the complete T11/report/CLI orchestration after T12-T15 integration.
+## Checked contracts
 
-## Core verification reference
+- The data path is `dataFolder + "/daily_store.csv"`.
+- Without a store argument, `storeId = "S001"`.
+- Without a date argument, the selected date is the latest available date
+  after filtering the selected store and sorting its records.
+- Empty data/store checks happen before `storeDays.back()`.
+- Missing files, unusable data, unavailable stores/dates and invalid
+  argument counts return 1. Successful execution returns 0.
+- `printReport()` and `printTrend()` return values are checked.
+- The previous day is the previous available record of the same store.
+- Zero visitors produce conversion `n/a`; Low Conversion is not generated.
+- A HIGH/HIGH tie preserves Inventory before Low Conversion.
+- Proposed actions remain `PENDING`; no automatic approval occurs.
+- SUMMARY ignores invalid conversion values and counts consecutive available
+  records with at least one alert. Equal maxima keep the earliest streak.
 
-The core alert documentation has been aligned with
-[PR #19](https://github.com/Dynamightyy/smartretail-p6-group06/pull/19),
-commit f7d9edd3759b697e2b6343636cf6abfe9f97c40e.
-The original reference verifies the core functions on that branch. A fresh
-module check on `main` commit `201f3d822d1f09c666237fabac09e76a99c69a30`
-also covers the unchanged core and the merged T11 module; see
-T22-core-alerts.md. The `Alert` returned by `evaluateDay` contains
-severity, type, detail and action; it has no status field. T11 assigns
-`PENDING` to separate `ProposedAction` records.
+## Verification and evidence boundaries
 
-The overall flowchart is still a planned design. Its final function names,
-variables, output order and error paths must be aligned with the integrated
-T15 `main()` and the T12-T14 report module before final submission.
+The document and diagram were compared with the exact source checkpoint
+above. The source blob is `5582c01c9af86491ec1d723ca0d2c19fe05a76bb`.
 
-## AI assistance
+The T15 build/system-run evidence is documented in
+[T15 main integration](T15-main-integration.md).
+Historical T09-T11 checks and their execution log remain in
+[T22 core verification](T22-core-alerts.md).
+The additional T06 fixture has a separate
+[final CLI check and actual-output log](../../tests/T06-final-cli.md).
 
-ChatGPT assisted with drafting this overall design, diagram and pseudocode.
-The team must review and revise the documentation against the project brief
-and the final C++ implementation.
+Official mandatory TC01-TC07 Actual/Status records belong in
+[tests/test_cases.md](../../tests/test_cases.md) under T18.
+This documentation update does not claim that an unmerged T18 PR, the
+slides, or the final submission tag are complete.
 
+If the production source changes after the checkpoint, recheck this
+diagram, pseudocode and the relevant execution cases before submission.
+
+## References and AI assistance
+
+- Lecturer-provided P6 project brief and submission guide sections 2.5-2.6.
+- Integrated T15 source and the reviewed diagram from PR #33.
+- ChatGPT assisted with source comparison, adapting the diagram layout,
+  producing the black-and-white draw.io/PNG files and updating pseudocode
+  and documentation. The PNG was rendered programmatically from the same
+  diagram structure with the editable draw.io XML embedded.
+- Thu Hoai must review, understand and reproduce the relevant checks before
+  committing the adapted documentation. The T15 implementation remains
+  Ly Ly's contribution.

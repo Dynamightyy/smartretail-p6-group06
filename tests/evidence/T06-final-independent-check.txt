@@ -1,0 +1,203 @@
+T06 FINAL INDEPENDENT VERIFICATION
+Documentation review date: 2026-12-07 (Asia/Saigon client date).
+Execution timestamp UTC: 2026-12-07T09:58:44.546264+00:00
+Environment: assistant execution environment (Linux), not the student Windows machine.
+Source snapshot: Dynamightyy/smartretail-p6-group06 main d6255f3c7a3d1c09d3bb255d435cc6f1d762f62c
+This log records real compiler/program output. Student/reviewer should reproduce the commands.
+Source blob: 5582c01c9af86491ec1d723ca0d2c19fe05a76bb
+Fixture blob: c453afe38059b019c7acda3ad58dbf224a8161a8
+
+COMMAND: g++ --version
+STDOUT:
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+STDERR:
+(empty)
+EXIT CODE: 0
+
+COMMAND: g++ -std=c++17 -Wall -Wextra -Wpedantic src/main.cpp -o bin/p6
+STDOUT:
+(empty)
+STDERR:
+(empty)
+EXIT CODE: 0
+
+COMMAND: ./bin/p6 tests/fixtures/t06/data/sample S001 2026-08-20
+STDOUT:
+DAILY STORE REPORT - S001 2026-08-20
+--------------------------------
+Visitors: 150   Orders: 31
+Conversion Rate    : 20.67%   
+Revenue            : 82.5M VND
+Target Achievement : 82.50%   
+Stock-out Products : 3        
+Compared with      : none (first day with data)
+
+ALERTS
+No alerts
+
+RECOMMENDED ACTIONS              Approval
+No recommended actions
+Waiting for manager approval: 0
+
+TREND - S001 (5 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  20.67%   82.50%         3  -
+2026-08-21  15.00%   71.00%         5  HHM
+2026-08-22  25.00%  108.00%         1  -
+2026-08-23  n/a       0.00%         0  M
+2026-08-24  0.00%     0.00%         0  HM
+
+SUMMARY
+Days with HIGH alerts        : 2/5
+Lowest conversion            : 2026-08-24 (0.00%)
+Longest alert streak         : 2 days (2026-08-23 -> 2026-08-24)
+STDERR:
+(empty)
+EXIT CODE: 0
+
+COMMAND: ./bin/p6 tests/fixtures/t06/data/sample S001 2026-08-21
+STDOUT:
+DAILY STORE REPORT - S001 2026-08-21
+--------------------------------
+Visitors: 180   Orders: 27
+Conversion Rate    : 15.00%   (previous 20.67%, down 5.67 pts)
+Revenue            : 71.0M VND
+Target Achievement : 71.00%   (previous 82.50%, down 11.50 pts)
+Stock-out Products : 5        (previous 3)
+Compared with      : 2026-08-20
+
+ALERTS
+[HIGH]   Inventory Issue      5 products out of stock
+[HIGH]   Low Conversion       15.00% < threshold 20%
+[MEDIUM] Sales Below Target   71.00% < threshold 80%
+
+RECOMMENDED ACTIONS              Approval
+1. Check and restock shelves     PENDING
+2. Review customer engagement    PENDING
+3. Add staff support             PENDING
+Waiting for manager approval: 3
+
+TREND - S001 (5 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  20.67%   82.50%         3  -
+2026-08-21  15.00%   71.00%         5  HHM
+2026-08-22  25.00%  108.00%         1  -
+2026-08-23  n/a       0.00%         0  M
+2026-08-24  0.00%     0.00%         0  HM
+
+SUMMARY
+Days with HIGH alerts        : 2/5
+Lowest conversion            : 2026-08-24 (0.00%)
+Longest alert streak         : 2 days (2026-08-23 -> 2026-08-24)
+STDERR:
+(empty)
+EXIT CODE: 0
+
+COMMAND: ./bin/p6 tests/fixtures/t06/data/sample S001 2026-08-22
+STDOUT:
+DAILY STORE REPORT - S001 2026-08-22
+--------------------------------
+Visitors: 160   Orders: 40
+Conversion Rate    : 25.00%   (previous 15.00%, up 10.00 pts)
+Revenue            : 108.0M VND
+Target Achievement : 108.00%  (previous 71.00%, up 37.00 pts)
+Stock-out Products : 1        (previous 5)
+Compared with      : 2026-08-21
+
+ALERTS
+No alerts
+
+RECOMMENDED ACTIONS              Approval
+No recommended actions
+Waiting for manager approval: 0
+
+TREND - S001 (5 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  20.67%   82.50%         3  -
+2026-08-21  15.00%   71.00%         5  HHM
+2026-08-22  25.00%  108.00%         1  -
+2026-08-23  n/a       0.00%         0  M
+2026-08-24  0.00%     0.00%         0  HM
+
+SUMMARY
+Days with HIGH alerts        : 2/5
+Lowest conversion            : 2026-08-24 (0.00%)
+Longest alert streak         : 2 days (2026-08-23 -> 2026-08-24)
+STDERR:
+(empty)
+EXIT CODE: 0
+
+COMMAND: ./bin/p6 tests/fixtures/t06/data/sample S001 2026-08-23
+STDOUT:
+DAILY STORE REPORT - S001 2026-08-23
+--------------------------------
+Visitors: 0   Orders: 0
+Conversion Rate    : n/a      (previous 25.00%)
+Revenue            : 0.0M VND
+Target Achievement : 0.00%    (previous 108.00%, down 108.00 pts)
+Stock-out Products : 0        (previous 1)
+Compared with      : 2026-08-22
+
+ALERTS
+[MEDIUM] Sales Below Target   0.00% < threshold 80%
+
+RECOMMENDED ACTIONS              Approval
+1. Add staff support             PENDING
+Waiting for manager approval: 1
+
+TREND - S001 (5 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  20.67%   82.50%         3  -
+2026-08-21  15.00%   71.00%         5  HHM
+2026-08-22  25.00%  108.00%         1  -
+2026-08-23  n/a       0.00%         0  M
+2026-08-24  0.00%     0.00%         0  HM
+
+SUMMARY
+Days with HIGH alerts        : 2/5
+Lowest conversion            : 2026-08-24 (0.00%)
+Longest alert streak         : 2 days (2026-08-23 -> 2026-08-24)
+STDERR:
+(empty)
+EXIT CODE: 0
+
+COMMAND: ./bin/p6 tests/fixtures/t06/data/sample S001 2026-08-24
+STDOUT:
+DAILY STORE REPORT - S001 2026-08-24
+--------------------------------
+Visitors: 100   Orders: 0
+Conversion Rate    : 0.00%    (previous n/a)
+Revenue            : 0.0M VND
+Target Achievement : 0.00%    (previous 0.00%, no change)
+Stock-out Products : 0        (previous 0)
+Compared with      : 2026-08-23
+
+ALERTS
+[HIGH]   Low Conversion       0.00% < threshold 20%
+[MEDIUM] Sales Below Target   0.00% < threshold 80%
+
+RECOMMENDED ACTIONS              Approval
+1. Review customer engagement    PENDING
+2. Add staff support             PENDING
+Waiting for manager approval: 2
+
+TREND - S001 (5 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  20.67%   82.50%         3  -
+2026-08-21  15.00%   71.00%         5  HHM
+2026-08-22  25.00%  108.00%         1  -
+2026-08-23  n/a       0.00%         0  M
+2026-08-24  0.00%     0.00%         0  HM
+
+SUMMARY
+Days with HIGH alerts        : 2/5
+Lowest conversion            : 2026-08-24 (0.00%)
+Longest alert streak         : 2 days (2026-08-23 -> 2026-08-24)
+STDERR:
+(empty)
+EXIT CODE: 0
+
+RESULT: 5/5 T06 CLI cases passed; all builds/runs exited 0; no compiler warnings.

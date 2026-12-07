@@ -14,9 +14,10 @@ This revision documents the actual core implementation in:
   commit `f7d9edd3759b697e2b6343636cf6abfe9f97c40e`.
 
 The T09 helpers are included in the checked T10 branch. The core diagrams
-and pseudocode below have been compared with that source. The overall
-main program remains subject to T15 integration review. T11 has since been
-merged through PR #27; its current contract is documented below.
+and pseudocode below have been compared with that source. T15 integration
+has since been merged through PR #33. The integrated overall call flow is
+recorded in [T22-main-flow.md](T22-main-flow.md). T11 was merged through
+PR #27; its module contract is documented below.
 
 ## Input, output and ownership
 
@@ -163,11 +164,11 @@ PR #18 review probes: 13 checks passed. PR #19 probes: 21 checks passed,
 including the T09 checks. This is verification of the named commits, not
 certification of later revisions or the complete integrated application.
 
-## Current main verification (2026-12-06)
+## Core module verification checkpoint (2026-12-06)
 
-Source reviewed: `main` commit
+Source reviewed at that checkpoint: `main` commit
 `201f3d822d1f09c666237fabac09e76a99c69a30`.
-The current `evaluateDay` and `sortAlerts` implementations match the
+The `evaluateDay` and `sortAlerts` implementations at that checkpoint match the
 function signatures, rule order, strict severity comparison, loop bounds
 and early-exit behaviour documented above. The historical diagram-source
 commit labels remain valid references for the unchanged core algorithm.
@@ -193,7 +194,7 @@ result; their output was inspected. These module checks do not certify
 the production CLI or completion of TC01-TC07. Each reviewer should
 reproduce the relevant checks before approval.
 
-### Local execution evidence
+### Recorded local execution evidence
 
 The T09, T10 and T11 drivers were built and run locally with
 C++17, `-Wall -Wextra -Wpedantic`.
@@ -216,6 +217,14 @@ documented expectations. All three T11 cases passed.
 #### T11 results
 
 ![T11 build and execution results](../../tests/evidence/images/T22-T11-result.png)
+
+## Integrated overall-flow follow-up (2026-12-07)
+
+PR #33 merged the T15 CLI and reporting orchestration. The final overall
+diagram and pseudocode are in [T22-main-flow.md](T22-main-flow.md), pinned
+to main commit `d6255f3c7a3d1c09d3bb255d435cc6f1d762f62c`.
+The historical module evidence above retains its original source commit;
+it has not been relabelled as a new execution of mandatory system tests.
 
 ## References and AI assistance
 
