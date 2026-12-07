@@ -20,6 +20,26 @@ New-Item -ItemType Directory -Force bin | Out-Null
 g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p6.exe
 ```
 
+### Final T18 execution evidence
+
+- **Source code baseline:** `d6255f3c7a3d1c09d3bb255d435cc6f1d762f62c`
+- **Execution scope:** TC01, TC02, TC03, TC04a, TC04b, TC05, TC06 and TC07.
+- **Results:** 8 PASS, 0 FAIL.
+- **Verification method:** Functional comparison against the documented Expected criteria, including numerical values, alert ordering, warnings and error handling. Byte-for-byte equality is not claimed.
+- **Expected error handling:** TC05 exits with code 1 because no valid records are available.
+- **Evidence:** Raw stdout and stderr captured separately for each test case.
+
+| Test case | Raw stdout | Raw stderr |
+| --- | --- | --- |
+| TC01 | [stdout](actual/TC01.stdout.txt) | [stderr](actual/TC01.stderr.txt) |
+| TC02 | [stdout](actual/TC02.stdout.txt) | [stderr](actual/TC02.stderr.txt) |
+| TC03 | [stdout](actual/TC03.stdout.txt) | [stderr](actual/TC03.stderr.txt) |
+| TC04a | [stdout](actual/TC04a.stdout.txt) | [stderr](actual/TC04a.stderr.txt) |
+| TC04b | [stdout](actual/TC04b.stdout.txt) | [stderr](actual/TC04b.stderr.txt) |
+| TC05 | [stdout](actual/TC05.stdout.txt) | [stderr](actual/TC05.stderr.txt) |
+| TC06 | [stdout](actual/TC06.stdout.txt) | [stderr](actual/TC06.stderr.txt) |
+| TC07 | [stdout](actual/TC07.stdout.txt) | [stderr](actual/TC07.stderr.txt) |
+
 ### Test matrix (`TC01–TC07`)
 
 | ID | Scenario | Command | Expected Output File | Expected `stdout` & `stderr` (`cerr`) Verification | Actual Result (T18) | Status (T18) |
