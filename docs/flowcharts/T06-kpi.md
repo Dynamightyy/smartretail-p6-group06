@@ -54,18 +54,24 @@ END FUNCTION
 
 ## Verification and reproducibility
 
-Reproducible test cases and execution commands are documented in
-[tests/test_cases.md](../../tests/test_cases.md).
+The integrated program receives the data directory through the CLI.
+Run the persistent T06 fixture from the repository root, for example:
 
-The persistent test data is available in
-[the T06 KPI fixture](../../tests/fixtures/t06/data/sample/daily_store.csv).
+```powershell
+.\bin\p6.exe tests/fixtures/t06/data/sample S001 2026-08-23
+```
 
-The fixture contains the three sample records and two additional
-boundary cases: zero visitors, and positive visitors with zero orders.
+The fixture preserves the lecturer's three sample records and adds two
+boundary cases: zero visitors and positive visitors with zero orders.
 
-The current main() reads data/sample/daily_store.csv relative to its
-working directory. Running it from tests/fixtures/t06 selects the
-fixture without modifying lecturer-provided data.
+See [T06 final CLI checks](../../tests/T06-final-cli.md) for the five
+reproduction commands, expected and independently observed results,
+source checkpoint, compiler information and actual-output evidence.
 
-Actual results and Pass/Fail status are recorded in tests/test_cases.md
-after execution on the team's machine.
+These checks supplement the mandatory TC01-TC07 system tests.
+The old working-directory workaround for the temporary T06 main() is
+superseded by the integrated T15 command-line interface.
+
+ChatGPT assisted with updating these reproduction instructions and
+independently running the documented fixture checks. Thu Hoai remains
+responsible for understanding and reproducing the submitted checks.
