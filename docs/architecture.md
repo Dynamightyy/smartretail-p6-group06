@@ -301,17 +301,17 @@ The production integration is merged in PR #33. This architecture describes the 
 - [T15 execution evidence](images/T15/)
 - [T18 system testing PR #34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34)
 
-The sample baseline TC01 was checked following T15 integration. The official complete system-test records are maintained by T18; PR #34 was open at the time of preparing this revision. See the current test matrix for the authoritative merged results. This architecture document does not certify an independent rerun of all tests.
+The sample baseline TC01 was checked following T15 integration. The official complete system-test records are maintained by T18; PR #34 has been merged with 8 PASS and 0 FAIL. See the current test matrix for the authoritative merged results. This architecture document does not certify an independent rerun of all tests.
 
 ### Final verification checklist
 
 - [x] Required T04–T15 production modules are integrated in `src/main.cpp` at the referenced checkpoint.
 - [x] CLI, default selection, main error paths, shared structs and recursive search are documented against the integrated source.
 - [ ] T22 overall diagram and README confirmed against the final implementation.
-- [ ] T18 Actual/Status and execution evidence reviewed and merged.
-- [ ] Final clean build and mandatory system-test regression completed.
+- [x] T18 Actual/Status and execution evidence reviewed and merged.
+- [x] Final clean build and mandatory system-test regression completed.
 - [ ] All documentation links and diagrams checked on GitHub.
-- [ ] This T16 revision reviewed by another team member and merged.
+- [x] This T16 revision reviewed by another team member and merged.
 - [ ] Final submission checklist completed and `final` tag pushed by the leader.
 
 ## 7. Sources, Traceability and AI Declaration
