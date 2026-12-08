@@ -342,3 +342,10 @@ For Ly Ly's final T16 update (PR #37), ChatGPT assisted with architecture docume
 For Thanh Thao's T19 (PR #35), ChatGPT assisted with slide drafting, layout, presentation scripts and live demo documentation.
 
 For the PR #36 conflict resolution, ChatGPT assisted Ly Ly with reconciling README updates while preserving T18 evidence and task references.
+
+For Ly Ly's T21 (PR #38 and final documentation follow-up),
+ChatGPT (OpenAI) assisted with documentation alignment,
+PowerShell verification commands, regression-result review,
+and PR preparation. Ly Ly performed the local build and
+test execution and remains responsible for final verification
+and submission.

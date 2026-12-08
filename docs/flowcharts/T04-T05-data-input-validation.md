@@ -3,7 +3,7 @@
 **Project:** SmartRetail P6  
 **Implementation:** `src/main.cpp`  
 **Implemented T04–T05 functions:** `isValidDate(date)`, `loadDailyStore(path, records)`  
-**Main-program context:** `main()` and the T06 `calculateKPI()` call are shown separately below to reflect the current integrated source.
+**Main-program context:** See Section 4 below for a reference to the integrated T15 `main()` documentation.
 
 ## Flowchart
 
@@ -171,44 +171,17 @@ FUNCTION loadDailyStore(path, records) RETURNS BOOLEAN
 END FUNCTION
 ```
 
-### 4. Main program (current source, after T06 integration)
+### 4. Main program (final T15 integration)
 
-This section is **integration context**, not an additional T04–T05 function. It reflects the `main()` and `calculateKPI()` implementation already merged into `src/main.cpp`. T06 owns the KPI calculation. The final command-line/report integration is a separate T15 task.
+The earlier sample-only main() was replaced by the integrated
+command-line interface in PR #33.
 
-```text
-BEGIN MAIN
-    CREATE empty VECTOR<DayRecord> records
+See the [T15 main integration flowchart and pseudocode](T15-main-integration.md)
+for the current production entry point.
 
-    IF NOT loadDailyStore("data/sample/daily_store.csv", records) THEN
-        RETURN 1
-    END IF
-
-    PRINT "Total records: " + SIZE(records)
-
-    SET floating-point output to FIXED
-    SET decimal precision to 2
-
-    FOR EACH d IN records DO
-        kpi <- calculateKPI(d)
-
-        PRINT "Date: " + d.date
-              + " | Store: " + d.store_id
-
-        IF kpi.conversionValid THEN
-            PRINT "Conversion: " + kpi.conversion + "%"
-        ELSE
-            PRINT "Conversion: n/a"
-        END IF
-
-        PRINT "Target achievement: "
-              + kpi.targetAchievement + "%"
-    END FOR
-
-    RETURN 0
-END MAIN
-```
-
-**T06 compatibility check:** `calculateKPI(const DayRecord& d)` returns `KPIResult` with `conversion`, `conversionValid`, and `targetAchievement`, exactly the fields used above. When `visitors = 0`, `conversionValid` is false and `main()` prints `n/a`.
+T04-T05 remains responsible for CSV loading and validation.
+T06 owns KPI calculation, while T15 owns command-line handling
+and integration of the reporting modules.
 
 ## Validation behavior
 
