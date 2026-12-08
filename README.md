@@ -12,7 +12,7 @@
 | Đỗ Bích Thủy | boa-pooper | Alert generation, severity sorting and proposed actions |
 | Nguyễn Thanh Thảo | toni1i | Trend, summary and report formatting |
 
-Instructor: Lê Văn Thể 
+Instructor: Lê Văn Thể
 Instructor's GitHub account: [@vvvanthe](https://github.com/vvvanthe)
 
 ## Problem specification
@@ -23,7 +23,7 @@ alerts and proposes actions for a manager to review.
 
 The following sections specify the required final program behaviour.
 
-Implementation status reviewed on 2026-12-07.
+Implementation status reviewed on 2026-12-08.
 The integrated source baseline is commit
 `d6255f3c7a3d1c09d3bb255d435cc6f1d762f62c`.
 
@@ -42,7 +42,7 @@ The integrated source baseline is commit
   [PR #32](https://github.com/Dynamightyy/smartretail-p6-group06/pull/32).
 - [PR #34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34)
   contains the T18 mandatory system-test Actual/Status results and
-  execution evidence. It is pending review and merge at this checkpoint.
+  execution evidence. PR #34 is merged (8 PASS, 0 FAIL).
 - Final submission verification remains pending.
 
 Run the build and execution commands below from the repository root.
@@ -214,12 +214,12 @@ The table records implementation and supporting-documentation responsibilities.
 All production C++ functions and structs are kept in `src/main.cpp`.
 Core function: `evaluateDay()` - T10 - Bích Thủy.
 
- PR links identify submitted work. A linked PR that is still open does not
+PR links identify submitted work. A linked PR that is still open does not
 establish task completion.
 
 T15 integration was merged through PR #33.
 T18 system-test results and evidence are documented in PR #34,
-which is pending review and merge at this checkpoint.
+which is merged (8 PASS, 0 FAIL).
 Final submission verification remains pending.
 
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
@@ -229,7 +229,7 @@ Final submission verification remains pending.
 | T03 | Create task assignment table | `README.md` | Thu Hoài | Ly Ly | Not needed | [#7](https://github.com/Dynamightyy/smartretail-p6-group06/pull/7) |
 | T04 | Define shared structs and read daily_store.csv into a vector | Shared structs, `loadDailyStore()` | Ly Ly | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T04-T05-data-input-validation.md) | [#9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9), [#20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20), [#24](https://github.com/Dynamightyy/smartretail-p6-group06/pull/24) |
 | T05 | Validate CSV records, skip invalid rows and print warnings with line numbers | `isValidDate()`, `loadDailyStore()` | Ly Ly | Thanh Thảo | [Flowchart and pseudocode](docs/flowcharts/T04-T05-data-input-validation.md) | [#9](https://github.com/Dynamightyy/smartretail-p6-group06/pull/9), [#20](https://github.com/Dynamightyy/smartretail-p6-group06/pull/20), [#24](https://github.com/Dynamightyy/smartretail-p6-group06/pull/24) |
-| T06 | Calculate conversion and target achievement; handle zero denominators | `calculateKPI()` | Thu Hoài | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T06-kpi.md) | [#12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (open; final CLI verification documentation) |
+| T06 | Calculate conversion and target achievement; handle zero denominators | `calculateKPI()` | Thu Hoài | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T06-kpi.md) | [#12](https://github.com/Dynamightyy/smartretail-p6-group06/pull/12), [#23](https://github.com/Dynamightyy/smartretail-p6-group06/pull/23), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (open; final CLI verification documentation) |
 | T07 | Filter store records, sort dates, recursively find the selected date and locate the previous available date | `filterStoreDays()`, `sortDaysByDate()`, `findDay()`, `previousDay()` | Thu Hoài | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T07-date-processing.md) | [#22](https://github.com/Dynamightyy/smartretail-p6-group06/pull/22) |
 | T08 | Compare the selected day with the previous available day | `DayComparison`, `compareDays()` | Thu Hoài | Thanh Thảo | [Flowchart and pseudocode](docs/flowcharts/T08-compare-days.md) | [#26](https://github.com/Dynamightyy/smartretail-p6-group06/pull/26) |
 | T09 | Check inventory, conversion and target alert rules | `checkInventory()`, `checkConversion()`, `checkTarget()` | Bích Thủy | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T09-alert-rules.md) | [#18](https://github.com/Dynamightyy/smartretail-p6-group06/pull/18) |
@@ -239,11 +239,11 @@ Final submission verification remains pending.
 | T13 | Print the TREND table for every available day of the selected store | `printTrend()` | Thanh Thảo | Bích Thủy | [Flowchart and pseudocode](docs/flowcharts/T13-trend-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (merged) |
 | T14 | Calculate and print HIGH-alert days, lowest conversion and longest alert streak | `calculateSummary()`, `printSummary()` | Thanh Thảo | Ly Ly | [Flowchart and pseudocode](docs/flowcharts/T14-summary-report.md) | [#17](https://github.com/Dynamightyy/smartretail-p6-group06/pull/17) (merged) |
 | T15 | Handle command-line arguments, defaults, errors and the overall program flow | `main()` | Ly Ly | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T15-main-integration.md) | [#33](https://github.com/Dynamightyy/smartretail-p6-group06/pull/33) (merged) |
-| T16 | Document overall flow, function relationships, structs, input/output and algorithms | `docs/architecture.md` | Ly Ly | Thanh Thảo | Not needed | [#21](https://github.com/Dynamightyy/smartretail-p6-group06/pull/21) |
+| T16 | Document overall flow, function relationships, structs, input/output and algorithms | `docs/architecture.md` | Ly Ly | Thanh Thảo | Not needed | [#21](https://github.com/Dynamightyy/smartretail-p6-group06/pull/21), [#37](https://github.com/Dynamightyy/smartretail-p6-group06/pull/37) (open; final architecture) |
 | T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | [#31](https://github.com/Dynamightyy/smartretail-p6-group06/pull/31) (merged; expected results) |
-| T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md`, `tests/actual/` | Thanh Thảo | Bích Thủy | Not needed | [#30](https://github.com/Dynamightyy/smartretail-p6-group06/pull/30) (merged; module checks), [#34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34) (system-test results and evidence; pending review/merge) |
+| T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md`, `tests/actual/` | Thanh Thảo | Bích Thủy | Not needed | [#30](https://github.com/Dynamightyy/smartretail-p6-group06/pull/30) (merged; module checks), [#34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34) (merged; 8 PASS, 0 FAIL) |
 | T19 | Prepare presentation slides and the live demo plan | `docs/slides.pdf` | Thanh Thảo | Bích Thủy | Not needed | [#35](https://github.com/Dynamightyy/smartretail-p6-group06/pull/35) (open; slides and demo documentation) |
-| T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (open; final README update) |
+| T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#8](https://github.com/Dynamightyy/smartretail-p6-group06/pull/8), [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (open; final README update) |
 | T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | N/A |
 | T22 | Draw the overall project flowchart and document core alert flowcharts/pseudocode | [Overall flow](docs/flowcharts/T22-main-flow.md), [Core alerts](docs/flowcharts/T22-core-alerts.md) | Thu Hoài | Ly Ly | [Overall flowchart and pseudocode](docs/flowcharts/T22-main-flow.md), [Core alert flowcharts and pseudocode](docs/flowcharts/T22-core-alerts.md) | [#13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13), [#32](https://github.com/Dynamightyy/smartretail-p6-group06/pull/32), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (open; final overall flowchart and pseudocode alignment) |
 
@@ -306,7 +306,7 @@ revisions. Thanh Thao remains responsible for verifying the submitted tests.
 
 This declaration records the assistance disclosed for the named tasks.
 AI-assisted drafts and checks do not replace each contributor's own
-understanding or the final integrated system-test execution.
+understanding, verification, or responsibility for the final submission.
 
 For Ly Ly's T15 (PR #33), ChatGPT (OpenAI) assisted with
 command-line argument handling, module integration, error handling,
@@ -330,3 +330,9 @@ Actual/Status documentation, and the PR description.
 
 Thanh Thao is responsible for the declared local test runs,
 the submitted execution evidence, and verification of the results.
+
+For Ly Ly's final T16 update (PR #37), ChatGPT assisted with architecture documentation, source comparison and pseudocode consistency checks.
+
+For Thanh Thao's T19 (PR #35), ChatGPT assisted with slide drafting, layout, presentation scripts and live demo documentation.
+
+For the PR #36 conflict resolution, ChatGPT assisted Ly Ly with reconciling README updates while preserving T18 evidence and task references.
