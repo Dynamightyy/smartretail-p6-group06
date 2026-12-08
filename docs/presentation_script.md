@@ -47,7 +47,7 @@ This makes the alert ordering predictable and easy to explain.
 “The program currently uses fixed rules and CSV input, not live point-of-sale integration or predictive analytics. It does not automatically execute actions or calculate replenishment quantities. Future work could include configurable thresholds, dashboards, database connections and manager-approved stock planning.”
 
 ## Slide 10 — Team and AI disclosure
-“Lưu Thị Ly Ly led the team and worked on input validation. Trương Phạm Thu Hoài worked on KPIs, date processing and flowcharts. Đỗ Bách Thủy developed alert logic, severity sorting and proposed actions. Nguyễn Thanh Thảo worked on reporting, trend, summary, testing and presentation. AI tools assisted with documentation organization and presentation drafting. We remain responsible for verifying the code, evidence and final technical statements. Thank you — we welcome questions.”
+“Lưu Thị Ly Ly led the team and worked on input validation. Trương Phạm Thu Hoài worked on KPIs, date processing and flowcharts. Đỗ Bích Thủy developed alert logic, severity sorting and proposed actions. Nguyễn Thanh Thảo worked on reporting, trend, summary, testing and presentation. For T19, we used ChatGPT by OpenAI to assist with slide drafting, layout refinement, flowchart explanations, presentation script preparation, and live demo documentation. AI assistance for other project components is declared separately in our README. We remain responsible for verifying the technical content and final submission. Thank you — we welcome questions.”
 
 ## Q&A preparation
 
