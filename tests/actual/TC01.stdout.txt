@@ -1,0 +1,30 @@
+DAILY STORE REPORT - S001 2026-08-21
+--------------------------------
+Visitors: 180   Orders: 27
+Conversion Rate    : 15.00%   (previous 20.67%, down 5.67 pts)
+Revenue            : 71.0M VND
+Target Achievement : 71.00%   (previous 82.50%, down 11.50 pts)
+Stock-out Products : 5        (previous 3)
+Compared with      : 2026-08-20
+
+ALERTS
+[HIGH]   Inventory Issue      5 products out of stock
+[HIGH]   Low Conversion       15.00% < threshold 20%
+[MEDIUM] Sales Below Target   71.00% < threshold 80%
+
+RECOMMENDED ACTIONS              Approval
+1. Check and restock shelves     PENDING
+2. Review customer engagement    PENDING
+3. Add staff support             PENDING
+Waiting for manager approval: 3
+
+TREND - S001 (3 days)
+Date        Conv     Target   Stockout  Alerts
+2026-08-20  20.67%   82.50%         3  -
+2026-08-21  15.00%   71.00%         5  HHM
+2026-08-22  25.00%  108.00%         1  -
+
+SUMMARY
+Days with HIGH alerts        : 1/3
+Lowest conversion            : 2026-08-21 (15.00%)
+Longest alert streak         : 1 days (2026-08-21 -> 2026-08-21)

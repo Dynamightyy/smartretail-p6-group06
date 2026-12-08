@@ -12,7 +12,7 @@
 | Đỗ Bích Thủy | boa-pooper | Alert generation, severity sorting and proposed actions |
 | Nguyễn Thanh Thảo | toni1i | Trend, summary and report formatting |
 
-Instructor: Lê Văn Thể 
+Instructor: Lê Văn Thể
 Instructor's GitHub account: [@vvvanthe](https://github.com/vvvanthe)
 
 ## Problem specification
@@ -35,10 +35,15 @@ Implementation status reviewed on 2026-12-06 against `main` commit
 - The mandatory TC01-TC07 definitions and expected outputs, including
   TC04a/TC04b, were merged in
   [PR #31](https://github.com/Dynamightyy/smartretail-p6-group06/pull/31).
-  Their system-test Actual/Status columns remain pending T18 execution.
-- The production `main()` currently loads `data/sample/daily_store.csv`
-  and prints KPI results. T15 command-line integration and complete
-  production report verification remain pending.
+  The mandatory TC01-TC07 system tests have been executed, and their
+  Actual/Status results are documented in
+  [PR #34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34)
+  (pending review/merge).
+- T15 command-line integration was merged in
+  [PR #33](https://github.com/Dynamightyy/smartretail-p6-group06/pull/33).
+  The integrated program has been exercised against sample, full,
+  and edge datasets in PR #34. Final submission verification remains pending.
+
 - [PR #32](https://github.com/Dynamightyy/smartretail-p6-group06/pull/32)
   updates T22's core/T11 documentation and local evidence; it is currently
   open. The overall flowchart still needs final alignment with T15.
@@ -126,9 +131,12 @@ Rates are displayed using `fixed` and `setprecision(2)`.
 
 Prerequisite: a compiler supporting C++17, such as g++.
 
-Run the following commands from the repository root. The CLI examples
-describe the T15 interface to verify after integration; the current
-production entry point still uses the fixed sample path noted above.
+
+Run the following commands from the repository root.
+The integrated T15 command-line interface supports a dataset folder,
+an optional store ID, and an optional date.
+
+
 
 ### macOS, Linux or Git Bash
 
@@ -209,8 +217,9 @@ All production C++ functions and structs are kept in `src/main.cpp`.
 Core function: `evaluateDay()` - T10 - Bích Thủy.
 
 PR links identify submitted work. A linked PR that is still open does not
-establish task completion. T15 integration, mandatory system-test execution
-and final verification remain pending as described above.
+establish task completion. T15 integration has been merged in PR #33. Mandatory system-test
+execution is documented in PR #34 (pending review/merge).
+Final submission verification remains pending.
 
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -231,7 +240,7 @@ and final verification remain pending as described above.
 | T15 | Handle command-line arguments, defaults, errors and the overall program flow | `main()` | Ly Ly | Thu Hoài | [Flowchart and pseudocode](docs/flowcharts/T15-main-integration.md) | [#33](https://github.com/Dynamightyy/smartretail-p6-group06/pull/33) |
 | T16 | Document overall flow, function relationships, structs, input/output and algorithms | `docs/architecture.md` | Ly Ly | Thanh Thảo | Not needed | [#21](https://github.com/Dynamightyy/smartretail-p6-group06/pull/21) |
 | T17 | Write TC01–TC07 and their expected outputs | `tests/test_cases.md`, `tests/expected/` | Bích Thủy | Thu Hoài | Not needed | [#31](https://github.com/Dynamightyy/smartretail-p6-group06/pull/31) (merged; expected results) |
-| T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md` | Thanh Thảo | Bích Thủy | Not needed | [#30](https://github.com/Dynamightyy/smartretail-p6-group06/pull/30) (merged; module checks); mandatory system-test execution pending |
+| T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md`, `tests/actual/` | Thanh Thảo | Bích Thủy | Not needed | [#30](https://github.com/Dynamightyy/smartretail-p6-group06/pull/30) (merged; module checks), [#34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34) (system tests completed; pending review/merge) |
 | T19 | Prepare presentation slides and the live demo plan | `docs/slides.pdf` | Thanh Thảo | Bích Thủy | Not needed | Pending |
 | T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#8](https://github.com/Dynamightyy/smartretail-p6-group06/pull/8), [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28) |
 | T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | N/A |
@@ -276,8 +285,10 @@ responsible for reviewing, understanding and verifying this work.
 
 ChatGPT assisted Thu Hoai with checking README requirements and drafting
 the T20 updates, and with drafting/revising the T22 overall/core flowcharts,
-pseudocode and verification documentation. Production CLI and mandatory
-system-test verification remain pending integration.
+pseudocode and verification documentation.
+T15 CLI integration was subsequently merged in PR #33, and mandatory
+system-test execution is documented in PR #34 (pending review/merge).
+
 
 As declared in Ly Ly's PRs #9, #20, #21 and #24, ChatGPT assisted with CSV
 parsing/validation guidance, test/Git workflow guidance, and the T04-T05/T16
@@ -295,9 +306,18 @@ implementation, review and documentation. Claude (Anthropic) assisted with
 the previous-day comparison, real full/edge dataset cases and documentation
 revisions. Thanh Thao remains responsible for verifying the submitted tests.
 
+For Thanh Thao's T18 (PR #34), ChatGPT (OpenAI) assisted with
+PowerShell build and test commands, separate stdout/stderr capture,
+functional verification of TC01-TC07, documentation of Actual/Status
+results, and preparation of the PR description. Thanh Thao executed
+the tests locally, inspected the actual outputs, and remains
+responsible for the submitted results.
+
 This declaration records the assistance disclosed for the named tasks.
+
 AI-assisted drafts and checks do not replace each contributor's own
-understanding or the final integrated system-test execution.
+understanding, verification, or responsibility for the final submission.
+
 
 For Ly Ly's T15 (PR #33), ChatGPT (OpenAI) assisted with
 command-line argument handling, module integration, error handling,
