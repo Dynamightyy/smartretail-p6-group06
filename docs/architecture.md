@@ -301,7 +301,7 @@ The production integration is merged in PR #33. This architecture describes the 
 - [T15 execution evidence](images/T15/)
 - [T18 system testing PR #34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34)
 
-The sample baseline TC01 was checked following T15 integration. The official complete system-test records are maintained by T18; PR #34 was open at the time of preparing this revision. See the current test matrix for the authoritative merged results. This architecture document does not certify an independent rerun of all tests.
+The sample baseline TC01 was checked following T15 integration. The official complete system-test records are maintained by T18; PR #34 has been merged with 8 PASS and 0 FAIL. See the current test matrix for the authoritative merged results. This architecture document does not certify an independent rerun of all tests.
 
 ### Final verification checklist
 

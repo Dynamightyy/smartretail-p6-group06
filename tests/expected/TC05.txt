@@ -1,1 +1,1 @@
-Error: No data available in data/edge/empty/daily_store.csv
+Error: No valid records found.
