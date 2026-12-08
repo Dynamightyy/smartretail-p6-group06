@@ -4,6 +4,7 @@ Execution timestamp UTC: 2026-12-07T09:58:44.546264+00:00
 Environment: assistant execution environment (Linux), not the student Windows machine.
 Source snapshot: Dynamightyy/smartretail-p6-group06 main d6255f3c7a3d1c09d3bb255d435cc6f1d762f62c
 This log records real compiler/program output. Student/reviewer should reproduce the commands.
+Formatting note: trailing alignment spaces were removed from three stdout lines; all values and exit codes are unchanged.
 Source blob: 5582c01c9af86491ec1d723ca0d2c19fe05a76bb
 Fixture blob: c453afe38059b019c7acda3ad58dbf224a8161a8
 
@@ -29,10 +30,10 @@ STDOUT:
 DAILY STORE REPORT - S001 2026-08-20
 --------------------------------
 Visitors: 150   Orders: 31
-Conversion Rate    : 20.67%   
+Conversion Rate    : 20.67%
 Revenue            : 82.5M VND
-Target Achievement : 82.50%   
-Stock-out Products : 3        
+Target Achievement : 82.50%
+Stock-out Products : 3
 Compared with      : none (first day with data)
 
 ALERTS
