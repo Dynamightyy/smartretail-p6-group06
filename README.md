@@ -43,7 +43,10 @@ The integrated source baseline is commit
 - [PR #34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34)
   contains the T18 mandatory system-test Actual/Status results and
   execution evidence. PR #34 is merged (8 PASS, 0 FAIL).
-- T21 regression verification on 2026-12-08 (baseline da2aaa8): clean C++17 production build, 8/8 mandatory system cases matched recorded evidence, and all 7 test drivers built and ran successfully. Final submission is identified by the Git tag `final`.
+- T21 regression verification on 2026-12-08 (baseline da2aaa8):
+  clean C++17 production build, 8/8 mandatory system cases matched
+  recorded evidence, and all 7 test drivers built and ran successfully.
+  Final submission is identified by the Git tag `final`.
 
 Run the build and execution commands below from the repository root.
 They apply to the integrated CLI.
@@ -220,7 +223,10 @@ establish task completion.
 T15 integration was merged through PR #33.
 T18 system-test results and evidence are documented in PR #34,
 which is merged (8 PASS, 0 FAIL).
-T21 regression verification on 2026-12-08 (baseline da2aaa8): clean C++17 production build, 8/8 mandatory system cases matched recorded evidence, and all 7 test drivers built and ran successfully. Final submission is identified by the Git tag `final`.
+T21 regression verification on 2026-12-08 (baseline da2aaa8):
+clean C++17 production build, 8/8 mandatory system cases matched
+recorded evidence, and all 7 test drivers built and ran successfully.
+Final submission is identified by the Git tag `final`.
 
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -244,7 +250,7 @@ T21 regression verification on 2026-12-08 (baseline da2aaa8): clean C++17 produc
 | T18 | Run tests on sample, full and edge data; record actual results and Pass/Fail | `tests/test_cases.md`, `tests/actual/` | Thanh Thảo | Bích Thủy | Not needed | [#30](https://github.com/Dynamightyy/smartretail-p6-group06/pull/30) (merged; module checks), [#34](https://github.com/Dynamightyy/smartretail-p6-group06/pull/34) (merged; 8 PASS, 0 FAIL) |
 | T19 | Prepare presentation slides and the live demo plan | `docs/slides.pdf` | Thanh Thảo | Bích Thủy | Not needed | [#35](https://github.com/Dynamightyy/smartretail-p6-group06/pull/35) (merged; slides and demo documentation) |
 | T20 | Complete README specification, build/run instructions, assumptions, references and AI declaration | `README.md` | Thu Hoài | Ly Ly | Not needed | [#8](https://github.com/Dynamightyy/smartretail-p6-group06/pull/8), [#28](https://github.com/Dynamightyy/smartretail-p6-group06/pull/28), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (merged; final README update) |
-| T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | N/A |
+| T21 | Check the final submission and push the final tag | Git tag `final` on `main` | Ly Ly | N/A | Not needed | [#38](https://github.com/Dynamightyy/smartretail-p6-group06/pull/38) (verification documentation) |
 | T22 | Draw the overall project flowchart and document core alert flowcharts/pseudocode | [Overall flow](docs/flowcharts/T22-main-flow.md), [Core alerts](docs/flowcharts/T22-core-alerts.md) | Thu Hoài | Ly Ly | [Overall flowchart and pseudocode](docs/flowcharts/T22-main-flow.md), [Core alert flowcharts and pseudocode](docs/flowcharts/T22-core-alerts.md) | [#13](https://github.com/Dynamightyy/smartretail-p6-group06/pull/13), [#32](https://github.com/Dynamightyy/smartretail-p6-group06/pull/32), [#36](https://github.com/Dynamightyy/smartretail-p6-group06/pull/36) (merged; final overall flowchart and pseudocode alignment) |
 
 Notes:

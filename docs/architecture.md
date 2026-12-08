@@ -308,10 +308,10 @@ The sample baseline TC01 was checked following T15 integration. The official com
 - [x] Required T04–T15 production modules are integrated in `src/main.cpp` at the referenced checkpoint.
 - [x] CLI, default selection, main error paths, shared structs and recursive search are documented against the integrated source.
 - [ ] T22 overall diagram and README confirmed against the final implementation.
-- [ ] T18 Actual/Status and execution evidence reviewed and merged.
-- [ ] Final clean build and mandatory system-test regression completed.
+- [x] T18 Actual/Status and execution evidence reviewed and merged.
+- [x] Final clean build and mandatory system-test regression completed.
 - [ ] All documentation links and diagrams checked on GitHub.
-- [ ] This T16 revision reviewed by another team member and merged.
+- [x] This T16 revision reviewed by another team member and merged.
 - [ ] Final submission checklist completed and `final` tag pushed by the leader.
 
 ## 7. Sources, Traceability and AI Declaration
