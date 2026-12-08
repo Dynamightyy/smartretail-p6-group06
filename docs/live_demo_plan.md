@@ -67,7 +67,7 @@ Point out the order of two HIGH alerts (Inventory Issue before Low Conversion). 
 - Invalid rows 91 and 92 of the full dataset may produce warnings while valid rows continue; stdout/stderr can interleave.
 - The full dataset can print a long TREND. Focus on the report and `No alerts` instead of reading the full table.
 - Check `Get-Location` if paths fail; run `Get-ChildItem data -Recurse -Filter daily_store.csv` to confirm datasets.
-- If time runs short, prioritize TC01 and TC05 and explain TC02 verbally using recorded evidence.
+- **If time runs short, retain the live `data/full` demonstration.** Shorten or omit the sample and empty-data demonstrations instead. Recorded evidence does not replace the required live `data/full` demo, except in the instructor-permitted machine-failure contingency.
 - Source evidence: `tests/test_cases.md` and `tests/actual/` (16 stdout/stderr files for eight cases). These results represent **functional** comparison, not byte-for-byte matching.
 - Slides contain abbreviated excerpts. Use the console or recorded evidence for full output.
 
