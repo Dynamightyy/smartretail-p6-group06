@@ -87,18 +87,18 @@ The conversion and target helpers actually divide after casting the numerator to
 ```text
 FUNCTION evaluateDay(d) RETURNS vector<Alert>
     alerts <- empty vector<Alert>
-    DECLARE temporary Alert
+    DECLARE temp Alert
 
-    IF checkInventory(d, temporary) THEN
-        APPEND a copy of temporary TO alerts
+    IF checkInventory(d, temp) THEN
+        APPEND a copy of temp TO alerts
     END IF
 
-    IF checkConversion(d, temporary) THEN
-        APPEND a copy of temporary TO alerts
+    IF checkConversion(d, temp) THEN
+        APPEND a copy of temp TO alerts
     END IF
 
-    IF checkTarget(d, temporary) THEN
-        APPEND a copy of temporary TO alerts
+    IF checkTarget(d, temp) THEN
+        APPEND a copy of temp TO alerts
     END IF
 
     CALL sortAlerts(alerts)
