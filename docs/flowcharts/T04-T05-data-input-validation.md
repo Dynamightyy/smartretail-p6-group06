@@ -3,7 +3,7 @@
 **Project:** SmartRetail P6  
 **Implementation:** `src/main.cpp`  
 **Implemented T04–T05 functions:** `isValidDate(date)`, `loadDailyStore(path, records)`  
-**Main-program context:** `main()` and the T06 `calculateKPI()` call are shown separately below to reflect the current integrated source.
+**Main-program context:** See Section 4 below for a reference to the integrated T15 `main()` documentation.
 
 ## Flowchart
 
